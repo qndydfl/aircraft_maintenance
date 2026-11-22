@@ -106,9 +106,10 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
     gap: 0.35rem;
     padding: 0.3rem 0.55rem;
     color: #dbeafe;
-    background: rgba(59, 130, 246, 0.12);
-    border: 1px solid rgba(147, 197, 253, 0.2);
-    border-radius: var(--navbar-control-radius);
+    border-left: 1px solid rgba(241, 236, 236, 0.16);
+    /* background: rgba(59, 130, 246, 0.12); */
+    /* border: 1px solid rgba(147, 197, 253, 0.2); */
+    /* border-radius: var(--navbar-control-radius); */
     font-size: var(--navbar-text-size);
     line-height: 1;
     white-space: nowrap;
@@ -134,8 +135,8 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
     margin-left: -0.5rem;
     padding: 0.3rem 0.55rem;
     color: #fde68a;
-    background: rgba(245, 158, 11, 0.14);
-    border: 1px solid rgba(252, 211, 77, 0.28);
+    /* background: rgba(245, 158, 11, 0.14); */
+    /* border: 1px solid rgba(252, 211, 77, 0.28); */
     border-radius: var(--navbar-control-radius);
     font-size: var(--navbar-text-size);
     line-height: 1;

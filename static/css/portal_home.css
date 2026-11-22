@@ -100,6 +100,10 @@ body.portal-home-page .app-sidebar-content > .app-container {
     white-space: nowrap;
 }
 
+.home-hero-clocks strong[data-home-clock="utc"] {
+    color: var(--home-primary);
+}
+
 .home-hero-clocks small {
     overflow: hidden;
     color: var(--home-muted);
@@ -282,7 +286,7 @@ body.portal-home-page .app-sidebar-content > .app-container {
 .home-aircraft-row {
     min-width: 0;
     display: grid;
-    grid-template-columns: minmax(10.5rem, 0.68fr) minmax(0, 1.32fr) auto;
+    grid-template-columns: minmax(9rem, 0.5fr) minmax(0, 1.5fr) auto;
     align-items: center;
     gap: 0.75rem;
     padding: 0.7rem 0.85rem;
@@ -538,14 +542,11 @@ body.portal-home-page .home-tool-card small {
 /* Recent updates */
 .home-update-sidebar {
     min-width: 0;
-    position: sticky;
-    top: 0.75rem;
     align-self: start;
 }
 
 .home-updates-panel {
-    height: 35rem;
-    max-height: calc(100dvh - var(--navbar-height) - 2rem);
+    height: 33.25rem;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -714,15 +715,6 @@ body.portal-home-page .home-update-revision small {
 @media (max-width: 75rem) {
     .home-content-layout {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    .home-update-sidebar {
-        position: static;
-    }
-
-    .home-updates-panel {
-        height: 34rem;
-        max-height: none;
     }
 }
 
