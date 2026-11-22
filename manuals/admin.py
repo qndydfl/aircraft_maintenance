@@ -11,6 +11,10 @@ from .models import (
     CommonManualCategory,
     CommonManualFile,
     CommonManualPDFPage,
+    OtherManualCategory,
+    OtherManualFolder,
+    OtherManualFile,
+    OtherManualPDFPage,
     ReindexJob,
     ManualType,
 )
@@ -239,6 +243,93 @@ class CommonManualPDFPageAdmin(admin.ModelAdmin):
 
     search_fields = [
         "common_file__title",
+        "text",
+    ]
+
+
+@admin.register(OtherManualCategory)
+class OtherManualCategoryAdmin(admin.ModelAdmin):
+    list_display = [
+        "aircraft",
+        "manual_type",
+        "name",
+        "code",
+        "created_at",
+    ]
+    list_filter = [
+        "aircraft__maker",
+        "aircraft",
+        "manual_type",
+    ]
+    search_fields = [
+        "aircraft__name",
+        "manual_type",
+        "name",
+        "code",
+        "description",
+    ]
+    readonly_fields = ["created_at"]
+
+
+@admin.register(OtherManualFolder)
+class OtherManualFolderAdmin(admin.ModelAdmin):
+    list_display = [
+        "category",
+        "path",
+        "created_at",
+    ]
+    list_filter = [
+        "category__aircraft",
+        "category__manual_type",
+    ]
+    search_fields = [
+        "path",
+        "category__aircraft__name",
+        "category__manual_type",
+    ]
+    readonly_fields = ["created_at"]
+
+
+@admin.register(OtherManualFile)
+class OtherManualFileAdmin(admin.ModelAdmin):
+    list_display = [
+        "title",
+        "category",
+        "folder_path",
+        "revision_no",
+        "revision_date_text",
+        "uploaded_at",
+        "indexed_page_count",
+    ]
+    list_filter = [
+        "category__aircraft",
+        "category__manual_type",
+        "uploaded_at",
+    ]
+    search_fields = [
+        "title",
+        "relative_path",
+        "folder_path",
+        "description",
+        "category__aircraft__name",
+        "category__manual_type",
+    ]
+    readonly_fields = ["uploaded_at"]
+
+
+@admin.register(OtherManualPDFPage)
+class OtherManualPDFPageAdmin(admin.ModelAdmin):
+    list_display = [
+        "other_file",
+        "page_number",
+    ]
+    list_filter = [
+        "other_file__category__aircraft",
+        "other_file__category__manual_type",
+    ]
+    search_fields = [
+        "other_file__title",
+        "other_file__category__aircraft__name",
         "text",
     ]
 

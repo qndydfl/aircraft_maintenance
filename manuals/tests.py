@@ -6,6 +6,7 @@ from unittest.mock import patch
 import zipfile
 
 from django.test import TestCase, override_settings
+from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.urls import reverse
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -36,6 +37,18 @@ from .models import (
     ManualType,
     PortalHomeSettings,
 )
+
+
+class OtherManualAdminRegistrationTests(TestCase):
+    def test_other_manual_models_are_registered_in_admin(self):
+        for model in (
+            OtherManualCategory,
+            OtherManualFolder,
+            OtherManualFile,
+            OtherManualPDFPage,
+        ):
+            with self.subTest(model=model.__name__):
+                self.assertTrue(admin.site.is_registered(model))
 
 
 class ManualPackageFileTests(TestCase):
@@ -212,6 +225,7 @@ class ManualPackageFileTests(TestCase):
         )
         response = self.client.get(reverse("manual_home"))
 
+        self.assertContains(response, "manual_library.css?v=20261122-c3")
         self.assertContains(response, 'class="sidebar-tree-root"')
         self.assertContains(response, "B737")
         self.assertContains(response, "AMM")

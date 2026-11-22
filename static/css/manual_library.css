@@ -59,6 +59,11 @@
     display: none;
 }
 
+/* The page shell already supplies equal top and bottom edge spacing. */
+body.manual-library-page .manual-library-tab-content > .manual-section {
+    margin-bottom: 0;
+}
+
 .manual-library-tab-content .portal-card {
     width: 100%;
     max-width: 20rem;
