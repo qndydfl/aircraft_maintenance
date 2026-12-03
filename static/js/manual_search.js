@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const syncToggleLabel = function () {
         const isOpen = filter.classList.contains("show");
-        label.textContent = isOpen ? "Hide Filters" : "Show Filters";
+        label.textContent = isOpen ? "Hide Filters" : "Show Search Options";
         toggle.classList.toggle("collapsed", !isOpen);
         toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
     };

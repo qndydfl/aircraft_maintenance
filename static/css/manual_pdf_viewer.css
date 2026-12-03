@@ -1457,6 +1457,10 @@ body.pdf-viewer-embedded .outline-resizer {
         overflow-wrap: anywhere;
     }
 
+    .viewer-panel-title .viewer-manual-type {
+        font-size: inherit;
+    }
+
     .viewer-panel-subtitle {
         color: #475569;
         font-size: 0.78rem;

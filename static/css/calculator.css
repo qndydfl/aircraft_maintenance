@@ -330,84 +330,9 @@
 
 /* Modal */
 
-body.calculator-page .modal {
-    --genie-origin-x: 0px;
-    --genie-origin-y: 10vh;
-}
-
-body.calculator-page .modal.genie-opening .modal-dialog {
-    animation: calculator-genie-in 420ms cubic-bezier(0.2, 0.82, 0.25, 1) both;
-    will-change: transform, opacity, filter;
-}
-
-body.calculator-page .modal.genie-closing .modal-dialog {
-    animation: calculator-genie-out 260ms cubic-bezier(0.55, 0, 0.85, 0.35) both;
-    will-change: transform, opacity, filter;
-}
-
 body.calculator-page .modal.show {
     backdrop-filter: blur(0.35rem);
     -webkit-backdrop-filter: blur(0.35rem);
-}
-
-@keyframes calculator-genie-in {
-    0% {
-        opacity: 0.15;
-        filter: blur(0.25rem);
-        transform: translate3d(
-                var(--genie-origin-x),
-                var(--genie-origin-y),
-                0
-            )
-            scale(0.08, 0.035);
-    }
-
-    58% {
-        opacity: 1;
-        filter: blur(0);
-        transform: translate3d(0, 0.6rem, 0) scale(0.96, 1.035);
-    }
-
-    78% {
-        transform: translate3d(0, -0.2rem, 0) scale(1.012, 0.99);
-    }
-
-    100% {
-        opacity: 1;
-        filter: blur(0);
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-}
-
-@keyframes calculator-genie-out {
-    0% {
-        opacity: 1;
-        filter: blur(0);
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-
-    35% {
-        opacity: 0.92;
-        transform: translate3d(0, -0.2rem, 0) scale(0.96, 1.02);
-    }
-
-    100% {
-        opacity: 0;
-        filter: blur(0.2rem);
-        transform: translate3d(
-                var(--genie-origin-x),
-                var(--genie-origin-y),
-                0
-            )
-            scale(0.07, 0.025);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    body.calculator-page .modal.genie-opening .modal-dialog,
-    body.calculator-page .modal.genie-closing .modal-dialog {
-        animation: none;
-    }
 }
 
 .date-modal-content {

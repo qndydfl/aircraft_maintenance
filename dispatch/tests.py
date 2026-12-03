@@ -35,6 +35,16 @@ class DispatchSearchViewTests(TestCase):
         self.aircraft = Aircraft.objects.create(name="B737-800", maker="BOEING")
         self.url = reverse("dispatch_search")
 
+    def test_mobile_filter_is_initially_collapsed_without_a_query(self):
+        response = self.client.get(self.url)
+
+        self.assertContains(
+            response, 'class="manual-search-filter-panel collapse d-md-block"'
+        )
+        self.assertContains(
+            response, 'class="btn manual-filter-mobile-toggle d-md-none collapsed"'
+        )
+
     def test_message_search_is_exact_without_wildcards_for_mel_rows(self):
         MelDispatchItem.objects.create(
             aircraft=self.aircraft,

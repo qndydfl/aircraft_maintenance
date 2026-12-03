@@ -1272,6 +1272,16 @@ class ManualFilePDFEndpointTests(TestCase):
 
 
 class ManualSearchContentPageTests(TestCase):
+    def test_mobile_filter_is_initially_collapsed_without_a_query(self):
+        response = self.client.get(reverse("manual_search"))
+
+        self.assertContains(
+            response, 'class="manual-search-filter-panel collapse d-md-block"'
+        )
+        self.assertContains(
+            response, 'class="btn manual-filter-mobile-toggle d-md-none collapsed"'
+        )
+
     def setUp(self):
         self.user = get_user_model().objects.create_user(
             username="searchuser",

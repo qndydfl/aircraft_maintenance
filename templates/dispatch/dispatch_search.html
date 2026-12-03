@@ -51,18 +51,20 @@ dispatch-search-page manual-search-page
         data-loading-title="Searching Dispatch"
         data-loading-message="Finding MEL / FIM / AMM references...">
 
-        <button class="btn manual-filter-mobile-toggle d-md-none{% if query %} collapsed{% endif %}"
+        <button class="btn manual-filter-mobile-toggle d-md-none collapsed"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#dispatch-search-filter"
-            aria-expanded="{% if query %}false{% else %}true{% endif %}"
+            aria-expanded="false"
             aria-controls="dispatch-search-filter">
-            <span><i class="bi bi-sliders" aria-hidden="true"></i> <span class="filter-toggle-label"></span></span>
+            <span><i class="bi bi-sliders" aria-hidden="true"></i> 
+                <span class="filter-toggle-label">Show Search Options</span>
+            </span>
             <i class="bi bi-chevron-down manual-filter-toggle-chevron" aria-hidden="true"></i>
         </button>
 
         <aside id="dispatch-search-filter"
-            class="manual-search-filter-panel collapse{% if not query %} show{% endif %} d-md-block"
+            class="manual-search-filter-panel collapse d-md-block"
             aria-label="Dispatch search filters">
             <div class="manual-filter-heading">
                 <div>

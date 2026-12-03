@@ -792,13 +792,13 @@ body.portal-home-page .home-update-revision small {
     }
 
     .home-dashboard-banner-eyebrow {
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
         letter-spacing: 0.02em;
     }
 
     .home-hero-clocks span,
     body.portal-home-page .home-hero-clocks small {
-        font-size: 0.8125rem;
+        font-size: var(--font-size-xs) !important;
     }
 
     .home-dashboard-banner .home-hero-clocks {
@@ -812,7 +812,7 @@ body.portal-home-page .home-update-revision small {
     }
 
     .home-hero-clocks strong {
-        font-size: 1rem;
+        font-size: var(--font-size-base);
     }
 
     .home-update-sidebar {
@@ -838,14 +838,14 @@ body.portal-home-page .home-update-revision small {
 
     .home-section-search-field label,
     .home-section-search input[type="search"] {
-        font-size: 0.875rem;
+        font-size: var(--font-size-sm);
     }
 
     body.portal-home-page .home-section-search button {
         min-width: 4.1rem;
         min-height: 2.45rem;
         padding: 0.4rem 0.55rem;
-        font-size: 0.875rem;
+        font-size: var(--font-size-sm);
     }
 
     .home-section-heading {
@@ -891,21 +891,27 @@ body.portal-home-page .home-update-revision small {
     }
 
     .home-section-heading h2 {
-        font-size: 1.125rem;
+        font-size: var(--font-size-base);
     }
 
     .home-section-heading p {
-        font-size: 0.8125rem;
+        font-size: var(--font-size-xs);
     }
 
     .home-section-heading > div > span {
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
     }
 
     .home-section-action {
         min-height: 2.15rem;
         padding: 0.3rem 0.45rem;
-        font-size: 0.8125rem;
+        font-size: var(--font-size-sm);
+    }
+
+    .home-aircraft-family-picker,
+    .home-aircraft-family-picker input,
+    .home-aircraft-family-picker select {
+        font-size: var(--font-size-sm);
     }
 
     .home-aircraft-row {
@@ -926,7 +932,7 @@ body.portal-home-page .home-update-revision small {
     }
 
     .home-aircraft-name strong {
-        font-size: 0.9375rem;
+        font-size: var(--font-size-sm);
     }
 
     .home-aircraft-row-open {
@@ -946,7 +952,7 @@ body.portal-home-page .home-update-revision small {
         min-width: 3.35rem;
         min-height: 1.85rem;
         padding: 0.28rem 0.4rem;
-        font-size: 0.8125rem;
+        font-size: var(--font-size-sm);
     }
 
     .home-tools-section {
@@ -973,7 +979,7 @@ body.portal-home-page .home-update-revision small {
     }
 
     body.portal-home-page .home-tool-card small {
-        font-size: 0.8125rem;
+        font-size: var(--font-size-sm);
         white-space: normal;
     }
 }
