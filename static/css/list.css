@@ -359,7 +359,7 @@ body.chapter-page .app-container > :last-child {
     }
 
     .portal-list-card-title {
-        font-size: var(--mobile-title);
+        font-size: var(--font-sm);
     }
 
     .portal-list-card-actions {
@@ -378,7 +378,7 @@ body.chapter-page .app-container > :last-child {
 
     .portal-list-table {
         min-width: 42rem;
-        font-size: var(--mobile-small);
+        font-size: var(--font-sm);
     }
 }
 
@@ -515,10 +515,16 @@ body.chapter-page .app-main > .app-container {
     display: block;
     margin: 0;
     color: #0d6efd;
-    font-size: 1.25rem;
-    font-weight: 900;
+    font-size: var(--font-md);
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: 0;
+}
+
+.manual-workspace-heading-type {
+    color: #700f17;
+    font-size: var(--font-md);
+    font-weight: 900;
 }
 
 .manual-workspace-heading {
@@ -643,26 +649,34 @@ body.manual-workspace-resizing {
     left: 0.7rem;
     top: 50%;
     transform: translateY(-50%);
-    color: #94a3b8;
+    color: #1d4ed8;
     font-size: 0.7rem;
+    pointer-events: none;
 }
 
 .manual-workspace-search-input {
     width: 100%;
     height: 2.25rem;
     padding: 0.5rem 2.25rem 0.5rem 2rem;
-    border: 1px solid transparent;
-    background: #eef0f3;
-    color: #1e293b;
+    border: 2px solid #2563eb;
+    background: #eff6ff;
+    color: #0f172a;
     border-radius: 0.75rem;
     font-size: 0.875rem;
+    font-weight: 600;
     text-align: left;
+}
+
+.manual-workspace-search-input::placeholder {
+    color: #475569;
+    opacity: 1;
 }
 
 .manual-workspace-search-input:focus {
     background: #fff;
-    border-color: #86b7fe;
-    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.12);
+    color: #0f172a;
+    border-color: #1d4ed8;
+    box-shadow: inset 0 0 0 1px #1d4ed8;
 }
 
 .manual-workspace-input-clear {

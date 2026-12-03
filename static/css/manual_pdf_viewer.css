@@ -335,13 +335,26 @@ body.pdf-viewer-embedded .outline-resizer {
 
 .viewer-search-input {
     flex: 0 0 auto;
-
     width: clamp(10rem, 18vw, 14rem);
-    min-height: 2rem;
-
+    min-height: 1.5rem;
     border-radius: 999rem;
+    border: 2px solid #2563eb;
+    background: #eff6ff;
+    color: #0f172a;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
 
-    font-size: 0.78rem;
+.viewer-search-input::placeholder {
+    color: #475569;
+    opacity: 1;
+}
+
+.viewer-search-input:focus {
+    border-color: #1d4ed8;
+    background: #fff;
+    color: #0f172a;
+    box-shadow: inset 0 0 0 1px #1d4ed8;
 }
 
 .viewer-zoom-badge,
@@ -357,7 +370,7 @@ body.pdf-viewer-embedded .outline-resizer {
 
     border-radius: 999rem;
 
-    font-size: 0.74rem;
+    font-size: var(--font-size-xs);
     font-weight: 800;
     white-space: nowrap;
 }
@@ -669,7 +682,7 @@ body.pdf-viewer-embedded .outline-resizer {
     }
 
     .viewer-workspace .viewer-search-input {
-        width: clamp(6rem, 8vw, 12rem);
+        width: clamp(9rem, 11vw, 12rem);
     }
 
     .viewer-workspace .viewer-commandbar-right {
@@ -1344,15 +1357,13 @@ body.pdf-viewer-embedded .outline-resizer {
     }
 
     .viewer-search-input {
-        flex: 0 1 clamp(7rem, 28vw, 10rem);
+        flex: 0 1 clamp(9rem, 28vw, 10rem);
 
         width: auto;
-        min-width: clamp(6.5rem, 25vw, 9rem);
+        min-width: 9rem;
         min-height: 2rem;
 
         padding: 0.3rem 0.55rem;
-
-        font-size: 0.8rem;
     }
 
     .viewer-query-badge,
@@ -1629,12 +1640,6 @@ body.pdf-viewer-embedded .viewer-title-area {
         font-size: 0.75rem;
     }
 
-    .viewer-search-input {
-        min-width: 8rem;
-        min-height: 2rem;
-        font-size: 0.8rem;
-    }
-
     .viewer-query-badge,
     .viewer-match-badge,
     .viewer-zoom-badge {
@@ -1682,12 +1687,6 @@ body.pdf-viewer-embedded .viewer-title-area {
         min-height: 1.9rem;
         padding: 0.28rem 0.45rem;
         font-size: 0.72rem;
-    }
-
-    .viewer-search-input {
-        min-width: 6.75rem;
-        min-height: 1.9rem;
-        font-size: 0.78rem;
     }
 
     .viewer-query-badge,

@@ -4,7 +4,7 @@
 {% block css %}
 <link
     rel="stylesheet"
-    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261119-c20"
+    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261203-c21"
 />
 {% endblock css %} 
 {% block js %}
@@ -215,7 +215,8 @@
                         type="text"
                         value="{{ query }}"
                         class="form-control viewer-search-input"
-                        placeholder="Find in PDF"
+                        aria-label="해당 chapter에서 검색"
+                        placeholder="해당 chapter에서 검색"
                     />
                     <button
                         id="viewer-search-btn"
@@ -243,11 +244,13 @@
                     >
                         ▶
                     </button>
-                    {% endif %} {% if query %}
+                    {% endif %} 
+                    {% if query %}
                     <span class="badge bg-warning text-dark viewer-query-badge">
                         {{ query }}
                     </span>
-                    {% if match_count %} {% if match_count > 1 %}
+                    {% if match_count %} 
+                    {% if match_count > 1 %}
                     <a
                         href="{% if prev_match_url %}{{ prev_match_url }}{% else %}{{ request.get_full_path }}{% endif %}"
                         class="btn btn-outline-secondary viewer-tool-btn"
@@ -269,11 +272,13 @@
                         data-viewer-match-direction="next"
                         >Next Match</a
                     >
-                    {% endif %} {% else %}
+                    {% endif %} 
+                    {% else %}
                     <span class="badge bg-secondary viewer-match-badge"
                         >No match</span
                     >
-                    {% endif %} {% endif %}
+                    {% endif %} 
+                    {% endif %}
                 </div>
             </div>
         </div>

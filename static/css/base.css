@@ -43,14 +43,6 @@
     --border-soft: #e2e8f0;
     --border-strong: #cbd5e1;
 
-    --text-xs: 0.72rem;
-    --text-sm: 0.8rem;
-    --text-base: 0.9rem;
-    --text-md: 1rem;
-    --text-lg: 1.15rem;
-    --text-xl: 1.45rem;
-    --text-2xl: 1.8rem;
-
     --line-tight: 1.25;
     --line-normal: 1.55;
     --line-relaxed: 1.7;
@@ -79,14 +71,13 @@
     --card-radius: var(--radius-md);
     --card-padding: clamp(1rem, 2vw, 1.5rem);
 
-    --font-base: var(--text-base);
-    --font-small: var(--text-sm);
-    --font-xs: var(--text-xs);
-    --title-sm: var(--text-md);
-    --title-md: var(--text-lg);
-    --mobile-font: var(--font-base);
-    --mobile-small: var(--font-small);
-    --mobile-title: var(--title-sm);
+    --font-xs: 0.72rem;
+    --font-sm: 0.85rem;    
+    --font-base: 1rem;
+    --font-md: 1.25rem;
+    --font-lg: 1.4rem;
+    --font-xl: 1.75rem;
+    --text-2xl: 2rem;
 
     --button-height: 2.75rem;
     --input-height: 2.75rem;
