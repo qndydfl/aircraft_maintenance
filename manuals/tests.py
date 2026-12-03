@@ -235,6 +235,73 @@ class ManualPackageFileTests(TestCase):
             reverse("manual_package_open", args=[self.package.pk]),
         )
 
+    def test_manual_library_shows_available_manual_counts(self):
+        Aircraft.objects.create(maker="AIRBUS", name="A320")
+        self.package.zip_file = "manual_packages/b737-amm.zip"
+        self.package.save(update_fields=["zip_file"])
+        ManualFile.objects.create(
+            aircraft=self.aircraft, manual_type="MEL", file="manuals/b737-mel.pdf"
+        )
+
+        response = self.client.get(reverse("manual_home"))
+
+        self.assertContains(response, '<span class="aircraft-type-pill">2개</span>')
+        self.assertContains(response, '<span class="aircraft-type-pill airbus-pill">0개</span>')
+        self.assertNotContains(response, 'class="badge bg-danger manual-badge"')
+
+    def test_portal_home_groups_aircraft_variants_without_mixing_manuals(self):
+        short_variant = Aircraft.objects.create(maker="BOEING", name="B777-200ER")
+        long_variant = Aircraft.objects.create(maker="BOEING", name="B777-300ER")
+        ManualPackage.objects.create(aircraft=short_variant, manual_type="FIM")
+        ManualPackage.objects.create(aircraft=long_variant, manual_type="AMM")
+
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, "data-aircraft-family-select", count=2)
+        self.assertContains(response, '<option value="" selected>선택</option>', count=2)
+        self.assertContains(
+            response, f'<option value="{self.aircraft.pk}">B737</option>'
+        )
+        self.assertContains(response, f'data-aircraft-variant="{self.aircraft.pk}"')
+        self.assertContains(
+            response, f'<option value="{short_variant.pk}">B777-200ER</option>'
+        )
+        self.assertContains(
+            response, f'<option value="{long_variant.pk}">B777-300ER</option>'
+        )
+        families = response.context["dashboard_aircraft_families"]
+        self.assertEqual(len(families), 2)
+        b777 = next(family for family in families if family["name"] == "B777")
+        variant_manuals = {
+            variant["name"]: {manual["label"] for manual in variant["manuals"]}
+            for variant in b777["variants"]
+        }
+        self.assertIn("FIM", variant_manuals["B777-200ER"])
+        self.assertNotIn("FIM", variant_manuals["B777-300ER"])
+        self.assertIn("AMM", variant_manuals["B777-300ER"])
+
+    def test_portal_home_groups_aircraft_by_family_prefix(self):
+        variant_names = {
+            "B747": {"B747-400", "b747-8i/8f"},
+            "B777": {"B777-200ER", "B777-300ER"},
+            "B737": {"B737-800", "B737 MAX 8"},
+        }
+        for variants in variant_names.values():
+            for name in variants:
+                Aircraft.objects.create(maker="BOEING", name=name)
+        Aircraft.objects.create(maker="BOEING", name="B7470-TEST")
+        variant_names["B737"].add(self.aircraft.name)
+
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, "data-aircraft-family-select", count=4)
+        self.assertContains(response, "<strong>B7470-TEST</strong> 세부 기종")
+        groups = {
+            family["name"]: {variant["name"] for variant in family["variants"]}
+            for family in response.context["dashboard_aircraft_families"]
+        }
+        self.assertEqual(groups, {**variant_names, None: {"B7470-TEST"}})
+
     def test_portal_home_dashboard_uses_real_manual_data(self):
         self.package.revision_date_text = "27 OCT 2026"
         self.package.save(update_fields=["revision_date_text"])
@@ -258,7 +325,7 @@ class ManualPackageFileTests(TestCase):
         self.assertContains(response, "Recent Updates")
         self.assertContains(response, "2026-10-27")
         self.assertNotContains(response, "27 OCT 2026")
-        self.assertContains(response, "portal_home.css?v=20261122-c30")
+        self.assertContains(response, "portal_home.css?v=20261203-c32")
         self.assertContains(response, "B737")
         self.assertContains(response, "AMM")
         self.assertContains(response, "Aircraft Maintenance Workspace")
@@ -1253,7 +1320,12 @@ class ManualSearchContentPageTests(TestCase):
         self.assertContains(response, 'class="manual-search-primary-aircraft"')
         self.assertContains(response, 'class="manual-search-filter-panel')
         self.assertContains(response, 'class="manual-search-results"')
-        self.assertContains(response, "manual_search.css?v=20261113-c6")
+        self.assertContains(response, "manual_search.css?v=20261203-c8")
+        rendered = response.content.decode()
+        self.assertLess(
+            rendered.index('id="manual-search-filter"'),
+            rendered.index('id="manual-search-query"'),
+        )
         self.assertContains(response, "manual_search.js?v=4")
 
     def test_manual_search_accepts_multiple_manual_types(self):

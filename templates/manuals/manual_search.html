@@ -3,7 +3,7 @@
 {% load manual_extras %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/manual_search.css' %}?v=20261113-c7">
+<link rel="stylesheet" href="{% static 'css/manual_search.css' %}?v=20261203-c8">
 {% endblock css %}
 
 {% block js %}
@@ -31,40 +31,6 @@ manual-search-page
         class="manual-search-form"
         data-loading-title="Searching Manuals"
         data-loading-message="Scanning indexed manual pages...">
-
-        <section class="manual-search-primary" aria-label="Manual keyword search">
-            <div class="manual-search-primary-aircraft">
-                <label for="manual-search-aircraft">Aircraft</label>
-                <select name="aircraft"
-                    id="manual-search-aircraft"
-                    class="form-select">
-                    <option value="">ALL Aircraft</option>
-                    {% for aircraft in aircrafts %}
-                        <option value="{{ aircraft.id }}"
-                            {% if selected_aircraft == aircraft.id|stringformat:"s" %}selected{% endif %}>
-                            {{ aircraft.maker }} - {{ aircraft.name }}
-                        </option>
-                    {% endfor %}
-                </select>
-            </div>
-            <span class="manual-search-primary-icon" aria-hidden="true">
-                <i class="bi bi-search"></i>
-            </span>
-            <div class="manual-search-primary-field">
-                <label for="manual-search-query">검색어 입력</label>
-                <input type="text"
-                    id="manual-search-query"
-                    name="q"
-                    value="{{ query }}"
-                    class="form-control"
-                    placeholder="검색어를 입력하세요"
-                    autocomplete="off">
-            </div>
-            <button type="submit" class="btn btn-primary manual-search-primary-submit">
-                Search
-                <i class="bi bi-arrow-right" aria-hidden="true"></i>
-            </button>
-        </section>
 
         <button class="btn manual-filter-mobile-toggle d-md-none{% if query %} collapsed{% endif %}"
             type="button"
@@ -118,6 +84,39 @@ manual-search-page
                 <span>검색 적용</span>
             </button>
         </aside>
+
+        <section class="manual-search-primary" aria-label="Manual keyword search">
+            <div class="manual-search-primary-aircraft">
+                <label for="manual-search-aircraft">Aircraft</label>
+                <select name="aircraft"
+                    id="manual-search-aircraft"
+                    class="form-select">
+                    <option value="">ALL Aircraft</option>
+                    {% for aircraft in aircrafts %}
+                        <option value="{{ aircraft.id }}"
+                            {% if selected_aircraft == aircraft.id|stringformat:"s" %}selected{% endif %}>
+                            {{ aircraft.maker }} - {{ aircraft.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <span class="manual-search-primary-icon" aria-hidden="true">
+                <i class="bi bi-search"></i>
+            </span>
+            <div class="manual-search-primary-field">
+                <label for="manual-search-query">검색어 입력</label>
+                <input type="text"
+                    id="manual-search-query"
+                    name="q"
+                    value="{{ query }}"
+                    class="form-control"
+                    placeholder="검색어를 입력하세요"
+                    autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-primary manual-search-primary-submit">
+                Search
+            </button>
+        </section>
     </form>
 
     <section class="manual-search-results" aria-live="polite">

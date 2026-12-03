@@ -106,16 +106,9 @@
                                 {{ aircraft.name }}
                             </h5>
                         </div>
-                        <span class="aircraft-type-pill">PDF</span>
+                        <span class="aircraft-type-pill">{{ aircraft.library_manual_count }}개</span>
                     </div>
 
-                    <div class="manual-badge-wrap">
-                        {% for item in aircraft.get_manual_status_list %}
-                        <span class="badge {% if not item.available %}bg-secondary{% elif item.upload_mode == 'FOLDER' %}bg-success{% elif item.upload_mode == 'PDF' %}bg-danger{% else %}bg-primary{% endif %} manual-badge">
-                            {{ item.type }}
-                        </span>
-                        {% endfor %}
-                    </div>
                     <div class="card-button-group">
                         <a
                             href="{% url 'aircraft_manual_detail' aircraft.pk %}"
@@ -177,16 +170,9 @@
                                 {{ aircraft.name }}
                             </h5>
                         </div>
-                        <span class="aircraft-type-pill airbus-pill">LINK</span>
+                        <span class="aircraft-type-pill airbus-pill">{{ aircraft.library_manual_count }}개</span>
                     </div>
 
-                    <div class="manual-badge-wrap">
-                        {% for item in aircraft.get_manual_status_list %}
-                        <span class="badge {% if not item.available %}bg-secondary{% elif item.upload_mode == 'FOLDER' %}bg-success{% elif item.upload_mode == 'PDF' %}bg-danger{% else %}bg-primary{% endif %} manual-badge">
-                            {{ item.type }}
-                        </span>
-                        {% endfor %}
-                    </div>
                     <div class="card-button-group">
                         <a
                             href="{% url 'aircraft_manual_detail' aircraft.pk %}"

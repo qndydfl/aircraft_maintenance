@@ -1239,10 +1239,6 @@ body.pdf-viewer-embedded .outline-resizer {
         -webkit-overflow-scrolling: touch;
     }
 
-    body.pdf-viewer-embedded .viewer-page {
-        padding-bottom: calc(var(--viewer-mobile-nav-height) + 0.375rem);
-    }
-
     .viewer-commandbar::-webkit-scrollbar {
         display: none;
     }
@@ -1257,22 +1253,8 @@ body.pdf-viewer-embedded .outline-resizer {
         overflow: visible;
     }
 
-    .viewer-commandbar .viewer-title-area {
-        flex: 0 0 clamp(6.5rem, 22vw, 9rem);
-        max-width: clamp(6.5rem, 22vw, 9rem);
-    }
-
     .viewer-primary-tools {
         gap: 0.25rem;
-    }
-
-    .viewer-title {
-        font-size: clamp(0.84rem, 2.5vw, 1rem);
-        line-height: 1.2;
-    }
-
-    .viewer-subtitle {
-        font-size: clamp(0.75rem, 1.9vw, 0.8rem);
     }
 
     .viewer-top-actions {
@@ -1368,12 +1350,6 @@ body.pdf-viewer-embedded .outline-resizer {
 
         overflow: visible;
         padding-right: 0;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .viewer-search-row::-webkit-scrollbar {
-        display: none;
     }
 
     .viewer-search-input {
@@ -1590,26 +1566,8 @@ body.pdf-viewer-embedded .outline-resizer {
 ========================================================= */
 
 @media (max-width: 48rem) {
-    .viewer-from-search-page .viewer-toolbar-center {
-        display: none !important;
-    }
-
     .viewer-from-search-page .viewer-toolbar {
         justify-content: flex-start;
-    }
-
-    .viewer-from-search-page .viewer-toolbar-right,
-    .viewer-from-search-page .viewer-search-panel,
-    .viewer-from-search-page .viewer-search-row {
-        justify-content: flex-start;
-    }
-
-    .viewer-from-search-page .viewer-search-input,
-    .viewer-from-search-page #viewer-search-btn,
-    .viewer-from-search-page #viewer-search-prev,
-    .viewer-from-search-page #viewer-search-count,
-    .viewer-from-search-page #viewer-search-next {
-        display: none !important;
     }
 }
 
@@ -1638,15 +1596,6 @@ body.pdf-viewer-embedded .viewer-title-area {
 ========================================================= */
 
 @media (min-width: 35.5625rem) and (max-width: 48rem) {
-
-    .viewer-title {
-        font-size: 0.9rem;
-    }
-
-    .viewer-subtitle {
-        font-size: 0.75rem;
-    }
-
     .viewer-toolbar {
         min-height: auto;
         padding: 0.35rem;
@@ -1661,18 +1610,6 @@ body.pdf-viewer-embedded .viewer-title-area {
     .viewer-action-btn {
         min-height: 2rem;
         padding: 0.3rem 0.55rem;
-    }
-
-    .viewer-query-badge,
-    .viewer-match-badge,
-    .viewer-zoom-badge {
-        min-height: 1.9rem;
-        padding: 0.3rem 0.45rem;
-        font-size: 0.72rem;
-    }
-
-    .viewer-query-badge {
-        font-size: 0.75rem;
     }
 
     .mobile-page-btn {
@@ -1693,18 +1630,6 @@ body.pdf-viewer-embedded .viewer-title-area {
 ========================================================= */
 
 @media (max-width: 35.5rem) {
-    .viewer-title-area {
-        max-width: calc(100% - 7rem);
-    }
-
-    .viewer-title {
-        font-size: 0.82rem;
-    }
-
-    .viewer-subtitle {
-        font-size: 0.75rem;
-    }
-
     .viewer-action-btn,
     .viewer-tool-btn {
         min-height: 1.9rem;

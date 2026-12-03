@@ -48,4 +48,20 @@
 
     updateClocks();
     window.setInterval(updateClocks, 1000);
+
+    document.querySelectorAll("[data-aircraft-family]").forEach((family) => {
+        const picker = family.querySelector(".home-aircraft-family-picker");
+        const select = family.querySelector("[data-aircraft-family-select]");
+        const variants = family.querySelectorAll("[data-aircraft-variant]");
+
+        const showSelectedVariant = () => {
+            variants.forEach((variant) => {
+                variant.hidden = variant.dataset.aircraftVariant !== select.value;
+            });
+        };
+
+        select.addEventListener("change", showSelectedVariant);
+        showSelectedVariant();
+        picker.hidden = false;
+    });
 })();

@@ -466,6 +466,7 @@ class PortalHomeView(LoginRequiredMixin, TemplateView):
             )
         )
         dashboard_aircrafts = []
+        aircraft_families = {}
 
         for aircraft in aircrafts:
             manual_links = {}
@@ -513,15 +514,26 @@ class PortalHomeView(LoginRequiredMixin, TemplateView):
                 manual_links.values(),
                 key=lambda item: item["label"],
             )
-            dashboard_aircrafts.append(
-                {
-                    "name": aircraft.name,
-                    "maker": aircraft.get_maker_display(),
-                    "url": reverse("aircraft_manual_detail", args=[aircraft.pk]),
-                    "manuals": manuals,
-                    "manual_count": len(manuals),
-                }
+            aircraft_entry = {
+                "id": aircraft.pk,
+                "name": aircraft.name,
+                "maker": aircraft.get_maker_display(),
+                "url": reverse("aircraft_manual_detail", args=[aircraft.pk]),
+                "manuals": manuals,
+                "manual_count": len(manuals),
+            }
+            dashboard_aircrafts.append(aircraft_entry)
+            family_match = re.match(
+                r"(B7[0-9]7|A3[0-9]{2})(?=$|[\s/(-]|[–—])",
+                aircraft.name.strip(),
+                re.IGNORECASE,
             )
+            family_name = family_match[1].upper() if family_match else None
+            family_key = (aircraft.maker, family_name or aircraft.pk)
+            family = aircraft_families.setdefault(
+                family_key, {"name": family_name, "variants": []}
+            )
+            family["variants"].append(aircraft_entry)
 
         home_settings = PortalHomeSettings.objects.first()
 
@@ -614,6 +626,7 @@ class PortalHomeView(LoginRequiredMixin, TemplateView):
         context.update(
             {
                 "dashboard_aircrafts": dashboard_aircrafts,
+                "dashboard_aircraft_families": list(aircraft_families.values()),
                 "hero_image_url": (
                     home_settings.hero_image_url if home_settings else ""
                 ),
@@ -632,7 +645,13 @@ class ManualHomeView(LoginRequiredMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context.update(get_manual_library_context())
+        library_context = get_manual_library_context()
+        for maker_key in ("boeing_aircrafts", "airbus_aircrafts"):
+            for aircraft in library_context[maker_key]:
+                aircraft.library_manual_count = sum(
+                    item["available"] for item in aircraft.get_manual_status_list()
+                )
+        context.update(library_context)
         return context
 
 

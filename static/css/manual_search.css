@@ -438,7 +438,7 @@ body.manual-search-page .app-container {
     --manual-search-text-sm: clamp(0.84rem, 0.8rem + 0.16vw, 0.9rem);
     --manual-search-text-base: clamp(0.92rem, 0.87rem + 0.2vw, 1rem);
     display: grid;
-    grid-template-columns: minmax(15.5rem, 17.5rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: 1rem;
 }
@@ -483,6 +483,16 @@ body.manual-search-page .app-container {
     border-color: #dbe3ef;
     border-radius: 0.55rem;
     font-size: var(--manual-search-text-sm) !important;
+    font-weight: 700;
+}
+
+.manual-search-primary-aircraft select:focus-visible {
+    outline: 0.18rem solid rgba(96, 165, 250, 0.55);
+    outline-offset: 0.12rem;
+}
+
+.manual-search-primary-aircraft select option {
+    color: var(--home-heading);
     font-weight: 700;
 }
 
@@ -543,8 +553,6 @@ body.manual-search-page .app-container {
 }
 
 .manual-search-filter-panel {
-    position: sticky;
-    top: 0.75rem;
     grid-column: 1;
     min-width: 0;
     padding: 1rem;
@@ -574,7 +582,7 @@ body.manual-search-page .app-container {
 
 .manual-filter-reset {
     color: #64748b;
-    font-size: var(--manual-search-text-xs);
+    font-size: var(--font-size-base);
     font-weight: 800;
     text-decoration: none;
 }
@@ -604,6 +612,8 @@ body.manual-search-page .manual-filter-section > .form-label {
 }
 
 .manual-search-filter-panel .manual-type-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     gap: 0.75rem;
 }
 
@@ -630,6 +640,7 @@ body.manual-search-page .manual-filter-section > .form-label {
 }
 
 .manual-search-filter-panel .manual-type-help {
+    grid-column: 1 / -1;
     color: #6e6031;
     font-size: var(--manual-search-text-xs);
     font-weight: 650;
@@ -666,7 +677,7 @@ body.manual-search-page .manual-filter-section > .form-label {
 }
 
 .manual-search-results {
-    grid-column: 2;
+    grid-column: 1;
     min-width: 0;
     display: grid;
     align-content: start;
@@ -997,10 +1008,12 @@ body.manual-search-page .manual-result-card .manual-badge {
     }
 
     .manual-search-filter-panel {
-        position: static;
-        grid-column: 1;
         padding: 0.85rem;
         border-radius: 0.85rem;
+    }
+
+    .manual-search-filter-panel .manual-type-options {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     body.manual-search-page .manual-search-filter-panel .manual-type-option {

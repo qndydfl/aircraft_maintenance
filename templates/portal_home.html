@@ -5,11 +5,11 @@
 {% block body_class %}portal-home-page{% endblock body_class %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261122-c30" />
+<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261203-c32" />
 {% endblock css %}
 
 {% block js %}
-<script defer src="{% static 'js/portal_home.js' %}?v=20261110-1"></script>
+<script defer src="{% static 'js/portal_home.js' %}?v=20261203-2"></script>
 {% endblock js %}
 
 {% block navbar_content %}
@@ -58,8 +58,19 @@
                 </div>
 
                 <div class="home-aircraft-list">
-                    {% for aircraft in dashboard_aircrafts %}
-                    <article class="home-aircraft-row">
+                    {% for family in dashboard_aircraft_families %}
+                    <div class="home-aircraft-family" data-aircraft-family>
+                        <div class="home-aircraft-family-picker" hidden>
+                            <label for="home-aircraft-family-{{ forloop.counter }}"><strong>{{ family.name|default:family.variants.0.name }}</strong> 세부 기종</label>
+                            <select id="home-aircraft-family-{{ forloop.counter }}" data-aircraft-family-select>
+                                <option value="" selected>선택</option>
+                                {% for variant in family.variants %}
+                                <option value="{{ variant.id }}">{{ variant.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    {% for aircraft in family.variants %}
+                    <article class="home-aircraft-row" data-aircraft-variant="{{ aircraft.id }}">
                         <div class="home-aircraft-identity">
                             <span class="home-aircraft-icon"><i class="bi bi-airplane-engines-fill"></i></span>
                             <span class="home-aircraft-name"><small>{{ aircraft.maker }}</small><strong>{{ aircraft.name }}</strong></span>
@@ -83,6 +94,8 @@
                             <i class="bi bi-chevron-right"></i>
                         </a>
                     </article>
+                    {% endfor %}
+                    </div>
                     {% empty %}
                     <div class="home-empty-state"><i class="bi bi-airplane"></i><strong>No aircraft registered</strong><span>Add an aircraft to start building the manual library.</span></div>
                     {% endfor %}
