@@ -179,13 +179,13 @@ let viewerSearchQuery = searchQuery || "";
 // Matches from the search page are marked in the contents without re-searching.
 let viewerSearchMatches = searchQuery
     ? matchingPages
-          .map(Number)
-          .filter(function (pageNumber) {
-              return pageNumber > 0;
-          })
-          .sort(function (a, b) {
-              return a - b;
-          })
+        .map(Number)
+        .filter(function (pageNumber) {
+            return pageNumber > 0;
+        })
+        .sort(function (a, b) {
+            return a - b;
+        })
     : [];
 let viewerSearchIndex = -1;
 const viewerSearchResults = document.getElementById("viewer-search-results");
@@ -537,7 +537,7 @@ viewerMatchLinks.forEach(function (link) {
                 );
 
                 /* -----------------------------------------
-                   Same Chapter
+                Same Chapter
                 ----------------------------------------- */
 
                 if (
@@ -564,7 +564,7 @@ viewerMatchLinks.forEach(function (link) {
                 }
 
                 /* -----------------------------------------
-                   Different Chapter
+                Different Chapter
                 ----------------------------------------- */
 
                 postWorkspaceMessage("navigation-start", {
@@ -584,7 +584,7 @@ viewerMatchLinks.forEach(function (link) {
         }
 
         /* =================================================
-           Current PDF Match Navigation
+        Current PDF Match Navigation
         ================================================= */
 
         const currentMatchPageIndex = getCurrentMatchingPageIndex();
@@ -603,7 +603,7 @@ viewerMatchLinks.forEach(function (link) {
         }
 
         /* =================================================
-           Server Navigation
+        Server Navigation
         ================================================= */
 
         postWorkspaceMessage("navigation-start");

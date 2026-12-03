@@ -71,12 +71,12 @@
     --card-radius: var(--radius-md);
     --card-padding: clamp(1rem, 2vw, 1.5rem);
 
-    --font-xs: 0.72rem;
-    --font-sm: 0.85rem;    
-    --font-base: 1rem;
-    --font-md: 1.25rem;
-    --font-lg: 1.4rem;
-    --font-xl: 1.75rem;
+    --font-size-xs: 0.72rem;
+    --font-size-sm: 0.85rem;
+    --font-size-base: 1rem;
+    --font-size-md: 1.25rem;
+    --font-size-lg: 1.4rem;
+    --font-size-xl: 1.75rem;
     --text-2xl: 2rem;
 
     --button-height: 2.75rem;

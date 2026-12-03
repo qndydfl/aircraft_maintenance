@@ -1,0 +1,7 @@
+{% if viewer_manual_type %}
+{{ viewer_aircraft_name }} | <span class="viewer-manual-type">{{ viewer_manual_type }}</span>
+{% if viewer_chapter_task %} / {{ viewer_chapter_task }}{% endif %}
+{% if viewer_revision_no %}<span class="viewer-revision-no">Rev {{ viewer_revision_no }}</span>{% endif %}
+{% else %}
+{{ viewer_title }}
+{% endif %}

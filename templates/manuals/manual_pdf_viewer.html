@@ -4,7 +4,7 @@
 {% block css %}
 <link
     rel="stylesheet"
-    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261203-c21"
+    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261203-c23"
 />
 {% endblock css %} 
 {% block js %}
@@ -117,7 +117,7 @@
             </button>
             {% endif %}
             <div class="viewer-title-area">
-                <h4 class="viewer-title mb-1">{{ viewer_title }}</h4>
+                <h4 class="viewer-title mb-1">{% include "manuals/includes/pdf_viewer_title.html" %}</h4>
                 {% if viewer_subtitle and viewer_subtitle != "PDF Viewer" %}
                 <p class="viewer-subtitle mb-0">
                     {{ viewer_subtitle }}
@@ -215,8 +215,8 @@
                         type="text"
                         value="{{ query }}"
                         class="form-control viewer-search-input"
-                        aria-label="해당 chapter에서 검색"
-                        placeholder="해당 chapter에서 검색"
+                        aria-label="검색어 입력"
+                        placeholder="검색어 입력"
                     />
                     <button
                         id="viewer-search-btn"
@@ -316,7 +316,7 @@
             {% if not embedded %}
             <div class="viewer-panel-header">
                 <div class="viewer-panel-heading">
-                    <span class="viewer-panel-title">{{ viewer_title }}</span>
+                    <span class="viewer-panel-title">{% include "manuals/includes/pdf_viewer_title.html" %}</span>
                     {% if viewer_subtitle and viewer_subtitle != "PDF Viewer" %}
                     <span class="viewer-panel-subtitle">{{ viewer_subtitle }}</span>
                     {% endif %}

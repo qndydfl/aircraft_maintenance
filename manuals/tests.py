@@ -1176,6 +1176,10 @@ class ManualFilePDFEndpointTests(TestCase):
         self.assertContains(response, "A320")
         self.assertContains(response, "MEL")
         self.assertContains(response, "manual_pdf_viewer.css?v=")
+        self.assertContains(
+            response, '<span class="viewer-manual-type">MEL</span>', count=2
+        )
+        self.assertNotContains(response, 'class="viewer-revision-no"')
 
         embedded_response = self.client.get(
             reverse("manual_file_pdf_viewer", kwargs={"pk": manual.pk}),
@@ -1183,6 +1187,21 @@ class ManualFilePDFEndpointTests(TestCase):
         )
 
         self.assertNotContains(embedded_response, 'id="app-sidebar"')
+
+    def test_manual_file_pdf_viewer_shows_revision_in_both_titles(self):
+        manual = ManualFile.objects.create(
+            aircraft=self.aircraft,
+            manual_type="MEL",
+            file="manuals/sample.pdf",
+            revision_no="12",
+        )
+        self.client.force_login(self.user)
+
+        response = self.client.get(reverse("manual_file_pdf_viewer", args=[manual.pk]))
+
+        self.assertContains(
+            response, '<span class="viewer-revision-no">Rev 12</span>', count=2
+        )
 
 
 class ManualSearchContentPageTests(TestCase):
@@ -1591,6 +1610,26 @@ class ManualPackageViewerMatchCountTests(TestCase):
             text="FAULT ISOLATION OIL PRESS SENSORS L",
         )
         self.client.force_login(self.user)
+
+    def test_zip_workspace_and_standalone_chapter_show_type_and_revision(self):
+        self.package.revision_no = "108"
+        self.package.save(update_fields=["revision_no"])
+        workspace = self.client.get(
+            reverse("manual_chapter_list", args=[self.package.pk])
+        )
+        viewer = self.client.get(
+            reverse("manual_chapter_pdf_viewer", args=[self.content_chapter.pk])
+        )
+
+        self.assertContains(
+            workspace, '<span class="manual-workspace-heading-type">FIM</span>'
+        )
+        self.assertContains(
+            workspace, '<span class="manual-workspace-revision">Rev 108</span>'
+        )
+        self.assertContains(viewer, '<span class="viewer-manual-type">FIM</span>')
+        self.assertContains(viewer, '<span class="viewer-revision-no">Rev 108</span>')
+        self.assertContains(viewer, "/ 21-25")
 
     def test_package_viewer_uses_manual_search_result_page_count(self):
         search_response = self.client.get(

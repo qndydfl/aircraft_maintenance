@@ -2506,6 +2506,11 @@ class ManualChapterPDFViewerView(
             f"{chapter.package.manual_type} / "
             f"{chapter.task}"
         )
+        context["viewer_aircraft_name"] = chapter.package.aircraft.name
+        context["viewer_manual_type"] = chapter.package.manual_type
+        context["viewer_chapter_task"] = chapter.task
+        if not embedded:
+            context["viewer_revision_no"] = chapter.package.display_revision_no
 
         context["viewer_subtitle"] = chapter.title or "PDF Viewer"
 
@@ -2955,7 +2960,10 @@ class ManualFilePDFViewerView(LoginRequiredMixin, DetailView):
         view_mode = self.request.GET.get("mode", "single")
         back_url = self.request.GET.get("back", "")
 
-        context["viewer_title"] = f"{manual.aircraft.name} / {manual.manual_type}"
+        context["viewer_title"] = f"{manual.aircraft.name} | {manual.manual_type}"
+        context["viewer_aircraft_name"] = manual.aircraft.name
+        context["viewer_manual_type"] = manual.manual_type
+        context["viewer_revision_no"] = manual.display_revision_no
         context["viewer_subtitle"] = manual.description or "PDF Viewer"
         pdf_url = reverse("manual_file_pdf", kwargs={"pk": manual.pk})
 
