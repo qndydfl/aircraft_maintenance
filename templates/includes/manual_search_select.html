@@ -1,31 +1,59 @@
-<div class="manual-search-primary-aircraft">
-    <label for="{{ aircraft_select_id }}">기종</label>
-    <select id="{{ aircraft_select_id }}" name="aircraft" class="form-select">
-        <option value="">전체 기종</option>
-        {% for aircraft in aircrafts %}
-        <option value="{{ aircraft.id }}" data-aircraft-name="{{ aircraft.name }}"
-            {% if selected_aircraft == aircraft.id|stringformat:"s" %}selected{% endif %}>
-            {{ aircraft.maker }} - {{ aircraft.name }}
-        </option>
-        {% endfor %}
-    </select>
-</div>
-<div class="manual-search-primary-type">
-    <label for="{{ search_route }}-manual-type">매뉴얼</label>
-    <select id="{{ search_route }}-manual-type" name="manual_type"
-        class="form-select" data-search-manual disabled>
-        <option value="">전체 매뉴얼</option>
-        {% if search_route == "manual_search" and sidebar_common_groups %}
-        <option value="COMMON" data-aircraft="">공통 매뉴얼</option>
-        {% endif %}
-        {% for tree in sidebar_search_trees %}
-            {% if tree.route == search_route %}
-                {% for aircraft in tree.aircrafts %}
-                    {% for manual in aircraft.manuals %}
-                    <option value="{{ manual.value }}" data-aircraft="{{ aircraft.id }}">{{ manual.label }}</option>
-                    {% endfor %}
-                {% endfor %}
+<div class="{% if home_layout %}home-search-selects{% else %}search-aircraft-controls{% endif %}">
+    <div class="manual-search-primary-aircraft">
+        <label for="{{ aircraft_select_id }}">기종</label>
+        <select id="{{ aircraft_select_id }}" name="aircraft" class="form-select">
+            <option value="">전체 기종</option>
+            {% for aircraft in aircrafts %}
+            <option value="{{ aircraft.id }}" data-aircraft-name="{{ aircraft.name }}"
+                {% if selected_aircraft == aircraft.id|stringformat:"s" %}selected{% endif %}>
+                {{ aircraft.maker }} - {{ aircraft.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="manual-search-primary-type">
+        <label for="{{ search_route }}-manual-type">매뉴얼</label>
+        <select id="{{ search_route }}-manual-type" name="manual_type"
+            class="form-select" data-search-manual disabled>
+            <option value="">전체 매뉴얼</option>
+            {% if search_route == "manual_search" and sidebar_common_groups %}
+            <option value="COMMON" data-aircraft="">공통 매뉴얼</option>
             {% endif %}
-        {% endfor %}
-    </select>
+            {% for tree in sidebar_search_trees %}
+                {% if tree.route == search_route %}
+                    {% for aircraft in tree.aircrafts %}
+                        {% for manual in aircraft.manuals %}
+                        <option value="{{ manual.value }}" data-aircraft="{{ aircraft.id }}">{{ manual.label }}</option>
+                        {% endfor %}
+                    {% endfor %}
+                {% endif %}
+            {% endfor %}
+        </select>
+    </div>
 </div>
+
+<div class="search-query-row">
+    <span class="{% if home_layout %}home-section-search-icon{% else %}manual-search-primary-icon{% endif %}" aria-hidden="true">
+        <i class="bi bi-search"></i>
+    </span>
+    <div class="search-query-field {% if home_layout %}home-section-search-field{% else %}manual-search-primary-field{% endif %}">
+        <label for="{{ query_input_id }}">
+            검색어 입력
+            {% if not home_layout %}
+                {% if search_route == "dispatch_search" %}
+                    {% if selected_dispatch_manual_type %}<span class="search-desktop-scope"> · {{ selected_dispatch_manual_type }}</span>
+                    {% elif search_type == "message" %}<span class="search-desktop-scope"> · Message</span>
+                    {% elif search_type == "fault" %}<span class="search-desktop-scope"> · Fault Code</span>{% endif %}
+                {% elif selected_manual_types %}
+                    <span class="search-desktop-scope"> · {{ selected_manual_types|join:", " }}</span>
+                {% endif %}
+            {% endif %}
+        </label>
+        <input type="{% if home_layout %}search{% else %}text{% endif %}"
+            id="{{ query_input_id }}" name="q" value="{{ query|default_if_none:'' }}"
+            {% if not home_layout %}class="form-control"{% endif %}
+            placeholder="검색어를 입력하세요{% if home_layout %}.{% endif %}" autocomplete="off">
+    </div>
+    <button type="submit"{% if not home_layout %} class="btn btn-primary manual-search-primary-submit"{% endif %}>Search</button>
+</div>
+<p class="{% if home_layout %}home-search-scope{% else %}mobile-search-scope{% endif %}" data-mobile-search-scope aria-live="polite"></p>

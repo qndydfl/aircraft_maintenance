@@ -104,10 +104,55 @@
     transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
-:is(.home-section-search button, .manual-search-primary-submit) {
-    align-self: end;
+.search-query-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.375rem, 1vw, 0.65rem);
+    min-width: 0;
+}
+
+.search-query-row .search-query-field {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: inherit;
+    min-width: 0;
+}
+
+.search-query-field label {
+    white-space: nowrap;
+}
+
+.search-query-row > button {
+    grid-column: auto;
     height: 2.8rem;
     min-height: 2.8rem;
+    font-size: var(--manual-search-text-sm, clamp(0.84rem, 0.8rem + 0.16vw, 0.9rem)) !important;
+}
+
+@media (max-width: 48rem) {
+    .search-query-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .search-query-row > :is(.home-section-search-icon, .manual-search-primary-icon) {
+        display: none;
+    }
+
+    .search-query-row .search-query-field {
+        display: contents;
+    }
+
+    .search-query-row .search-query-field label {
+        grid-column: 1 / -1;
+        font-size: 0.8125rem !important;
+    }
+
+    .search-query-row > button {
+        padding-inline: 0.55rem;
+    }
 }
 
 :is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input)::placeholder {

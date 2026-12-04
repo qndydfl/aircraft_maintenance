@@ -4,7 +4,7 @@
 
 {% block css %}
 <link rel="stylesheet" href="{% static 'css/manual_search.css' %}?v=20261204-c17">
-<link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=9">
+<link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=11">
 {% endblock css %}
 
 {% block js %}
@@ -39,26 +39,7 @@ manual-search-page
         {% endfor %}
 
         <section class="manual-search-primary" aria-label="Manual keyword search">
-            <div class="search-aircraft-controls">
-                {% include "includes/manual_search_select.html" with search_route="manual_search" aircraft_select_id="manual-search-aircraft" %}
-            </div>
-                <span class="manual-search-primary-icon" aria-hidden="true">
-                    <i class="bi bi-search"></i>
-                </span>
-                <div class="manual-search-primary-field">
-                    <label for="manual-search-query">검색어 입력{% if selected_manual_types %}<span class="search-desktop-scope"> · {{ selected_manual_types|join:", " }}</span>{% endif %}</label>
-                    <input type="text"
-                        id="manual-search-query"
-                        name="q"
-                        value="{{ query }}"
-                        class="form-control"
-                        placeholder="검색어를 입력하세요"
-                        autocomplete="off">
-                </div>
-                <button type="submit" class="btn btn-primary manual-search-primary-submit">
-                    Search
-                </button>
-                <p class="mobile-search-scope" data-mobile-search-scope aria-live="polite"></p>
+            {% include "includes/manual_search_select.html" with search_route="manual_search" aircraft_select_id="manual-search-aircraft" query_input_id="manual-search-query" %}
         </section>
     </form>
 

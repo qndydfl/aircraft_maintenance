@@ -9,7 +9,7 @@ dispatch-search-page manual-search-page
 {% block css %}
 <link rel="stylesheet" href="{% static 'css/manual_search.css' %}?v=20261204-c17">
 <link rel="stylesheet" href="{% static 'css/dispatch.css' %}?v=20261204-c11">
-<link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=9">
+<link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=11">
 {% endblock css %}
 
 {% block js %}
@@ -59,26 +59,7 @@ dispatch-search-page manual-search-page
         {% endif %}
 
         <section class="manual-search-primary" aria-label="Dispatch keyword search">
-            <div class="search-aircraft-controls">
-                {% include "includes/manual_search_select.html" with search_route="dispatch_search" aircraft_select_id="dispatch-search-aircraft" %}
-            </div>
-            <span class="manual-search-primary-icon" aria-hidden="true">
-                <i class="bi bi-search"></i>
-            </span>
-            <div class="manual-search-primary-field">
-                <label for="dispatch-search-query">검색어 입력<span class="search-desktop-scope">{% if selected_dispatch_manual_type %} · {{ selected_dispatch_manual_type }}{% elif search_type == "message" %} · Message{% elif search_type == "fault" %} · Fault Code{% endif %}</span></label>
-                <input type="text"
-                    id="dispatch-search-query"
-                    name="q"
-                    value="{{ query }}"
-                    class="form-control"
-                    placeholder="검색어를 입력하세요"
-                    autocomplete="off">
-            </div>
-            <button type="submit" class="btn btn-primary manual-search-primary-submit">
-                Search
-            </button>
-            <p class="mobile-search-scope" data-mobile-search-scope aria-live="polite"></p>
+            {% include "includes/manual_search_select.html" with search_route="dispatch_search" aircraft_select_id="dispatch-search-aircraft" query_input_id="dispatch-search-query" %}
             <details class="mobile-search-mode" data-mobile-mode-panel>
                 <summary>검색 방식</summary>
                 <label for="dispatch-mobile-search-mode" class="visually-hidden">검색 방식</label>

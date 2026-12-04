@@ -225,7 +225,7 @@ class ManualPackageFileTests(TestCase):
         )
         response = self.client.get(reverse("manual_home"))
 
-        self.assertContains(response, "manual_library.css?v=20261122-c3")
+        self.assertContains(response, "manual_library.css?v=20261204-c4")
         self.assertContains(response, 'class="sidebar-tree-root"')
         self.assertContains(response, "B737")
         self.assertContains(response, "AMM")
@@ -295,7 +295,7 @@ class ManualPackageFileTests(TestCase):
         response = self.client.get(reverse("home"))
 
         self.assertContains(response, "data-aircraft-family-select", count=4)
-        self.assertContains(response, "<strong>B7470-TEST</strong> 세부 기종")
+        self.assertContains(response, "<strong>B7470-TEST</strong> 기종")
         groups = {
             family["name"]: {variant["name"] for variant in family["variants"]}
             for family in response.context["dashboard_aircraft_families"]
@@ -325,8 +325,9 @@ class ManualPackageFileTests(TestCase):
         self.assertContains(response, "Recent Updates")
         self.assertContains(response, "2026-10-27")
         self.assertNotContains(response, "27 OCT 2026")
-        self.assertContains(response, "portal_home.css?v=20261204-c44")
-        self.assertContains(response, "manual_search_select.css?v=9")
+        self.assertContains(response, "portal_home.css?v=20261204-c45")
+        self.assertContains(response, "manual_search_select.css?v=11")
+        self.assertContains(response, 'class="search-query-row"')
         self.assertContains(response, "B737")
         self.assertContains(response, "AMM")
         self.assertContains(response, "Aircraft Maintenance Workspace")
@@ -334,7 +335,10 @@ class ManualPackageFileTests(TestCase):
         self.assertContains(response, '<article class="home-update-item">')
         self.assertContains(response, "home-manual-amm")
         self.assertContains(response, 'class="home-section-search"')
+        self.assertContains(response, '<h2 id="home-manual-search-title">Manual Search</h2>')
         self.assertContains(response, 'id="home-search-aircraft" name="aircraft"')
+        self.assertContains(response, 'id="home-manual-search" name="q"')
+        self.assertContains(response, '<label for="home-manual-search">')
         self.assertContains(response, 'id="manual_search-manual-type"')
         self.assertContains(response, "data-search-manual")
         self.assertContains(
@@ -352,6 +356,10 @@ class ManualPackageFileTests(TestCase):
         self.assertEqual(response.context["hero_image_url"], "")
         self.assertNotIn("image_url", response.context["dashboard_aircrafts"][0])
         rendered_html = response.content.decode()
+        self.assertLess(
+            rendered_html.index('id="manual_search-manual-type"'),
+            rendered_html.index('id="home-manual-search"'),
+        )
         self.assertNotRegex(
             rendered_html,
             r'<a\b[^>]*class="home-aircraft-identity"',
@@ -1306,6 +1314,7 @@ class ManualSearchContentPageTests(TestCase):
 
         self.assertNotContains(response, 'id="manual-search-filter"')
         self.assertNotContains(response, "manual-filter-mobile-toggle")
+        self.assertContains(response, 'id="manual-search-query" name="q"')
 
     def setUp(self):
         self.user = get_user_model().objects.create_user(
@@ -1357,7 +1366,7 @@ class ManualSearchContentPageTests(TestCase):
         self.assertContains(response, "data-search-manual")
         self.assertContains(response, 'class="manual-search-results"')
         self.assertContains(response, "manual_search.css?v=20261204-c17")
-        self.assertContains(response, "manual_search_select.css?v=9")
+        self.assertContains(response, "manual_search_select.css?v=11")
         self.assertContains(response, "manual_search.js?v=11")
 
     def test_manual_search_accepts_multiple_manual_types(self):
@@ -1775,7 +1784,7 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertEqual(response.context["initial_viewer_url"], "")
         self.assertIsNone(response.context["initial_chapter"])
         self.assertEqual(len(response.context["matching_chapters"]), 1)
-        self.assertContains(response, "mobile_override.css?v=20261113-c8")
+        self.assertContains(response, "mobile_override.css?v=20261204-c9")
         self.assertContains(response, 'class="mobile-bottom-nav"')
 
     def test_chapter_list_search_results_expose_valid_pk_for_viewer_links(self):
