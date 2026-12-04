@@ -1,0 +1,31 @@
+<div class="manual-search-primary-aircraft">
+    <label for="{{ aircraft_select_id }}">기종</label>
+    <select id="{{ aircraft_select_id }}" name="aircraft" class="form-select">
+        <option value="">전체 기종</option>
+        {% for aircraft in aircrafts %}
+        <option value="{{ aircraft.id }}" data-aircraft-name="{{ aircraft.name }}"
+            {% if selected_aircraft == aircraft.id|stringformat:"s" %}selected{% endif %}>
+            {{ aircraft.maker }} - {{ aircraft.name }}
+        </option>
+        {% endfor %}
+    </select>
+</div>
+<div class="manual-search-primary-type">
+    <label for="{{ search_route }}-manual-type">매뉴얼</label>
+    <select id="{{ search_route }}-manual-type" name="manual_type"
+        class="form-select" data-search-manual disabled>
+        <option value="">전체 매뉴얼</option>
+        {% if search_route == "manual_search" and sidebar_common_groups %}
+        <option value="COMMON" data-aircraft="">공통 매뉴얼</option>
+        {% endif %}
+        {% for tree in sidebar_search_trees %}
+            {% if tree.route == search_route %}
+                {% for aircraft in tree.aircrafts %}
+                    {% for manual in aircraft.manuals %}
+                    <option value="{{ manual.value }}" data-aircraft="{{ aircraft.id }}">{{ manual.label }}</option>
+                    {% endfor %}
+                {% endfor %}
+            {% endif %}
+        {% endfor %}
+    </select>
+</div>

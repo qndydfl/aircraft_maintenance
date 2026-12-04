@@ -49,20 +49,28 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    const manualTreeSummary = sidebar.querySelector(
-        ".sidebar-tree-root > summary"
-    );
-
-    if (manualTreeSummary) {
-        manualTreeSummary.addEventListener("click", function (event) {
+    sidebar.querySelectorAll(".sidebar-tree-root > summary").forEach(function (summary) {
+        summary.addEventListener("click", function (event) {
             if (!mobileQuery.matches && body.classList.contains("sidebar-collapsed")) {
                 event.preventDefault();
                 body.classList.remove("sidebar-collapsed");
                 window.localStorage.setItem("manualPortalSidebarCollapsed", "0");
-                manualTreeSummary.parentElement.open = true;
+                summary.parentElement.open = true;
             }
         });
+    });
+
+    function focusSearchInput() {
+        if (["#manual-search-query", "#dispatch-search-query"].includes(window.location.hash)) {
+            const input = document.getElementById(window.location.hash.slice(1));
+            if (input) {
+                input.focus();
+            }
+        }
     }
+
+    focusSearchInput();
+    window.addEventListener("hashchange", focusSearchInput);
 
     if (collapseButton) {
         collapseButton.addEventListener("click", function () {

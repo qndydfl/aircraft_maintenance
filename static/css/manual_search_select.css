@@ -1,0 +1,164 @@
+/* Shared aircraft, manual, and mode selectors. */
+.home-section-search,
+.manual-search-form {
+    --search-select-font-weight: 750;
+    --search-option-font-weight: 700;
+    --search-scope-font-weight: 700;
+}
+
+.home-search-selects {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.home-search-selects > div,
+.search-aircraft-controls > div {
+    min-width: 0;
+}
+
+.home-search-selects label {
+    margin-bottom: 0.2rem;
+    color: var(--home-muted);
+    font-size: var(--manual-search-text-xs);
+    font-weight: 850;
+}
+
+.search-aircraft-controls {
+    display: contents;
+}
+
+.is-search-ready .search-aircraft-controls {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.is-search-ready .search-aircraft-controls > div {
+    display: grid;
+    grid-column: auto;
+    min-width: 0;
+    gap: 0.15rem;
+}
+
+.manual-search-form .manual-search-primary-aircraft {
+    min-width: 0;
+    display: grid;
+    gap: 0.15rem;
+}
+
+@media (min-width: 48.0625rem) {
+    .manual-search-form :is(.manual-search-primary-aircraft, .manual-search-primary-type) label {
+        color: #64748b;
+        font-size: var(--manual-search-text-xs);
+        font-weight: 850;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .manual-search-form :is(.manual-search-primary-aircraft, .manual-search-primary-type) select {
+        min-width: 0;
+        height: 2rem;
+        padding-block: 0.15rem;
+        border-radius: 0.55rem;
+        font-size: var(--manual-search-text-base) !important;
+    }
+}
+
+:is(.home-section-search, .manual-search-form) .form-select {
+    color: #1e40af;
+    background-color: #eff6ff;
+    border-color: #93b4ea;
+    font-weight: var(--search-select-font-weight);
+}
+
+:is(.home-section-search, .manual-search-form) .form-select:has(option:checked:not([value=""]):not([value="all"])) {
+    background-color: #dbeafe;
+    border-color: #60a5fa;
+}
+
+:is(.home-section-search, .manual-search-form) .form-select:focus-visible {
+    outline: 0.18rem solid rgba(96, 165, 250, 0.55);
+    outline-offset: 0.12rem;
+}
+
+:is(.home-section-search, .manual-search-form) .form-select option {
+    font-weight: var(--search-option-font-weight);
+}
+
+:is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input) {
+    width: 100%;
+    min-width: 0;
+    height: 2.8rem;
+    min-height: 2.8rem;
+    padding: 0.55rem 0.75rem;
+    color: #0f172a;
+    background: #f8fbff;
+    border: 2px solid #93b4ea;
+    border-radius: 0.65rem;
+    box-shadow: inset 0 1px 2px rgba(30, 64, 175, 0.08);
+    font-size: 1rem;
+    font-weight: 650;
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+:is(.home-section-search button, .manual-search-primary-submit) {
+    align-self: end;
+    height: 2.8rem;
+    min-height: 2.8rem;
+}
+
+:is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input)::placeholder {
+    color: #64748b;
+    font-weight: 500;
+    opacity: 1;
+}
+
+:is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input):focus {
+    background: #fff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.22rem rgba(37, 99, 235, 0.2);
+    outline: none;
+}
+
+:is(.home-section-search, .manual-search-form) [data-mobile-search-scope] {
+    color: #475569;
+    font-weight: var(--search-scope-font-weight);
+}
+
+@media (max-width: 48rem) {
+    .home-search-selects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+    }
+
+    .search-aircraft-controls > div {
+        grid-column: 1 / -1;
+    }
+
+    .is-search-ready .search-aircraft-controls > div {
+        grid-column: auto;
+    }
+
+    :is(.home-search-selects, .search-aircraft-controls) > div {
+        min-width: 0;
+    }
+
+    :is(.home-search-selects, .search-aircraft-controls) > div label {
+        margin-bottom: 0.2rem;
+        font-size: 0.75rem;
+        line-height: 1.2;
+    }
+
+    :is(.home-search-selects, .search-aircraft-controls) > div select {
+        width: 100%;
+        min-width: 0;
+        height: 2.375rem;
+        min-height: 2.375rem;
+        padding: 0.35rem 1.75rem 0.35rem 0.5rem;
+        font-size: clamp(0.75rem, 3.2vw, 0.875rem) !important;
+        line-height: 1.2;
+    }
+}

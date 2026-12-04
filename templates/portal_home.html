@@ -5,11 +5,13 @@
 {% block body_class %}portal-home-page{% endblock body_class %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261203-c32" />
+<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261204-c44" />
+<link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=9" />
 {% endblock css %}
 
 {% block js %}
 <script defer src="{% static 'js/portal_home.js' %}?v=20261203-2"></script>
+<script defer src="{% static 'js/manual_search.js' %}?v=11"></script>
 {% endblock js %}
 
 {% block navbar_content %}
@@ -37,7 +39,10 @@
 
     <div class="home-content-layout">
         <main class="home-primary-column">
-            <form method="get" action="{% url 'manual_search' %}" class="home-section-search" role="search">
+            <form method="get" action="{% url 'manual_search' %}" class="home-section-search" role="search" data-home-search>
+                <div class="home-search-selects">
+                    {% include "includes/manual_search_select.html" with search_route="manual_search" aircraft_select_id="home-search-aircraft" aircrafts=dashboard_aircrafts selected_aircraft="" %}
+                </div>
                 <span class="home-section-search-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
                 <div class="home-section-search-field">
                     <label for="home-manual-search">메뉴얼 검색</label>
@@ -45,6 +50,7 @@
                         placeholder="검색어를 입력하세요." autocomplete="off" />
                 </div>
                 <button type="submit">Search</button>
+                <p class="home-search-scope" data-mobile-search-scope aria-live="polite"></p>
             </form>
 
             <section class="home-aircraft-section" aria-labelledby="home-aircraft-title">
@@ -61,7 +67,7 @@
                     {% for family in dashboard_aircraft_families %}
                     <div class="home-aircraft-family" data-aircraft-family>
                         <div class="home-aircraft-family-picker" hidden>
-                            <label for="home-aircraft-family-{{ forloop.counter }}"><strong>{{ family.name|default:family.variants.0.name }}</strong> 세부 기종</label>
+                            <label for="home-aircraft-family-{{ forloop.counter }}"><strong>{{ family.name|default:family.variants.0.name }}</strong> 기종</label>
                             <select id="home-aircraft-family-{{ forloop.counter }}" data-aircraft-family-select>
                                 <option value="" selected>선택</option>
                                 {% for variant in family.variants %}

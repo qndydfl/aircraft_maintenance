@@ -1,4 +1,4 @@
-const CACHE_NAME = "manual-portal-static-v215";
+const CACHE_NAME = "manual-portal-static-v223";
 
 const STATIC_ASSETS = [
     "/static/manifest.webmanifest",
@@ -17,6 +17,7 @@ const STATIC_ASSETS = [
     "/static/css/manual_detail.css",
     "/static/css/manual_pdf_viewer.css",
     "/static/css/manual_search.css",
+    "/static/css/manual_search_select.css",
     "/static/css/portal_home.css",
     "/static/css/portal_components.css",
     "/static/css/mobile_override.css",

@@ -3,11 +3,12 @@
 {% load manual_extras %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/manual_search.css' %}?v=20261203-c8">
+<link rel="stylesheet" href="{% static 'css/manual_search.css' %}?v=20261204-c17">
+<link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=9">
 {% endblock css %}
 
 {% block js %}
-<script src="{% static 'js/manual_search.js' %}?v=4"></script>
+<script defer src="{% static 'js/manual_search.js' %}?v=11"></script>
 {% endblock js %}
 
 {% block body_class %}
@@ -29,95 +30,35 @@ manual-search-page
 <div class="manual-search-workspace">
     <form method="get"
         class="manual-search-form"
+        data-search-route="manual_search"
         data-loading-title="Searching Manuals"
         data-loading-message="Scanning indexed manual pages...">
 
-        <button class="btn manual-filter-mobile-toggle d-md-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#manual-search-filter"
-            aria-expanded="false"
-            aria-controls="manual-search-filter">
-            <span><i class="bi bi-sliders" aria-hidden="true"></i> 
-                <span class="filter-toggle-label">Show Search Options</span>
-            </span>
-            <i class="bi bi-chevron-down manual-filter-toggle-chevron" aria-hidden="true"></i>
-        </button>
-
-        <aside id="manual-search-filter"
-            class="manual-search-filter-panel collapse d-md-block"
-            aria-label="Manual search filters">
-            <div class="manual-filter-heading">
-                <div>
-                    <span class="manual-filter-eyebrow">검색 필터</span>
-                </div>
-                <a href="{% url 'manual_search' %}{% if query %}?q={{ query|urlencode }}{% endif %}"
-                    class="manual-filter-reset">Reset</a>
-            </div>
-
-            <fieldset class="manual-filter-section manual-type-fieldset">
-                <legend class="form-label">Manual Type</legend>
-                <div class="manual-type-options">
-                    {% for group in manual_type_groups %}
-                        <div class="manual-type-group">
-                            <span class="manual-type-group-title">{{ group.label }}</span>
-                            <div class="manual-type-group-options">
-                                {% for option in group.options %}
-                                    <input type="checkbox"
-                                        class="btn-check"
-                                        name="manual_type"
-                                        value="{{ option.value }}"
-                                        id="manual-type-{{ forloop.parentloop.counter }}-{{ forloop.counter }}"
-                                        autocomplete="off"
-                                        {% if option.value in selected_manual_type_values %}checked{% endif %}>
-                                    <label class="btn btn-outline-secondary manual-type-option"
-                                        for="manual-type-{{ forloop.parentloop.counter }}-{{ forloop.counter }}">
-                                        {{ option.label }}
-                                    </label>
-                                {% endfor %}
-                            </div>
-                        </div>
-                    {% endfor %}
-                    <p class="manual-type-help mb-0">선택하지 않으면 전체 매뉴얼을 검색합니다.</p>
-                </div>
-            </fieldset>
-
-            <button type="submit" class="manual-filter-apply">
-                <span>검색 적용</span>
-            </button>
-        </aside>
+        {% for value in selected_manual_type_values %}
+        <input type="hidden" name="manual_type" value="{{ value }}">
+        {% endfor %}
 
         <section class="manual-search-primary" aria-label="Manual keyword search">
-            <div class="manual-search-primary-aircraft">
-                <label for="manual-search-aircraft">Aircraft</label>
-                <select name="aircraft"
-                    id="manual-search-aircraft"
-                    class="form-select">
-                    <option value="">ALL Aircraft</option>
-                    {% for aircraft in aircrafts %}
-                        <option value="{{ aircraft.id }}"
-                            {% if selected_aircraft == aircraft.id|stringformat:"s" %}selected{% endif %}>
-                            {{ aircraft.maker }} - {{ aircraft.name }}
-                        </option>
-                    {% endfor %}
-                </select>
+            <div class="search-aircraft-controls">
+                {% include "includes/manual_search_select.html" with search_route="manual_search" aircraft_select_id="manual-search-aircraft" %}
             </div>
-            <span class="manual-search-primary-icon" aria-hidden="true">
-                <i class="bi bi-search"></i>
-            </span>
-            <div class="manual-search-primary-field">
-                <label for="manual-search-query">검색어 입력</label>
-                <input type="text"
-                    id="manual-search-query"
-                    name="q"
-                    value="{{ query }}"
-                    class="form-control"
-                    placeholder="검색어를 입력하세요"
-                    autocomplete="off">
-            </div>
-            <button type="submit" class="btn btn-primary manual-search-primary-submit">
-                Search
-            </button>
+                <span class="manual-search-primary-icon" aria-hidden="true">
+                    <i class="bi bi-search"></i>
+                </span>
+                <div class="manual-search-primary-field">
+                    <label for="manual-search-query">검색어 입력{% if selected_manual_types %}<span class="search-desktop-scope"> · {{ selected_manual_types|join:", " }}</span>{% endif %}</label>
+                    <input type="text"
+                        id="manual-search-query"
+                        name="q"
+                        value="{{ query }}"
+                        class="form-control"
+                        placeholder="검색어를 입력하세요"
+                        autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn-primary manual-search-primary-submit">
+                    Search
+                </button>
+                <p class="mobile-search-scope" data-mobile-search-scope aria-live="polite"></p>
         </section>
     </form>
 

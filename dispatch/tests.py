@@ -35,15 +35,46 @@ class DispatchSearchViewTests(TestCase):
         self.aircraft = Aircraft.objects.create(name="B737-800", maker="BOEING")
         self.url = reverse("dispatch_search")
 
-    def test_mobile_filter_is_initially_collapsed_without_a_query(self):
-        response = self.client.get(self.url)
+    def test_dispatch_search_modes_are_available_from_sidebar(self):
+        response = self.client.get(self.url, {"search_type": "fault"})
+        self.assertContains(response, "manual_search_select.css?v=9")
+        self.assertContains(response, 'id="dispatch_search-manual-type"')
+        self.assertContains(response, "data-search-manual")
 
+        self.assertNotContains(response, 'id="dispatch-search-filter"')
+        self.assertNotContains(response, "manual-filter-mobile-toggle")
+        self.assertContains(response, "?search_type=message#dispatch-search-query")
+        self.assertContains(response, "?search_type=fault#dispatch-search-query")
+        self.assertContains(response, '<input type="hidden" name="search_type" value="fault">')
+        self.assertContains(response, '<option value="fault" selected>Fault Code</option>')
+
+    def test_sidebar_dispatch_manual_scope_limits_pdf_results(self):
+        for code in ("MEL", "CDL"):
+            manual = ManualFile.objects.create(
+                aircraft=self.aircraft, manual_type=code, file=f"manuals/{code}.pdf"
+            )
+            ManualFilePDFPage.objects.create(
+                manual_file=manual, page_number=1, text="HYD PRESS LOW"
+            )
+
+        pk = self.aircraft.pk
+        response = self.client.get(self.url)
         self.assertContains(
-            response, 'class="manual-search-filter-panel collapse d-md-block"'
+            response, f'{self.url}?aircraft={pk}&amp;manual_type=CDL#dispatch-search-query'
         )
         self.assertContains(
-            response, 'class="btn manual-filter-mobile-toggle d-md-none collapsed"'
+            response, f'<option value="CDL" data-aircraft="{pk}">CDL</option>'
         )
+
+        selected = self.client.get(
+            self.url, {"aircraft": pk, "manual_type": "CDL", "q": "HYD PRESS LOW"}
+        )
+        self.assertContains(selected, 'name="manual_type" value="CDL"')
+        self.assertContains(
+            selected, 'class="sidebar-tree-link active" data-search-manual-link="CDL"'
+        )
+        self.assertEqual(selected.context["cdl_page_data"]["total"], 1)
+        self.assertEqual(selected.context["mel_page_data"]["total"], 0)
 
     def test_message_search_is_exact_without_wildcards_for_mel_rows(self):
         MelDispatchItem.objects.create(

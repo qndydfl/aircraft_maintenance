@@ -325,7 +325,8 @@ class ManualPackageFileTests(TestCase):
         self.assertContains(response, "Recent Updates")
         self.assertContains(response, "2026-10-27")
         self.assertNotContains(response, "27 OCT 2026")
-        self.assertContains(response, "portal_home.css?v=20261203-c32")
+        self.assertContains(response, "portal_home.css?v=20261204-c44")
+        self.assertContains(response, "manual_search_select.css?v=9")
         self.assertContains(response, "B737")
         self.assertContains(response, "AMM")
         self.assertContains(response, "Aircraft Maintenance Workspace")
@@ -333,6 +334,12 @@ class ManualPackageFileTests(TestCase):
         self.assertContains(response, '<article class="home-update-item">')
         self.assertContains(response, "home-manual-amm")
         self.assertContains(response, 'class="home-section-search"')
+        self.assertContains(response, 'id="home-search-aircraft" name="aircraft"')
+        self.assertContains(response, 'id="manual_search-manual-type"')
+        self.assertContains(response, "data-search-manual")
+        self.assertContains(
+            response, f'<option value="{self.aircraft.pk}:AMM" data-aircraft="{self.aircraft.pk}">AMM</option>'
+        )
         self.assertContains(response, 'class="home-aircraft-list"')
         self.assertContains(response, 'class="home-aircraft-row"')
         self.assertContains(response, '<div class="home-aircraft-identity">')
@@ -1151,7 +1158,7 @@ class CalculatorClockLayoutTests(TestCase):
         home_response = self.client.get(reverse("home"))
 
         self.assertContains(calculator_response, 'id="app-sidebar"')
-        self.assertContains(calculator_response, "sidebar_layout.css?v=17")
+        self.assertContains(calculator_response, "sidebar_layout.css?v=19")
         self.assertContains(calculator_response, "Manual Library")
         self.assertContains(calculator_response, "Dispatch")
         self.assertContains(calculator_response, "app-navbar-shared-revision")
@@ -1172,7 +1179,7 @@ class CalculatorClockLayoutTests(TestCase):
             calculator_html.index('class="app-navbar-ending'),
         )
         self.assertContains(home_response, 'id="app-sidebar"')
-        self.assertContains(home_response, "sidebar_layout.css?v=17")
+        self.assertContains(home_response, "sidebar_layout.css?v=19")
         self.assertContains(home_response, "app-navbar-shared-revision")
         self.assertContains(home_response, "app-navbar-session-user")
         self.assertContains(home_response, "app-navbar-session-logout")
@@ -1272,15 +1279,33 @@ class ManualFilePDFEndpointTests(TestCase):
 
 
 class ManualSearchContentPageTests(TestCase):
-    def test_mobile_filter_is_initially_collapsed_without_a_query(self):
+    def test_sidebar_manual_link_selects_aircraft_and_manual(self):
+        response = self.client.get(reverse("manual_search"))
+        url = reverse("manual_search")
+        pk = self.aircraft.pk
+        self.assertContains(
+            response, f'{url}?aircraft={pk}&amp;manual_type={pk}%3AMEL#manual-search-query'
+        )
+
+        selected = self.client.get(url, {"aircraft": pk, "manual_type": f"{pk}:MEL"})
+        self.assertEqual(selected.context["selected_aircraft"], str(pk))
+        self.assertIn(f"{pk}:MEL", selected.context["selected_manual_type_values"])
+        self.assertContains(selected, '<span class="search-desktop-scope"> · MEL</span>')
+        self.assertContains(
+            selected, f'<option value="{pk}:MEL" data-aircraft="{pk}">MEL</option>'
+        )
+        self.assertContains(
+            selected, f'class="sidebar-tree-link active" data-search-manual-link="{pk}:MEL"'
+        )
+        self.assertContains(
+            selected, f'<input type="hidden" name="manual_type" value="{pk}:MEL">'
+        )
+
+    def test_search_page_has_no_inline_filter_panel(self):
         response = self.client.get(reverse("manual_search"))
 
-        self.assertContains(
-            response, 'class="manual-search-filter-panel collapse d-md-block"'
-        )
-        self.assertContains(
-            response, 'class="btn manual-filter-mobile-toggle d-md-none collapsed"'
-        )
+        self.assertNotContains(response, 'id="manual-search-filter"')
+        self.assertNotContains(response, "manual-filter-mobile-toggle")
 
     def setUp(self):
         self.user = get_user_model().objects.create_user(
@@ -1328,15 +1353,12 @@ class ManualSearchContentPageTests(TestCase):
         self.assertEqual(response.context["result_match_count"], 1)
         self.assertContains(response, 'class="manual-search-workspace"')
         self.assertContains(response, 'class="manual-search-primary-aircraft"')
-        self.assertContains(response, 'class="manual-search-filter-panel')
+        self.assertContains(response, 'id="manual_search-manual-type"')
+        self.assertContains(response, "data-search-manual")
         self.assertContains(response, 'class="manual-search-results"')
-        self.assertContains(response, "manual_search.css?v=20261203-c8")
-        rendered = response.content.decode()
-        self.assertLess(
-            rendered.index('id="manual-search-filter"'),
-            rendered.index('id="manual-search-query"'),
-        )
-        self.assertContains(response, "manual_search.js?v=4")
+        self.assertContains(response, "manual_search.css?v=20261204-c17")
+        self.assertContains(response, "manual_search_select.css?v=9")
+        self.assertContains(response, "manual_search.js?v=11")
 
     def test_manual_search_accepts_multiple_manual_types(self):
         cdl = ManualFile.objects.create(

@@ -16,27 +16,6 @@ body.dispatch-search-page .app-container {
     font-weight: 700;
 }
 
-@media (min-width: 48.0625rem) {
-    .dispatch-search-workspace {
-        grid-template-columns: minmax(11rem, 24%) minmax(0, 1fr);
-        align-items: stretch;
-    }
-
-    .dispatch-search-form .manual-search-primary {
-        grid-area: 1 / 2;
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr) auto;
-    }
-
-    .dispatch-search-form .manual-search-filter-panel {
-        grid-area: 1 / 1;
-        align-content: center;
-    }
-
-    .dispatch-search-results {
-        grid-column: 1 / -1;
-    }
-}
-
 .dispatch-search-results > * {
     margin-bottom: 0 !important;
 }
@@ -63,8 +42,7 @@ body.dispatch-search-page .app-container {
 }
 
 .dispatch-ref-card,
-.mel-result-card,
-.candidate-card {
+.mel-result-card {
     position: relative;
     overflow: hidden;
     padding: 0.8125rem;
@@ -76,8 +54,7 @@ body.dispatch-search-page .app-container {
 }
 
 .dispatch-ref-card::before,
-.mel-result-card::before,
-.candidate-card::before {
+.mel-result-card::before {
     content: "";
     position: absolute;
     inset: 0 0 auto 0;

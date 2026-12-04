@@ -20,7 +20,6 @@
     }
 
     body:not(.pdf-viewer-page) .section-title,
-    body:not(.pdf-viewer-page) .card-title,
     body:not(.pdf-viewer-page) .portal-card h5,
     body:not(.pdf-viewer-page) .aircraft-title {
         font-size: var(--desktop-card-title);
@@ -432,7 +431,6 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     }
 
     .section-title,
-    .card-title,
     .aircraft-title {
         font-size: var(--mobile-card-title);
     }
@@ -486,8 +484,6 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
 
     .portal-card .card-body,
     .portal-detail-card .card-body,
-    .manual-group-card .card-body,
-    .candidate-card .card-body,
     .portal-list-card .card-body,
     .dispatch-search-card .card-body,
     .dispatch-detail-card .card-body,
@@ -501,69 +497,6 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
 
     .modal-dialog {
         margin: 0.75rem;
-    }
-
-    /* Shared mobile search layout for Manual and Dispatch Search. */
-    body.manual-search-page .mobile-filter-toggle,
-    body.dispatch-search-page .mobile-filter-toggle {
-        min-height: 2.5rem;
-        margin-bottom: 0.75rem !important;
-        padding: 0.45rem 0.75rem;
-        font-size: var(--mobile-button-font);
-        font-weight: 750;
-        line-height: 1.2;
-    }
-
-    body.manual-search-page .mobile-filter-collapse,
-    body.dispatch-search-page .mobile-filter-collapse {
-        margin-bottom: 0.875rem !important;
-        border-radius: 0.75rem;
-    }
-
-    body.manual-search-page .mobile-filter-collapse > .card-body,
-    body.dispatch-search-page .mobile-filter-collapse > .card-body {
-        padding: 0.75rem;
-    }
-
-    body.manual-search-page .mobile-filter-collapse form .row,
-    body.dispatch-search-page .mobile-filter-collapse form .row {
-        --bs-gutter-x: 0.625rem;
-        --bs-gutter-y: 0.625rem;
-    }
-
-    body.manual-search-page .mobile-filter-collapse .form-label,
-    body.dispatch-search-page .mobile-filter-collapse .form-label {
-        margin-bottom: 0.25rem;
-        font-size: var(--mobile-label);
-        font-weight: 700;
-        line-height: 1.2;
-    }
-
-    body.manual-search-page .mobile-filter-collapse .app-form-control,
-    body.dispatch-search-page .mobile-filter-collapse .app-form-control {
-        min-height: 2.5rem;
-        padding-top: 0.375rem;
-        padding-bottom: 0.375rem;
-        font-size: var(--mobile-input-font);
-        line-height: 1.2;
-    }
-
-    body.manual-search-page .mobile-filter-collapse .form-select,
-    body.dispatch-search-page .mobile-filter-collapse .form-select {
-        font-size: var(--mobile-control-font);
-    }
-
-    body.manual-search-page .mobile-filter-collapse .form-control::placeholder,
-    body.dispatch-search-page .mobile-filter-collapse .form-control::placeholder {
-        font-size: var(--mobile-font);
-    }
-
-    body.manual-search-page .mobile-filter-collapse .app-card-btn,
-    body.dispatch-search-page .mobile-filter-collapse .app-card-btn {
-        min-height: 2.5rem;
-        padding: 0.45rem 0.75rem;
-        font-size: var(--mobile-button-font);
-        line-height: 1.2;
     }
 
     body.manual-search-page .result-tabs,
@@ -809,8 +742,6 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
 @media (hover: none) and (pointer: coarse) {
     .portal-card:hover,
     .portal-detail-card:hover,
-    .manual-group-card:hover,
-    .candidate-card:hover,
     .portal-list-card:hover,
     .dispatch-ref-card:hover,
     .mel-result-card:hover,
@@ -848,8 +779,6 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     }
 }
 
-body.manual-search-page .manual-search-form .manual-search-filter-row .form-label,
-body.manual-search-page .manual-search-form .manual-search-query-row .form-label,
 body.dispatch-search-page .dispatch-search-form .form-label {
     color: var(--label-color) !important;
     font-size: var(--label-size) !important;

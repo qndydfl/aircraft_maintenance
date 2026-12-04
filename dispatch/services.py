@@ -7,6 +7,11 @@ from manuals.revision_utils import extract_revision_info_from_filename
 from manuals.services import build_manual_text_regex, parse_manual_search_query
 
 
+DISPATCH_MANUAL_SOURCES = {
+    "AMM": "ZIP", "FIM": "ZIP", "IPC": "ZIP", "MEL": "PDF", "CDL": "PDF",
+}
+
+
 def extract_manual_file_revision_info(manual_file):
     if not manual_file or not manual_file.file:
         return "", ""

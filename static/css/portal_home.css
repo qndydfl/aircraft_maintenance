@@ -92,7 +92,7 @@ body.portal-home-page .app-sidebar-content > .app-container {
 .home-hero-clocks strong {
     overflow: hidden;
     color: var(--home-heading);
-    font-size: 1.125rem;
+    font-size: var(--font-size-md);
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     text-overflow: ellipsis;
@@ -106,7 +106,7 @@ body.portal-home-page .app-sidebar-content > .app-container {
 .home-hero-clocks small {
     overflow: hidden;
     color: var(--home-muted);
-    font-size: 0.95rem !important;
+    font-size: var(--font-size-base) !important;
     text-overflow: ellipsis;
     white-space: nowrap;
     font-weight: 800;
@@ -160,10 +160,21 @@ body.portal-home-page .app-sidebar-content > .app-container {
     font-size: 1rem;
 }
 
+.home-search-scope {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.8125rem;
+}
+
+.home-search-scope:empty {
+    display: none;
+}
+
 .home-section-search-field {
     min-width: 0;
     display: grid;
     gap: 0.12rem;
+    font-size: var(--font-size-base);
 }
 
 .home-section-search-field label {
@@ -171,33 +182,14 @@ body.portal-home-page .app-sidebar-content > .app-container {
     font-weight: 850;
 }
 
-.home-section-search input[type="search"] {
-    width: 100%;
-    min-width: 0;
-    min-height: 1.7rem;
-    margin: 0.5rem 0 0;
-    padding: 0;
-    color: var(--home-heading);
-    background: transparent;
-    border: 0;
-    font-size: 1.1rem;
-    outline: none;
-    box-shadow: none;
-}
-
-.home-section-search-field input::placeholder {
-    color: #94a3b8;
-}
-
 .home-section-search button {
     min-width: 6rem;
-    min-height: 2.75rem;
     padding: 0.55rem 1rem;
     color: #fff;
     background: var(--home-primary);
     border: 0;
     border-radius: 0.65rem;
-    font-size: 0.88rem;
+    font-size: var(--font-size-base) !important;
     font-weight: 900;
     transition: background-color 150ms ease, box-shadow 150ms ease;
 }
@@ -207,8 +199,7 @@ body.portal-home-page .app-sidebar-content > .app-container {
     box-shadow: 0 0.35rem 0.8rem rgba(37, 99, 235, 0.22);
 }
 
-.home-section-search button:focus-visible,
-.home-section-search input:focus-visible {
+.home-section-search button:focus-visible {
     outline: 0.18rem solid rgba(96, 165, 250, 0.55);
     outline-offset: 0.12rem;
 }
@@ -798,7 +789,7 @@ body.portal-home-page .home-update-revision small {
 
     .home-hero-clocks span,
     body.portal-home-page .home-hero-clocks small {
-        font-size: var(--font-size-xs) !important;
+        font-size: var(--font-size-sm) !important;
     }
 
     .home-dashboard-banner .home-hero-clocks {
@@ -836,14 +827,12 @@ body.portal-home-page .home-update-revision small {
         margin-left: 0;
     }
 
-    .home-section-search-field label,
-    .home-section-search input[type="search"] {
+    .home-section-search-field label {
         font-size: var(--font-size-sm);
     }
 
     body.portal-home-page .home-section-search button {
         min-width: 4.1rem;
-        min-height: 2.45rem;
         padding: 0.4rem 0.55rem;
         font-size: var(--font-size-sm);
     }
@@ -935,6 +924,10 @@ body.portal-home-page .home-update-revision small {
         font-size: var(--font-size-sm);
     }
 
+    .home-aircraft-name small {
+        display: none;
+    }
+
     .home-aircraft-row-open {
         grid-column: 2;
         grid-row: 1;
@@ -985,15 +978,6 @@ body.portal-home-page .home-update-revision small {
 }
 
 @media (max-width: 25rem) {
-    .home-section-search {
-        grid-template-columns: auto minmax(0, 1fr);
-    }
-
-    .home-section-search button {
-        grid-column: 1 / -1;
-        width: 100%;
-    }
-
     .home-aircraft-count {
         display: none;
     }

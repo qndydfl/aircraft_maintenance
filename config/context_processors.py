@@ -53,6 +53,7 @@ def app_sidebar(request):
     manual_groups = []
     common_groups = []
     other_groups = []
+    search_trees = []
     sidebar_all_manuals_active = url_name == "manual_home"
     sidebar_common_active = False
     sidebar_other_active = False
@@ -62,6 +63,8 @@ def app_sidebar(request):
 
         from django.db.models import Count, Prefetch
         from django.urls import reverse
+        from dispatch.services import DISPATCH_MANUAL_SOURCES
+        from manuals.constants import AIRCRAFT_MANUAL_TYPES
 
         from manuals.models import (
             Aircraft,
@@ -69,6 +72,7 @@ def app_sidebar(request):
             ManualChapter,
             ManualFile,
             ManualPackage,
+            ManualType,
             OtherManualCategory,
             OtherManualFile,
         )
@@ -148,6 +152,28 @@ def app_sidebar(request):
             Prefetch("other_categories", queryset=other_category_queryset),
         )
         grouped_aircrafts = {}
+        searchable_types = list(
+            ManualType.objects.filter(is_active=True, is_searchable=True)
+            .prefetch_related("aircraft")
+        )
+        search_trees = [
+            {
+                "route": "manual_search",
+                "label": "Manual Search",
+                "icon": "bi-search",
+                "active": active_section == "search",
+                "aircrafts": [],
+            },
+            {
+                "route": "dispatch_search",
+                "label": "Dispatch",
+                "icon": "bi-exclamation-triangle-fill",
+                "active": active_section == "dispatch",
+                "aircrafts": [],
+            },
+        ]
+        selected_aircraft = request.GET.get("aircraft", "")
+        selected_types = request.GET.getlist("manual_type")
 
         for aircraft in aircrafts:
             manual_links = {}
@@ -347,6 +373,54 @@ def app_sidebar(request):
                 }
             )
 
+            available_search_types = set(AIRCRAFT_MANUAL_TYPES)
+            if searchable_types:
+                available_search_types = {
+                    definition.code
+                    for definition in searchable_types
+                    if definition.applies_to(aircraft)
+                }
+            folder_search_types = {
+                item["label"] for item in other_links if item["count"]
+            }
+            for tree in search_trees:
+                is_dispatch = tree["route"] == "dispatch_search"
+                search_url = reverse(tree["route"])
+                input_id = "dispatch-search-query" if is_dispatch else "manual-search-query"
+                aircraft_pk = str(aircraft.pk)
+                params = {"aircraft": aircraft_pk}
+                is_selected = url_name == tree["route"] and selected_aircraft == aircraft_pk
+                if is_dispatch:
+                    manuals = [
+                        (label, label)
+                        for label, item in sorted(manual_links.items())
+                        if DISPATCH_MANUAL_SOURCES.get(label) == item["mode"]
+                    ]
+                else:
+                    supported = (manual_links.keys() | folder_search_types) & available_search_types
+                    manuals = [
+                        (label, f"{aircraft_pk}:{label}")
+                        for label in sorted(supported - {"COMMON", "OTHER"})
+                    ]
+                    if "OTHER" in folder_search_types:
+                        manuals.append(("OTHER", "OTHER"))
+
+                tree["aircrafts"].append({
+                    "id": aircraft_pk,
+                    "label": aircraft.name,
+                    "is_selected": is_selected,
+                    "url": f"{search_url}?{urlencode(params)}#{input_id}",
+                    "manuals": [
+                        {
+                            "label": label,
+                            "value": value,
+                            "active": is_selected and value in selected_types,
+                            "url": f"{search_url}?{urlencode(dict(params, manual_type=value))}#{input_id}",
+                        }
+                        for label, value in manuals
+                    ],
+                })
+
         manual_groups = [
             {
                 "label": maker,
@@ -401,6 +475,7 @@ def app_sidebar(request):
         "show_app_sidebar": show_sidebar,
         "sidebar_active_section": active_section,
         "sidebar_manual_groups": manual_groups,
+        "sidebar_search_trees": search_trees,
         "sidebar_common_groups": common_groups,
         "sidebar_all_manuals_active": sidebar_all_manuals_active,
         "sidebar_common_active": sidebar_common_active,

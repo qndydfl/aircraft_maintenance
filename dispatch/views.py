@@ -26,6 +26,7 @@ from django.contrib.auth.mixins import (
 )
 from django.http import JsonResponse, HttpResponse
 from .services import (
+    DISPATCH_MANUAL_SOURCES,
     build_structured_search_q,
     build_mel_dispatch_search_q,
     exclude_noisy_mel_dispatch_rows,
@@ -1068,6 +1069,9 @@ class DispatchSearchView(LoginRequiredMixin, TemplateView):
         aircraft_id = self.request.GET.get("aircraft", "").strip()
         query = self.request.GET.get("q", "").strip()
         search_type = self.request.GET.get("search_type", "all").strip().lower()
+        manual_type = self.request.GET.get("manual_type", "").strip().upper()
+        if manual_type not in DISPATCH_MANUAL_SOURCES:
+            manual_type = ""
 
         if search_type in ["keyword", "all", "전체"]:
             search_type = "all"
@@ -1082,6 +1086,7 @@ class DispatchSearchView(LoginRequiredMixin, TemplateView):
         context["query"] = query
         context["manual_pdf_query"] = self.build_manual_pdf_query(query)
         context["search_type"] = search_type
+        context["selected_dispatch_manual_type"] = manual_type
         context["message_mode"] = search_type == "message"
 
         context["saved_dispatch_results"] = []
@@ -1108,6 +1113,10 @@ class DispatchSearchView(LoginRequiredMixin, TemplateView):
             aircraft_qs = aircraft_qs.filter(pk=aircraft_id)
 
         if aircraft_id and not aircraft_qs.exists():
+            return context
+
+        if manual_type:
+            self.populate_manual_results(context, aircraft_qs, (manual_type,))
             return context
 
         search_value, match_mode = parse_search_query(query)
@@ -1319,86 +1328,48 @@ class DispatchSearchView(LoginRequiredMixin, TemplateView):
                     pk=next(iter(related_aircraft_ids))
                 )
 
-        manual_pdf_query = context["manual_pdf_query"]
-        search_value, match_mode = parse_manual_search_query(manual_pdf_query)
+        self.populate_manual_results(context, manual_aircraft_qs, ("AMM", "FIM", "MEL"))
+        return context
 
+    def populate_manual_results(self, context, aircrafts, manual_types):
+        query = context["manual_pdf_query"]
+        search_value, match_mode = parse_manual_search_query(query)
         if not search_value:
-            return context
-
-        package_base = ManualPDFPage.objects.select_related(
-            "chapter",
-            "chapter__package",
-            "chapter__package__aircraft",
-        ).filter(chapter__package__aircraft__in=manual_aircraft_qs)
-
-        file_base = ManualFilePDFPage.objects.select_related(
-            "manual_file",
-            "manual_file__aircraft",
-        ).filter(manual_file__aircraft__in=manual_aircraft_qs)
-
-        text_regex = build_manual_text_regex(search_value, match_mode)
+            return
 
         if match_mode == "contains":
-            package_filter = Q(text__icontains=search_value)
-            file_filter = Q(text__icontains=search_value)
+            text_filter = Q(text__icontains=search_value)
         else:
-            package_filter = Q(text__iregex=text_regex)
-            file_filter = Q(text__iregex=text_regex)
+            text_filter = Q(text__iregex=build_manual_text_regex(search_value, match_mode))
 
-        # AMM
-        context["amm_results"] = prefer_group_content_pages(
-            package_base.filter(chapter__package__manual_type="AMM")
-            .filter(package_filter)
-            .order_by("chapter__task", "chapter__subtask", "page_number"),
-            lambda page: page.chapter.package_id,
-        )
+        for manual_type in manual_types:
+            if DISPATCH_MANUAL_SOURCES[manual_type] == "ZIP":
+                pages = ManualPDFPage.objects.select_related(
+                    "chapter", "chapter__package", "chapter__package__aircraft"
+                ).filter(
+                    text_filter,
+                    chapter__package__aircraft__in=aircrafts,
+                    chapter__package__manual_type=manual_type,
+                ).order_by("chapter__task", "chapter__subtask", "page_number")
+                results = prefer_group_content_pages(pages, lambda page: page.chapter.package_id)
+                score_page = score_package_page
+            else:
+                pages = ManualFilePDFPage.objects.select_related(
+                    "manual_file", "manual_file__aircraft"
+                ).filter(
+                    text_filter,
+                    manual_file__aircraft__in=aircrafts,
+                    manual_file__manual_type=manual_type,
+                )
+                results = prefer_group_content_pages(pages, lambda page: page.manual_file_id)
+                results.sort(key=lambda page: (page.manual_file_id, page.page_number))
+                score_page = score_file_page
 
-        # FIM
-        context["fim_results"] = prefer_group_content_pages(
-            package_base.filter(chapter__package__manual_type="FIM")
-            .filter(package_filter)
-            .order_by("chapter__task", "chapter__subtask", "page_number"),
-            lambda page: page.chapter.package_id,
-        )
+            for page in results:
+                page.viewer_query = query
+                page.recommend_score = score_page(page, query)
+                page.snippet = page.get_snippet(query)
 
-        # MEL - 점수 계산 후 점수순 정렬
-        mel_results = prefer_group_content_pages(
-            file_base.filter(manual_file__manual_type="MEL").filter(file_filter),
-            lambda page: page.manual_file_id,
-        )
-
-        for page in mel_results:
-            page.viewer_query = manual_pdf_query
-            page.recommend_score = score_file_page(page, page.viewer_query)
-            page.snippet = page.get_snippet(page.viewer_query)
-
-        mel_results.sort(
-            key=lambda page: (
-                page.manual_file_id,
-                page.page_number,
-            ),
-        )
-
-        context["mel_results"] = mel_results
-
-        # AMM / FIM 점수 및 snippet
-        for result_group in [
-            context["amm_results"],
-            context["fim_results"],
-        ]:
-            for page in result_group:
-                page.viewer_query = manual_pdf_query
-                page.recommend_score = score_package_page(page, page.viewer_query)
-                page.snippet = page.get_snippet(page.viewer_query)
-
-        context["amm_page_data"] = paginate_result_group(
-            self.request, context["amm_results"], "amm"
-        )
-        context["fim_page_data"] = paginate_result_group(
-            self.request, context["fim_results"], "fim"
-        )
-        context["mel_page_data"] = paginate_result_group(
-            self.request, context["mel_results"], "mel"
-        )
-
-        return context
+            prefix = manual_type.lower()
+            context[f"{prefix}_results"] = results
+            context[f"{prefix}_page_data"] = paginate_result_group(self.request, results, prefix)

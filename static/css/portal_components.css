@@ -40,8 +40,6 @@ body.calculator-page .app-container {
 
 .portal-card,
 .portal-detail-card,
-.manual-group-card,
-.candidate-card,
 .portal-list-card,
 .delete-card,
 .dispatch-ref-card,
@@ -78,8 +76,6 @@ body.calculator-page .app-container {
 
 .portal-card::after,
 .portal-detail-card::after,
-.manual-group-card::after,
-.candidate-card::after,
 .portal-list-card::after,
 .delete-card::after,
 .dispatch-ref-card::after,
@@ -102,8 +98,6 @@ body.calculator-page .app-container {
 
 .portal-card:hover,
 .portal-detail-card:not(.portal-detail-empty-card):hover,
-.manual-group-card:hover,
-.candidate-card:hover,
 .portal-list-card:hover,
 .dispatch-ref-card:hover,
 .mel-result-card:hover,
@@ -118,8 +112,6 @@ body.calculator-page .app-container {
 
 .portal-card .card-body,
 .portal-detail-card .card-body,
-.manual-group-card .card-body,
-.candidate-card .card-body,
 .portal-list-card .card-body,
 .dispatch-search-card .card-body,
 .dispatch-detail-card .card-body,
@@ -133,8 +125,6 @@ body.calculator-page .app-container {
 
 .portal-card::before,
 .portal-detail-card::before,
-.manual-group-card::before,
-.candidate-card::before,
 .portal-list-card::before,
 .dispatch-ref-card::before,
 .mel-result-card::before,
@@ -167,7 +157,6 @@ body.calculator-page .app-container {
         );
 }
 
-.candidate-card::before,
 .dispatch-ref-card::before,
 .mel-result-card::before {
     background:
@@ -428,8 +417,6 @@ body.calculator-page .app-container {
 
     .portal-card:hover,
     .portal-detail-card:not(.portal-detail-empty-card):hover,
-    .manual-group-card:hover,
-    .candidate-card:hover,
     .portal-list-card:hover,
     .dispatch-ref-card:hover,
     .mel-result-card:hover,
@@ -445,8 +432,6 @@ body.calculator-page .app-container {
 @media (prefers-reduced-motion: reduce) {
     .portal-card,
     .portal-detail-card,
-    .manual-group-card,
-    .candidate-card,
     .portal-list-card,
     .delete-card,
     .dispatch-ref-card,
@@ -588,8 +573,6 @@ body.home-page .section-header::after {
 
 .portal-card,
 .portal-detail-card,
-.manual-group-card,
-.candidate-card,
 .portal-list-card,
 .delete-card,
 .dispatch-ref-card,
@@ -609,8 +592,6 @@ body.home-page .section-header::after {
 
 .portal-card::after,
 .portal-detail-card::after,
-.manual-group-card::after,
-.candidate-card::after,
 .portal-list-card::after,
 .delete-card::after,
 .dispatch-ref-card::after,
@@ -622,8 +603,6 @@ body.home-page .section-header::after {
 
 .portal-card:hover,
 .portal-detail-card:not(.portal-detail-empty-card):hover,
-.manual-group-card:hover,
-.candidate-card:hover,
 .portal-list-card:hover,
 .dispatch-ref-card:hover,
 .mel-result-card:hover,
@@ -800,8 +779,6 @@ body.home-page .airbus-card:hover {
 
     .portal-card:hover,
     .portal-detail-card:not(.portal-detail-empty-card):hover,
-    .manual-group-card:hover,
-    .candidate-card:hover,
     .portal-list-card:hover,
     .dispatch-ref-card:hover,
     .mel-result-card:hover,
@@ -821,8 +798,6 @@ body.home-page .airbus-card:hover {
 @media (prefers-reduced-motion: reduce) {
     .portal-card,
     .portal-detail-card,
-    .manual-group-card,
-    .candidate-card,
     .portal-list-card,
     .delete-card,
     .dispatch-ref-card,
@@ -880,7 +855,6 @@ body.pdf-viewer-page .app-container {
     letter-spacing: -0.02em;
 }
 
-.card-title,
 .aircraft-title {
     color: #172033;
     font-size: 1.05rem;
@@ -912,8 +886,6 @@ body.pdf-viewer-page .app-container {
 
 .portal-card,
 .portal-detail-card,
-.manual-group-card,
-.candidate-card,
 .portal-list-card,
 .dispatch-ref-card,
 .mel-result-card,
@@ -930,8 +902,6 @@ body.pdf-viewer-page .app-container {
 
 .portal-card::before,
 .portal-detail-card::before,
-.manual-group-card::before,
-.candidate-card::before,
 .portal-list-card::before,
 .dispatch-ref-card::before,
 .mel-result-card::before,
@@ -942,8 +912,6 @@ body.pdf-viewer-page .app-container {
 
 .portal-card:hover,
 .portal-detail-card:not(.portal-detail-empty-card):hover,
-.manual-group-card:hover,
-.candidate-card:hover,
 .portal-list-card:hover,
 .dispatch-ref-card:hover,
 .mel-result-card:hover,
@@ -953,18 +921,6 @@ body.pdf-viewer-page .app-container {
     box-shadow:
         0 2px 5px rgba(15, 23, 42, 0.05),
         0 16px 32px rgba(15, 23, 42, 0.09);
-}
-
-/* Dispatch */
-
-.dispatch-reference {
-    display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
-    gap: 0.5rem 1rem;
-    padding: 0.75rem;
-    background: var(--surface-soft);
-    border: 1px solid var(--border-soft);
-    border-radius: 0.625rem;
 }
 
 /* Buttons */
@@ -1049,11 +1005,6 @@ body.pdf-viewer-page .app-container {
         width: min(calc(100% - 1rem), 90rem);
     }
 
-    .dispatch-reference {
-        grid-template-columns: 1fr;
-        gap: 0.25rem;
-    }
-
 }
 
 /* Hero and actions */
@@ -1110,9 +1061,7 @@ body.pdf-viewer-page .app-container {
     }
 
     .page-actions .btn,
-    .page-actions .app-action-btn,
-    .form-actions .btn,
-    .form-actions .app-action-btn {
+    .page-actions .app-action-btn {
         width: 100%;
         min-height: 2.75rem;
     }
@@ -1126,8 +1075,6 @@ body.pdf-viewer-page .app-container {
 
     .portal-card .card-body,
     .portal-detail-card .card-body,
-    .manual-group-card .card-body,
-    .candidate-card .card-body,
     .portal-list-card .card-body,
     .dispatch-search-card .card-body,
     .dispatch-detail-card .card-body,
@@ -1155,7 +1102,6 @@ body.pdf-viewer-page .app-container {
         min-height: 2.5rem;
     }
 
-    .dispatch-reference,
     .dispatch-mini-grid,
     .manual-group-info {
         grid-template-columns: 1fr !important;

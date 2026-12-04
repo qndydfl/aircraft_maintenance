@@ -503,8 +503,6 @@ body.pdf-viewer-page .app-container {
 
 .portal-card .card-body,
 .portal-detail-card .card-body,
-.manual-group-card .card-body,
-.candidate-card .card-body,
 .portal-list-card .card-body,
 .dispatch-search-card .card-body,
 .dispatch-detail-card .card-body,
@@ -513,8 +511,7 @@ body.pdf-viewer-page .app-container {
 }
 
 .card-button-group,
-.page-actions,
-.form-actions {
+.page-actions {
     gap: var(--space-2);
 }
 
