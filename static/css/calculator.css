@@ -375,6 +375,13 @@ body.calculator-page .modal.show {
     margin-bottom: 0.625rem;
 }
 
+.date-calculator-card .date-base-row .form-label, 
+.date-calculator-card .date-custom-row .form-label {
+    color: #1104cc;
+    font-size: var(--font-size-compact) !important;
+    font-weight: 800;
+}
+
 .date-base-row,
 .date-custom-row {
     padding: 0.625rem;
@@ -451,7 +458,8 @@ body.calculator-page .modal.show {
 }
 
 .date-base-row .form-control::placeholder,
-.date-input-wrap .form-control::placeholder {
+.date-input-wrap .form-control::placeholder,
+.consumption-hours-input::placeholder {
     font-size: inherit;
     font-weight: inherit;
     color: #94a3b8;
