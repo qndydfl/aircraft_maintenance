@@ -85,13 +85,13 @@ body.pdf-viewer-page .app-container {
     }
 
     .viewer-commandbar .viewer-title {
-        font-size: var(--font-size-md);
+        font-size: var(--font-size-lg);
         line-height: 1.1;
     }
 
     .viewer-commandbar .viewer-subtitle {
         margin-top: 0.05rem;
-        font-size: 0.68rem;
+        font-size: var(--font-size-2xs);
         line-height: 1.1;
     }
 
@@ -158,7 +158,7 @@ body.pdf-viewer-embedded .outline-resizer {
     background: #dbeafe;
     border-radius: 0.25rem;
     padding-inline: 0.25em;
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-lg);
     font-weight: 800;
 }
 
@@ -259,7 +259,7 @@ body.pdf-viewer-embedded .outline-resizer {
 
     border-color: rgba(148, 163, 184, 0.5);
 
-    font-size: 0.76rem;
+    font-size: var(--font-size-xs);
 
     box-shadow:
         0 0.25rem 0.75rem rgba(15, 23, 42, 0.05),
@@ -471,7 +471,7 @@ body.pdf-viewer-embedded .outline-resizer {
 
     color: #0f172a;
 
-    font-size: 0.86rem;
+    font-size: var(--font-size-sm);
     font-weight: 900;
 }
 
@@ -534,7 +534,7 @@ body.pdf-viewer-embedded .outline-resizer {
     color: #1e293b;
     text-decoration: none;
 
-    font-size: 0.8rem;
+    font-size: var(--font-size-label);
     font-weight: 700;
 
     overflow: hidden;
@@ -574,7 +574,7 @@ body.pdf-viewer-embedded .outline-resizer {
     align-items: center;
     justify-content: center;
 
-    font-size: 0.7rem;
+    font-size: var(--font-size-2xs);
     line-height: 1;
 }
 
@@ -588,7 +588,7 @@ body.pdf-viewer-embedded .outline-resizer {
     justify-content: center;
 
     color: #94a3b8;
-    font-size: 0.72rem;
+    font-size: var(--font-size-xs);
 }
 
 .outline-children-collapsed {
@@ -597,7 +597,7 @@ body.pdf-viewer-embedded .outline-resizer {
 
 .outline-empty {
     color: #64748b;
-    font-size: 0.8rem;
+    font-size: var(--font-size-label);
 }
 
 .outline-resizer {
@@ -660,7 +660,7 @@ body.pdf-viewer-embedded .outline-resizer {
     }
 
     .viewer-workspace .viewer-contents-toggle i {
-        font-size: 0.72rem;
+        font-size: var(--font-size-xs);
         transition: transform 160ms ease;
     }
 
@@ -772,7 +772,7 @@ body.pdf-viewer-embedded .outline-resizer {
 
     .viewer-workspace .viewer-panel-title {
         color: #0d6efd;
-        font-size: 1.25rem;
+        font-size: var(--font-size-lg);
         font-weight: 900;
         line-height: 1.2;
         overflow-wrap: anywhere;
@@ -780,7 +780,7 @@ body.pdf-viewer-embedded .outline-resizer {
 
     .viewer-workspace .viewer-panel-subtitle {
         color: #475569;
-        font-size: 0.85rem;
+        font-size: var(--font-size-sm);
         font-weight: 700;
         line-height: 1.3;
         overflow-wrap: anywhere;
@@ -796,7 +796,7 @@ body.pdf-viewer-embedded .outline-resizer {
         color: #475569;
         border-bottom: 1px solid rgba(148, 163, 184, 0.2);
 
-        font-size: 0.72rem;
+        font-size: var(--font-size-xs);
         font-weight: 900;
     }
 
@@ -823,7 +823,7 @@ body.pdf-viewer-embedded .outline-resizer {
     border: 1px solid rgba(148, 163, 184, 0.5);
     border-radius: 999rem;
 
-    font-size: 0.68rem;
+    font-size: var(--font-size-2xs);
     font-weight: 800;
 }
 
@@ -848,7 +848,7 @@ body.pdf-viewer-embedded .outline-resizer {
     background: #2563eb;
     border-radius: 999rem;
 
-    font-size: 0.68rem;
+    font-size: var(--font-size-2xs);
     font-style: normal;
     font-weight: 900;
 }
@@ -1034,7 +1034,7 @@ body.pdf-viewer-embedded .outline-resizer {
 }
 
 .viewer-loading-title {
-    font-size: 0.95rem;
+    font-size: var(--font-size-compact);
     font-weight: 900;
 }
 
@@ -1091,7 +1091,7 @@ body.pdf-viewer-embedded .outline-resizer {
     color: #111827;
     background: rgba(255, 255, 255, 0.94);
 
-    font-size: 0.76rem;
+    font-size: var(--font-size-xs);
     font-weight: 900;
 
     box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.28);
@@ -1152,7 +1152,7 @@ body.pdf-viewer-embedded .outline-resizer {
 
     border-radius: 999rem;
 
-    font-size: 0.72rem;
+    font-size: var(--font-size-xs);
     font-weight: 850;
     white-space: nowrap;
 }
@@ -1162,7 +1162,7 @@ body.pdf-viewer-embedded .outline-resizer {
 
     color: #0f172a;
 
-    font-size: 0.8rem;
+    font-size: var(--font-size-label);
     font-weight: 900;
     text-align: center;
     white-space: nowrap;
@@ -1265,7 +1265,7 @@ body.pdf-viewer-embedded .outline-resizer {
     .viewer-action-btn {
         min-height: 2rem;
         padding: 0.3rem 0.55rem;
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
     }
 
     .viewer-toolbar-center {
@@ -1283,7 +1283,7 @@ body.pdf-viewer-embedded .outline-resizer {
     .viewer-tool-btn {
         min-height: 2rem;
         padding: 0.3rem 0.55rem;
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
     }
 
     #toggle-outline,
@@ -1317,7 +1317,7 @@ body.pdf-viewer-embedded .outline-resizer {
         background: transparent;
         border: 0;
         border-radius: 0.5rem;
-        font-size: 0.82rem;
+        font-size: var(--font-size-label);
         font-weight: 850;
     }
 
@@ -1379,12 +1379,12 @@ body.pdf-viewer-embedded .outline-resizer {
         overflow: visible;
         text-overflow: ellipsis;
 
-        font-size: 0.72rem;
+        font-size: var(--font-size-xs);
     }
 
     .viewer-query-badge {
         max-width: min(12rem, 42vw);
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
         line-height: 1.15;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -1451,7 +1451,7 @@ body.pdf-viewer-embedded .outline-resizer {
 
     .viewer-panel-title {
         color: #0d6efd;
-        font-size: 0.92rem;
+        font-size: var(--font-size-compact);
         font-weight: 900;
         line-height: 1.2;
         overflow-wrap: anywhere;
@@ -1463,7 +1463,7 @@ body.pdf-viewer-embedded .outline-resizer {
 
     .viewer-panel-subtitle {
         color: #475569;
-        font-size: 0.78rem;
+        font-size: var(--font-size-xs);
         font-weight: 700;
         line-height: 1.3;
         overflow-wrap: anywhere;
@@ -1512,7 +1512,7 @@ body.pdf-viewer-embedded .outline-resizer {
     }
 
     .outline-title {
-        font-size: 0.85rem;
+        font-size: var(--font-size-sm);
     }
 
     .outline-row {
@@ -1520,7 +1520,7 @@ body.pdf-viewer-embedded .outline-resizer {
     }
 
     .outline-tree-link {
-        font-size: 0.82rem;
+        font-size: var(--font-size-label);
     }
 
     /* PDF Area */
@@ -1561,7 +1561,7 @@ body.pdf-viewer-embedded .outline-resizer {
         min-height: 1.875rem;
         padding: 0.25rem 0.625rem;
 
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
     }
 }
 
@@ -1604,12 +1604,12 @@ body.pdf-viewer-embedded .viewer-title-area {
         min-width: 4.5rem;
         height: 2rem;
         min-height: 2rem;
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
     }
 
     .mobile-page-indicator {
         min-width: 4.25rem;
-        font-size: 0.82rem;
+        font-size: var(--font-size-label);
     }
 }
 
@@ -1622,7 +1622,7 @@ body.pdf-viewer-embedded .viewer-title-area {
     .viewer-tool-btn {
         min-height: 1.9rem;
         padding: 0.28rem 0.45rem;
-        font-size: 0.72rem;
+        font-size: var(--font-size-xs);
     }
 
     .viewer-search-input {
@@ -1638,12 +1638,12 @@ body.pdf-viewer-embedded .viewer-title-area {
 
         padding: 0.25rem 0.35rem;
 
-        font-size: 0.7rem;
+        font-size: var(--font-size-2xs);
     }
 
     .viewer-query-badge {
         max-width: min(10rem, 42vw);
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
     }
 
     .mobile-page-btn {
@@ -1653,12 +1653,12 @@ body.pdf-viewer-embedded .viewer-title-area {
 
         padding: 0.25rem 0.45rem;
 
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
     }
 
     .mobile-page-indicator {
         min-width: 4rem;
-        font-size: 0.8rem;
+        font-size: var(--font-size-label);
     }
 }
 

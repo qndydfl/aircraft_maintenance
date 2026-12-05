@@ -3,12 +3,12 @@
 {% load manual_extras %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/manual_search.css' %}?v=20261204-c17">
-<link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=11">
+<link rel="stylesheet" href="{% static 'css/manual_search.css' %}?v=20261205-typography1">
+<link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=20261205-typography1">
 {% endblock css %}
 
 {% block js %}
-<script defer src="{% static 'js/manual_search.js' %}?v=11"></script>
+<script defer src="{% static 'js/manual_search.js' %}?v=12"></script>
 {% endblock js %}
 
 {% block body_class %}
@@ -28,6 +28,10 @@ manual-search-page
 
 {% block inner_content %}
 <div class="manual-search-workspace">
+    <p class="manual-search-guide" id="manual-search-guide">
+        매뉴얼 본문에서 검색어를 찾습니다. 기종과 매뉴얼을 선택하면 검색 범위를 좁힐 수 있습니다.
+    </p>
+
     <form method="get"
         class="manual-search-form"
         data-search-route="manual_search"
@@ -38,7 +42,7 @@ manual-search-page
         <input type="hidden" name="manual_type" value="{{ value }}">
         {% endfor %}
 
-        <section class="manual-search-primary" aria-label="Manual keyword search">
+        <section class="manual-search-primary" aria-label="Manual keyword search" aria-describedby="manual-search-guide">
             {% include "includes/manual_search_select.html" with search_route="manual_search" aircraft_select_id="manual-search-aircraft" query_input_id="manual-search-query" %}
         </section>
     </form>

@@ -11,7 +11,6 @@ body.dispatch-search-page .app-container {
 /* Search Card */
 
 .dispatch-search-form {
-    --label-size: 0.95rem;
     --label-color: #062550;
     font-weight: 700;
 }
@@ -63,7 +62,7 @@ body.dispatch-search-page .app-container {
 }
 
 .dispatch-card-title {
-    font-size: 0.92rem;
+    font-size: var(--font-size-compact);
     font-weight: 900;
     color: #0f172a;
 }
@@ -87,13 +86,13 @@ body.dispatch-search-page .app-container {
 
 .dispatch-mini-grid span {
     display: block;
-    font-size: 0.64rem;
+    font-size: var(--font-size-3xs);
     font-weight: 850;
     color: #64748b;
 }
 
 .dispatch-mini-grid strong {
-    font-size: 0.76rem;
+    font-size: var(--font-size-xs);
     color: #0f172a;
     font-weight: 850;
     word-break: break-word;
@@ -108,7 +107,7 @@ body.dispatch-search-page .app-container {
 /* MEL */
 
 .mel-condition {
-    font-size: 0.82rem;
+    font-size: var(--font-size-label);
     line-height: 1.45;
 }
 
@@ -139,7 +138,7 @@ body.dispatch-search-page .app-container {
     border: 1px solid rgba(203, 213, 225, 0.82);
     border-radius: 999rem;
     padding: 0.25rem 0.5rem;
-    font-size: var(--font-small);
+    font-size: var(--font-size-label);
     font-weight: 800;
     color: #374151;
 }
@@ -152,7 +151,7 @@ body.dispatch-search-page .app-container {
     min-height: var(--button-height);
     padding: 0.45rem 0.8rem;
     border-radius: 999rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-sm);
     font-weight: 800;
     text-align: center;
 }
@@ -165,7 +164,7 @@ body.dispatch-search-page .app-container {
 
 .mel-condition-details {
     margin-top: 0.375rem;
-    font-size: var(--font-small);
+    font-size: var(--font-size-label);
 }
 
 /* Dispatch List */
@@ -188,13 +187,13 @@ body.dispatch-search-page .app-container {
 }
 
 .dispatch-list-info span {
-    font-size: 0.7rem;
+    font-size: var(--font-size-2xs);
     color: #64748b;
     font-weight: 800;
 }
 
 .dispatch-list-info strong {
-    font-size: 0.8rem;
+    font-size: var(--font-size-label);
     color: #0f172a;
     text-align: right;
     word-break: break-word;
@@ -210,7 +209,7 @@ body.dispatch-search-page .app-container {
 
 .dispatch-card-header {
     padding: 0.6875rem 0.9375rem;
-    font-size: 0.82rem;
+    font-size: var(--font-size-label);
     font-weight: 900;
     color: #fff;
     letter-spacing: 0;
@@ -251,7 +250,7 @@ body.dispatch-search-page .app-container {
 .dispatch-info-item span,
 .dispatch-reference-item span {
     display: block;
-    font-size: 0.7rem;
+    font-size: var(--font-size-2xs);
     color: #64748b;
     font-weight: 850;
     margin-bottom: 0.25rem;
@@ -282,7 +281,7 @@ body.dispatch-search-page .app-container {
 }
 
 .dispatch-text-body {
-    font-size: 0.9rem;
+    font-size: var(--font-size-sm);
     line-height: 1.7;
 }
 
@@ -302,7 +301,7 @@ body.dispatch-search-page .app-container {
 }
 
 .dispatch-form-section-title {
-    font-size: 0.95rem;
+    font-size: var(--font-size-compact);
     font-weight: 900;
     color: #0f172a;
     margin-bottom: 0.875rem;
@@ -347,7 +346,7 @@ body.dispatch-search-page .app-container {
     background: #0f172a;
     color: #e5e7eb;
     border-radius: var(--radius-md);
-    font-size: 0.76rem;
+    font-size: var(--font-size-xs);
     line-height: 1.55;
     white-space: pre;
 }
@@ -355,12 +354,12 @@ body.dispatch-search-page .app-container {
 /* Table */
 
 body.dispatch-search-page table {
-    font-size: 0.88rem;
+    font-size: var(--font-size-sm);
 }
 
 body.dispatch-search-page table th {
     color: var(--app-muted);
-    font-size: 0.76rem;
+    font-size: var(--font-size-xs);
     font-weight: 850;
 }
 
@@ -368,11 +367,11 @@ body.dispatch-search-page table th {
 
 @media (min-width: 64rem) {
     body.dispatch-search-page table {
-        font-size: 0.94rem;
+        font-size: var(--font-size-compact);
     }
 
     body.dispatch-search-page table th {
-        font-size: 0.8rem;
+        font-size: var(--font-size-label);
     }
 }
 
@@ -511,6 +510,6 @@ body.dispatch-search-page table th {
     }
 
     .dispatch-text-body {
-        font-size: 0.92rem;
+        font-size: var(--font-size-compact);
     }
 }

@@ -37,9 +37,11 @@ class DispatchSearchViewTests(TestCase):
 
     def test_dispatch_search_modes_are_available_from_sidebar(self):
         response = self.client.get(self.url, {"search_type": "fault"})
-        self.assertContains(response, "manual_search_select.css?v=11")
+        self.assertContains(response, "manual_search_select.css?v=20261205-typography1")
         self.assertContains(response, 'id="dispatch_search-manual-type"')
         self.assertContains(response, "data-search-manual")
+        self.assertContains(response, 'id="dispatch-search-guide"')
+        self.assertContains(response, "결함 메시지나 결함 코드를 입력하면")
 
         self.assertNotContains(response, 'id="dispatch-search-filter"')
         self.assertNotContains(response, "manual-filter-mobile-toggle")
@@ -47,7 +49,8 @@ class DispatchSearchViewTests(TestCase):
         self.assertContains(response, "?search_type=message#dispatch-search-query")
         self.assertContains(response, "?search_type=fault#dispatch-search-query")
         self.assertContains(response, '<input type="hidden" name="search_type" value="fault">')
-        self.assertContains(response, '<option value="fault" selected>Fault Code</option>')
+        self.assertNotContains(response, "검색 방식")
+        self.assertNotContains(response, 'id="dispatch-mobile-search-mode"')
 
     def test_sidebar_dispatch_manual_scope_limits_pdf_results(self):
         for code in ("MEL", "CDL"):

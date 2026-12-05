@@ -52,18 +52,18 @@
 }
 
 .aircraft-manual-detail-page .portal-detail-title {
-    font-size: 0.95rem;
+    font-size: var(--font-size-compact);
 }
 
 .aircraft-manual-detail-page .manual-uploaded,
 .aircraft-manual-detail-page .revision-info {
     margin-bottom: 0.45rem;
-    font-size: 0.72rem;
+    font-size: var(--font-size-xs);
 }
 
 .aircraft-manual-detail-page .manual-badge {
     padding: 0.25rem 0.4rem;
-    font-size: 0.65rem;
+    font-size: var(--font-size-3xs);
 }
 
 .aircraft-manual-detail-page .portal-detail-button-grid,
@@ -75,7 +75,7 @@
 .aircraft-manual-detail-page .manual-primary-actions .btn {
     min-height: 2.25rem;
     padding: 0.35rem 0.5rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
 }
 
 .aircraft-manual-detail-page .portal-detail-note {
@@ -91,7 +91,7 @@
 }
 
 .portal-detail-title {
-    font-size: var(--title-sm);
+    font-size: var(--font-size-md);
     font-weight: 900;
     letter-spacing: 0;
     color: #0f172a;
@@ -116,14 +116,14 @@
     border-radius: var(--radius-sm);
     background: rgba(248, 250, 252, 0.82);
     border: 1px solid rgba(226, 232, 240, 0.9);
-    font-size: 0.84rem;
+    font-size: var(--font-size-label);
     color: var(--app-muted);
     line-height: 1.45;
 }
 
 .revision-info,
 .manual-uploaded {
-    font-size: var(--font-small);
+    font-size: var(--font-size-label);
     color: var(--app-muted);
 }
 
@@ -195,7 +195,7 @@
     }
 
     .portal-detail-title {
-        font-size: var(--mobile-title);
+        font-size: var(--font-size-page-title);
     }
 
     .portal-detail-card .text-muted.manual-uploaded {
@@ -229,7 +229,7 @@
         justify-content: center;
         width: 100%;
         min-height: var(--button-height);
-        font-size: 0.875rem;
+        font-size: var(--font-size-sm);
     }
 
     .portal-detail-card .app-card-btn.mobile-download-btn {
@@ -246,11 +246,11 @@
     }
 
     .portal-detail-title {
-        font-size: 1.2rem;
+        font-size: var(--font-size-lg);
     }
 
     .portal-detail-note {
-        font-size: 0.92rem;
+        font-size: var(--font-size-compact);
     }
 
     .portal-detail-button-grid,
@@ -262,7 +262,7 @@
 .other-manual-folder-card-icon {
     flex: 0 0 auto;
     color: #f59e0b;
-    font-size: 1.55rem;
+    font-size: var(--font-size-xl);
 }
 
 .other-manual-folder-card .portal-detail-note {

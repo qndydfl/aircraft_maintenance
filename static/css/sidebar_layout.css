@@ -4,9 +4,6 @@
     --app-sidebar-bg: #0f172a;
     --app-sidebar-muted: #94a3b8;
     --app-sidebar-text: #e2e8f0;
-    --app-sidebar-nav-font-size: 0.85rem;
-    --app-sidebar-tree-font-size: 0.85rem;
-    --app-sidebar-detail-font-size: 0.75rem;
 }
 
 .app-layout-with-sidebar {
@@ -71,7 +68,7 @@
     border: 1px solid rgba(191, 219, 254, 0.4);
     border-radius: 0.85rem;
     box-shadow: 0 0.45rem 1.1rem rgba(37, 99, 235, 0.32);
-    font-size: 1.05rem;
+    font-size: var(--font-size-base);
 }
 
 .sidebar-brand-copy,
@@ -82,7 +79,7 @@
 }
 
 .sidebar-brand-copy strong {
-    font-size: 0.85rem;
+    font-size: var(--font-size-sm);
     font-weight: 800;
     white-space: nowrap;
 }
@@ -91,14 +88,14 @@
 .sidebar-user-copy small {
     overflow: hidden;
     color: var(--app-sidebar-muted);
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
     font-weight: 700;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .sidebar-brand-copy small {
-    font-size: var(--app-sidebar-detail-font-size) !important;
+    font-size: var(--font-size-xs) !important;
 }
 
 .sidebar-close-btn,
@@ -144,7 +141,7 @@
     margin: 0.65rem 0 0.35rem;
     padding: 0 0.65rem;
     color: #1f67ec;
-    font-size: var(--app-sidebar-detail-font-size);
+    font-size: var(--font-size-xs);
     font-weight: 900;
     letter-spacing: 0.12em;
     line-height: 1.2;
@@ -205,7 +202,7 @@
     color: #93a4bc;
     background: rgba(255, 255, 255, 0.045);
     border-radius: 0.65rem;
-    font-size: 0.9rem;
+    font-size: var(--font-size-sm);
 }
 
 .sidebar-nav-item.active .sidebar-nav-item-icon {
@@ -216,7 +213,7 @@
 .sidebar-nav-item-label {
     min-width: 0;
     overflow: hidden;
-    font-size: var(--app-sidebar-nav-font-size);
+    font-size: var(--font-size-sm);
     font-weight: 800;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -248,7 +245,7 @@
 .sidebar-tree-chevron {
     margin-left: auto;
     color: #94a3b8;
-    font-size: var(--app-sidebar-tree-font-size);
+    font-size: var(--font-size-sm);
     font-weight: 800;
     transition: color 160ms ease, transform 160ms ease;
 }
@@ -278,7 +275,7 @@
     padding: 0.3rem 0.45rem;
     color: #f4f5f7;
     border-radius: 0.55rem;
-    font-size: var(--app-sidebar-tree-font-size);
+    font-size: var(--font-size-sm);
     font-weight: 800;
 }
 
@@ -298,7 +295,7 @@
 .sidebar-tree-aircraft > summary > i {
     margin-left: auto;
     color: #94a3b8;
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
     transition: color 160ms ease, transform 160ms ease;
 }
 
@@ -317,7 +314,7 @@
 
 .sidebar-tree-aircraft > summary {
     color: #f4f5f7;
-    font-size: var(--app-sidebar-tree-font-size);
+    font-size: var(--font-size-sm);
 }
 
 .sidebar-tree-manuals {
@@ -335,7 +332,7 @@
     padding: 0.24rem 0.45rem;
     color: #94a3b8;
     border-radius: 0.48rem;
-    font-size: var(--app-sidebar-detail-font-size);
+    font-size: var(--font-size-xs);
     font-weight: 800;
 }
 
@@ -354,13 +351,13 @@
 
 .sidebar-tree-manual-type > summary > small {
     color: #60a5fa;
-    font-size: var(--app-sidebar-detail-font-size);
+    font-size: var(--font-size-xs);
     font-weight: 900;
 }
 
 .sidebar-tree-manual-type > summary > i {
     color: #94a3b8;
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
     transition: color 160ms ease, transform 160ms ease;
 }
 
@@ -386,7 +383,7 @@
     color: #94a3b8;
     border-radius: 0.48rem;
     cursor: pointer;
-    font-size: var(--app-sidebar-detail-font-size);
+    font-size: var(--font-size-xs);
     font-weight: 800;
     list-style: none;
 }
@@ -410,18 +407,18 @@
 
 .sidebar-tree-folder > summary > small {
     color: #60a5fa;
-    font-size: var(--app-sidebar-detail-font-size);
+    font-size: var(--font-size-xs);
     font-weight: 900;
 }
 
 .sidebar-tree-folder > summary > i:first-child {
     color: #93c5fd;
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
 }
 
 .sidebar-tree-folder > summary > i:last-child {
     color: #64748b;
-    font-size: 0.7rem;
+    font-size: var(--font-size-2xs);
     transition: color 160ms ease, transform 160ms ease;
 }
 
@@ -446,7 +443,7 @@
 .sidebar-tree-file-link > i {
     flex: 0 0 auto;
     color: #93c5fd;
-    font-size: 0.72rem;
+    font-size: var(--font-size-xs);
 }
 
 .sidebar-tree-file-link > i {
@@ -480,7 +477,7 @@
     padding: 0.24rem 0.45rem;
     color: #94a3b8;
     border-radius: 0.48rem;
-    font-size: var(--app-sidebar-detail-font-size);
+    font-size: var(--font-size-xs);
     font-weight: 800;
     text-decoration: none;
 }
@@ -522,7 +519,7 @@
 .sidebar-tree-link small {
     flex: 0 0 auto;
     color: #60a5fa;
-    font-size: var(--app-sidebar-detail-font-size);
+    font-size: var(--font-size-xs);
     font-weight: 900;
     letter-spacing: 0.04em;
 }
@@ -538,7 +535,7 @@
 .sidebar-tree-empty {
     padding: 0.25rem 0.45rem;
     color: #64748b;
-    font-size: var(--app-sidebar-detail-font-size);
+    font-size: var(--font-size-xs);
     font-style: italic;
 }
 
@@ -563,7 +560,7 @@
     background: rgba(59, 130, 246, 0.18);
     border: 1px solid rgba(96, 165, 250, 0.26);
     border-radius: 50%;
-    font-size: 0.78rem;
+    font-size: var(--font-size-xs);
     font-weight: 900;
 }
 
@@ -574,7 +571,7 @@
 .sidebar-user-copy strong {
     overflow: hidden;
     color: #f8fafc;
-    font-size: var(--app-sidebar-detail-font-size);
+    font-size: var(--font-size-xs);
     font-weight: 800;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -654,7 +651,7 @@ body.sidebar-collapsed .sidebar-desktop-collapse {
     width: 1.55rem;
     height: 1.55rem;
     min-height: 1.55rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
 }
 
 body.sidebar-collapsed .app-sidebar-nav {
@@ -689,7 +686,7 @@ body.sidebar-collapsed .sidebar-footer {
         background: rgba(255, 255, 255, 0.08);
         border: 1px solid rgba(255, 255, 255, 0.16);
         border-radius: 0.65rem;
-        font-size: 1.2rem !important;
+        font-size: var(--font-size-lg) !important;
     }
 
     .sidebar-mobile-close {

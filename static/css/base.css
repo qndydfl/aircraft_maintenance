@@ -71,14 +71,6 @@
     --card-radius: var(--radius-md);
     --card-padding: clamp(1rem, 2vw, 1.5rem);
 
-    --font-size-xs: 0.72rem;
-    --font-size-sm: 0.85rem;
-    --font-size-base: 1rem;
-    --font-size-md: 1.25rem;
-    --font-size-lg: 1.4rem;
-    --font-size-xl: 1.75rem;
-    --text-2xl: 2rem;
-
     --button-height: 2.75rem;
     --input-height: 2.75rem;
     --touch-min: 2.75rem;
@@ -97,7 +89,7 @@
 html {
     min-height: 100%;
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: var(--font-size-base);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -117,7 +109,7 @@ body {
             #b8c3d1 100%
         );
     font-family: var(--font-sans);
-    font-size: var(--text-base);
+    font-size: var(--font-size-base);
     line-height: var(--line-normal);
     letter-spacing: -0.012em;
     overflow-x: hidden;
@@ -262,7 +254,7 @@ code,
     min-height: 2.25rem;
     padding: 0.35rem 0.8rem;
     border-radius: 0.65rem;
-    font-size: 0.85rem;
+    font-size: var(--font-size-sm);
     font-weight: 750;
     line-height: 1.2;
     text-align: center;
@@ -322,7 +314,7 @@ code,
     background: #eff6ff;
     border: 1px solid #bfdbfe;
     border-radius: 0.75rem;
-    font-size: 1rem;
+    font-size: var(--font-size-base);
     line-height: 1;
     transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease,
         box-shadow 160ms ease;
@@ -330,7 +322,7 @@ code,
 
 .mobile-nav-text {
     color: inherit;
-    font-size: 0.72rem;
+    font-size: var(--font-size-xs);
     font-weight: 800;
     line-height: 1;
 }
@@ -392,14 +384,14 @@ code,
 .loading-title {
     margin-top: 0.875rem;
     color: var(--text-primary);
-    font-size: 0.96rem;
+    font-size: var(--font-size-compact);
     font-weight: 900;
 }
 
 .loading-message {
     margin-top: 0.25rem;
     color: var(--text-muted);
-    font-size: var(--text-sm);
+    font-size: var(--font-size-sm);
     line-height: 1.45;
 }
 
@@ -435,7 +427,7 @@ code,
     }
 
     .app-brand {
-        font-size: 0.9rem;
+        font-size: var(--font-size-sm);
     }
 
     .app-navbar-container > .d-flex {

@@ -225,7 +225,7 @@ class ManualPackageFileTests(TestCase):
         )
         response = self.client.get(reverse("manual_home"))
 
-        self.assertContains(response, "manual_library.css?v=20261204-c4")
+        self.assertContains(response, "manual_library.css?v=20261205-typography1")
         self.assertContains(response, 'class="sidebar-tree-root"')
         self.assertContains(response, "B737")
         self.assertContains(response, "AMM")
@@ -325,8 +325,8 @@ class ManualPackageFileTests(TestCase):
         self.assertContains(response, "Recent Updates")
         self.assertContains(response, "2026-10-27")
         self.assertNotContains(response, "27 OCT 2026")
-        self.assertContains(response, "portal_home.css?v=20261204-c45")
-        self.assertContains(response, "manual_search_select.css?v=11")
+        self.assertContains(response, "portal_home.css?v=20261205-typography1")
+        self.assertContains(response, "manual_search_select.css?v=20261205-typography1")
         self.assertContains(response, 'class="search-query-row"')
         self.assertContains(response, "B737")
         self.assertContains(response, "AMM")
@@ -1166,7 +1166,7 @@ class CalculatorClockLayoutTests(TestCase):
         home_response = self.client.get(reverse("home"))
 
         self.assertContains(calculator_response, 'id="app-sidebar"')
-        self.assertContains(calculator_response, "sidebar_layout.css?v=19")
+        self.assertContains(calculator_response, "sidebar_layout.css?v=20261205-typography1")
         self.assertContains(calculator_response, "Manual Library")
         self.assertContains(calculator_response, "Dispatch")
         self.assertContains(calculator_response, "app-navbar-shared-revision")
@@ -1178,6 +1178,11 @@ class CalculatorClockLayoutTests(TestCase):
         self.assertContains(calculator_response, "calculator-user")
         self.assertContains(calculator_response, "app-navbar-session-logout")
         calculator_html = calculator_response.content.decode()
+        self.assertContains(calculator_response, "typography.css?v=1")
+        self.assertLess(
+            calculator_html.index("typography.css?v=1"),
+            calculator_html.index("base.css?v="),
+        )
         self.assertLess(
             calculator_html.index('class="app-navbar-title'),
             calculator_html.index('class="app-navbar-shared-revision'),
@@ -1187,7 +1192,7 @@ class CalculatorClockLayoutTests(TestCase):
             calculator_html.index('class="app-navbar-ending'),
         )
         self.assertContains(home_response, 'id="app-sidebar"')
-        self.assertContains(home_response, "sidebar_layout.css?v=19")
+        self.assertContains(home_response, "sidebar_layout.css?v=20261205-typography1")
         self.assertContains(home_response, "app-navbar-shared-revision")
         self.assertContains(home_response, "app-navbar-session-user")
         self.assertContains(home_response, "app-navbar-session-logout")
@@ -1205,6 +1210,15 @@ class CalculatorClockLayoutTests(TestCase):
         self.assertContains(response, "Base time과 Add time을 입력하세요")
         self.assertContains(response, "Density g/cm3 값을 입력하세요")
         self.assertContains(response, 'class="consumption-rate-unit"')
+
+    def test_oil_consumption_has_one_block_time_expression_field(self):
+        response = self.client.get(reverse("calculator"))
+
+        self.assertContains(response, 'id="consumption-hours-input"', count=1)
+        self.assertContains(response, 'placeholder="123 + 345"')
+        self.assertContains(response, 'id="consumption-add-time-btn"')
+        self.assertContains(response, 'id="consumption-total-time"')
+        self.assertNotContains(response, 'id="consumption-hours-list"')
 
 class ManualFilePDFEndpointTests(TestCase):
     def setUp(self):
@@ -1365,9 +1379,11 @@ class ManualSearchContentPageTests(TestCase):
         self.assertContains(response, 'id="manual_search-manual-type"')
         self.assertContains(response, "data-search-manual")
         self.assertContains(response, 'class="manual-search-results"')
-        self.assertContains(response, "manual_search.css?v=20261204-c17")
-        self.assertContains(response, "manual_search_select.css?v=11")
-        self.assertContains(response, "manual_search.js?v=11")
+        self.assertContains(response, 'id="manual-search-guide"')
+        self.assertContains(response, "매뉴얼 본문에서 검색어를 찾습니다.")
+        self.assertContains(response, "manual_search.css?v=20261205-typography1")
+        self.assertContains(response, "manual_search_select.css?v=20261205-typography1")
+        self.assertContains(response, "manual_search.js?v=12")
 
     def test_manual_search_accepts_multiple_manual_types(self):
         cdl = ManualFile.objects.create(
@@ -1784,7 +1800,7 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertEqual(response.context["initial_viewer_url"], "")
         self.assertIsNone(response.context["initial_chapter"])
         self.assertEqual(len(response.context["matching_chapters"]), 1)
-        self.assertContains(response, "mobile_override.css?v=20261204-c9")
+        self.assertContains(response, "app_responsive.css?v=1")
         self.assertContains(response, 'class="mobile-bottom-nav"')
 
     def test_chapter_list_search_results_expose_valid_pk_for_viewer_links(self):

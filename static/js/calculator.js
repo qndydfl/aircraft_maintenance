@@ -20,7 +20,7 @@
     const consumptionRateForm = document.getElementById("consumption-rate-form");
     const consumptionRateModal = document.getElementById("consumption-rate-modal");
     const consumptionAddQtyInput = document.getElementById("consumption-add-qty-input");
-    const consumptionHoursList = document.getElementById("consumption-hours-list");
+    const consumptionHoursInput = document.getElementById("consumption-hours-input");
     const consumptionAddTimeButton = document.getElementById("consumption-add-time-btn");
     const consumptionTotalTime = document.getElementById("consumption-total-time");
     const consumptionRateResult = document.getElementById("consumption-rate-result");
@@ -58,7 +58,6 @@
     let basicStoredValue = null;
     let basicPendingOperator = null;
     let basicShouldResetDisplay = false;
-    let consumptionTimeCounter = 1;
 
     function formatDate(date) {
         const year = date.getFullYear();
@@ -288,11 +287,7 @@
     }
 
     function parseBlockHours(value) {
-        const normalizedValue = String(value || "").trim();
-
-        if (!normalizedValue) {
-            return 0;
-        }
+        const normalizedValue = value.trim();
 
         const colonMatch = normalizedValue.match(/^(\d+):(\d{1,2})$/);
 
@@ -320,28 +315,10 @@
             : null;
     }
 
-    function formatConsumptionTimeInput(inputElement) {
-        if (!inputElement) {
-            return;
-        }
-
-        const value = inputElement.value.trim();
-
-        if (!/^\d+$/.test(value)) {
-            return;
-        }
-
-        const totalMinutes = parseHourMinute(value);
-
-        if (totalMinutes !== null) {
-            inputElement.value = formatHourMinute(totalMinutes);
-        }
-    }
-
     function updateConsumptionRate() {
         if (
             !consumptionAddQtyInput
-            || !consumptionHoursList
+            || !consumptionHoursInput
             || !consumptionTotalTime
             || !consumptionRateResult
             || !consumptionRateNote
@@ -350,13 +327,9 @@
         }
 
         const quantityText = consumptionAddQtyInput.value.trim();
-        const hourValues = Array.from(
-            consumptionHoursList.querySelectorAll(".consumption-hours-input")
-        )
-            .map((inputElement) => inputElement.value.trim())
-            .filter(Boolean);
+        const expression = consumptionHoursInput.value.trim();
 
-        if (!quantityText && hourValues.length === 0) {
+        if (!quantityText && !expression) {
             consumptionRateResult.innerHTML = (
                 "0.000 <span class='consumption-rate-unit'>qty/hr</span>"
             );
@@ -366,17 +339,20 @@
         }
 
         const quantity = Number(quantityText);
-        const parsedHours = hourValues.map(parseBlockHours);
-
-        if (parsedHours.some((hours) => hours === null)) {
+        // Keep showing the subtotal while the user types the next block time.
+        const parsedHours = expression
+            ? expression.replace(/\+$/, "").split("+").map(parseBlockHours)
+            : [];
+        const totalHours = parsedHours.reduce((sum, hours) => sum + hours, 0);
+        const totalMinutes = Math.round(totalHours * 60);
+        if (parsedHours.includes(null) || !Number.isSafeInteger(totalMinutes)) {
             consumptionRateResult.innerHTML = "-";
-            consumptionRateNote.textContent = "시간은 2:30 또는 2.5 형식으로 입력하세요";
+            consumptionRateNote.textContent = "시간은 123, 2:30 또는 2.5 형식으로 입력하고 +로 구분하세요.";
             consumptionTotalTime.textContent = "Total Block Time -";
             return;
         }
 
-        const totalHours = parsedHours.reduce((sum, hours) => sum + hours, 0);
-        const totalTimeLabel = formatHourMinute(Math.round(totalHours * 60));
+        const totalTimeLabel = formatHourMinute(totalMinutes);
         consumptionTotalTime.textContent = `Total Block Time ${totalTimeLabel}`;
 
         if (!quantityText || !Number.isFinite(quantity) || quantity < 0) {
@@ -399,66 +375,28 @@
         consumptionRateNote.textContent = "계산 결과입니다.";
     }
 
-    function addConsumptionTimeInput() {
-        if (!consumptionHoursList) {
+    function appendConsumptionTimeSeparator() {
+        if (!consumptionHoursInput) {
             return;
         }
 
-        consumptionTimeCounter += 1;
-
-        const row = document.createElement("div");
-        row.className = "consumption-hours-row";
-
-        const inputElement = document.createElement("input");
-        inputElement.id = `consumption-hours-input-${consumptionTimeCounter}`;
-        inputElement.type = "text";
-        inputElement.inputMode = "decimal";
-        inputElement.className = (
-            "form-control time-calculator-input consumption-hours-input"
-        );
-        inputElement.placeholder = "0:00";
-        inputElement.setAttribute(
-            "aria-label",
-            `Block time ${consumptionTimeCounter}`
-        );
-
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.className = "btn consumption-remove-time-btn";
-        removeButton.textContent = "×";
-        removeButton.title = "Remove time";
-        removeButton.setAttribute("aria-label", "Remove time");
-
-        row.append(inputElement, removeButton);
-        consumptionHoursList.append(row);
-        inputElement.focus();
+        const expression = consumptionHoursInput.value.trim();
+        if (expression && !expression.endsWith("+")) {
+            consumptionHoursInput.value = expression + " + ";
+            updateConsumptionRate();
+        }
+        consumptionHoursInput.focus();
+        const end = consumptionHoursInput.value.length;
+        consumptionHoursInput.setSelectionRange(end, end);
     }
 
     function resetConsumptionRate() {
-        if (!consumptionAddQtyInput || !consumptionHoursList) {
+        if (!consumptionAddQtyInput || !consumptionHoursInput) {
             return;
         }
 
         consumptionAddQtyInput.value = "";
-        const rows = consumptionHoursList.querySelectorAll(
-            ".consumption-hours-row"
-        );
-
-        rows.forEach((row, index) => {
-            if (index === 0) {
-                const inputElement = row.querySelector(
-                    ".consumption-hours-input"
-                );
-
-                if (inputElement) {
-                    inputElement.value = "";
-                }
-            } else {
-                row.remove();
-            }
-        });
-
-        consumptionTimeCounter = 1;
+        consumptionHoursInput.value = "";
         updateConsumptionRate();
     }
 
@@ -683,51 +621,12 @@
         consumptionAddQtyInput.addEventListener("input", updateConsumptionRate);
     }
 
-    if (consumptionHoursList) {
-        consumptionHoursList.addEventListener("input", (event) => {
-            updateConsumptionRate();
-
-            if (!event.target.matches(".consumption-hours-input")) {
-                return;
-            }
-        });
-        consumptionHoursList.addEventListener("keydown", (event) => {
-            if (
-                event.key !== "Enter"
-                || !event.target.matches(".consumption-hours-input")
-            ) {
-                return;
-            }
-
-            event.preventDefault();
-            formatConsumptionTimeInput(event.target);
-            updateConsumptionRate();
-            event.target.blur();
-        });
-        consumptionHoursList.addEventListener("focusout", (event) => {
-            if (!event.target.matches(".consumption-hours-input")) {
-                return;
-            }
-
-            formatConsumptionTimeInput(event.target);
-            updateConsumptionRate();
-        });
-        consumptionHoursList.addEventListener("click", (event) => {
-            const removeButton = event.target.closest(
-                ".consumption-remove-time-btn"
-            );
-
-            if (!removeButton) {
-                return;
-            }
-
-            removeButton.closest(".consumption-hours-row")?.remove();
-            updateConsumptionRate();
-        });
+    if (consumptionHoursInput) {
+        consumptionHoursInput.addEventListener("input", updateConsumptionRate);
     }
 
     if (consumptionAddTimeButton) {
-        consumptionAddTimeButton.addEventListener("click", addConsumptionTimeInput);
+        consumptionAddTimeButton.addEventListener("click", appendConsumptionTimeSeparator);
     }
 
     if (consumptionRateForm) {

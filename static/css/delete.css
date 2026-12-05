@@ -56,7 +56,7 @@
 
     border: 1px solid rgba(248, 113, 113, 0.32);
 
-    font-size: 1.4rem;
+    font-size: var(--font-size-xl);
 
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.9),
@@ -68,7 +68,7 @@
 
     color: #7f1d1d;
 
-    font-size: var(--title-md);
+    font-size: var(--font-size-page-title);
     font-weight: 900;
     line-height: 1.25;
 }
@@ -78,7 +78,7 @@
 
     color: #64748b;
 
-    font-size: 0.86rem;
+    font-size: var(--font-size-sm);
     line-height: 1.5;
 }
 
@@ -96,7 +96,7 @@
     border: 1px solid rgba(248, 113, 113, 0.35);
     border-radius: var(--radius-md);
 
-    font-size: 0.84rem;
+    font-size: var(--font-size-label);
     line-height: 1.55;
 
     box-shadow:
@@ -139,7 +139,7 @@
 
     color: #64748b;
 
-    font-size: var(--font-small);
+    font-size: var(--font-size-label);
     font-weight: 850;
 }
 
@@ -148,7 +148,7 @@
 
     color: #0f172a;
 
-    font-size: 0.86rem;
+    font-size: var(--font-size-sm);
     font-weight: 850;
 
     overflow-wrap: anywhere;
@@ -200,15 +200,15 @@
 
         border-radius: 0.875rem;
 
-        font-size: 1.2rem;
+        font-size: var(--font-size-lg);
     }
 
     .delete-title {
-        font-size: var(--mobile-title);
+        font-size: var(--font-size-page-title);
     }
 
     .delete-description {
-        font-size: var(--mobile-small);
+        font-size: var(--font-size-xs);
     }
 
     .delete-warning {
@@ -217,7 +217,7 @@
 
         border-radius: 0.875rem;
 
-        font-size: var(--mobile-small);
+        font-size: var(--font-size-xs);
     }
 
     .delete-info {
@@ -234,11 +234,11 @@
     }
 
     .delete-info span {
-        font-size: var(--mobile-small);
+        font-size: var(--font-size-xs);
     }
 
     .delete-info strong {
-        font-size: var(--mobile-font);
+        font-size: var(--font-size-body);
     }
 
     .delete-actions {
@@ -279,14 +279,14 @@
     }
 
     .delete-title {
-        font-size: 1.35rem;
+        font-size: var(--font-size-lg);
     }
 
     .delete-description {
-        font-size: 0.95rem;
+        font-size: var(--font-size-compact);
     }
 
     .delete-info strong {
-        font-size: 0.95rem;
+        font-size: var(--font-size-compact);
     }
 }

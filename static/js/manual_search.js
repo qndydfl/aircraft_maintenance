@@ -7,12 +7,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const scope = form.querySelector("[data-mobile-search-scope]");
     if (!aircraft || !manual || !scope) return;
 
-    const storedFields = form.querySelectorAll('input[name="manual_type"], input[name="search_type"]');
-    const initialManual = Array.from(storedFields)
-        .find((field) => field.name === "manual_type")?.value || "";
+    const storedManuals = form.querySelectorAll('input[name="manual_type"]');
+    const initialManual = storedManuals[0]?.value || "";
     const options = Array.from(manual.options);
-    const mode = form.querySelector("[data-mobile-mode]");
-    const modePanel = form.querySelector("[data-mobile-mode-panel]");
+    const mode = form.querySelector('input[type="hidden"][name="search_type"]');
     const tree = form.dataset.searchRoute
         ? document.querySelector(`[data-search-tree="${form.dataset.searchRoute}"]`)
         : null;
@@ -41,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function syncSidebar(closeOtherAircraft) {
         if (!tree) return;
 
-        const hasMode = mode && !mode.disabled && mode.value !== "all";
+        const hasMode = mode && !mode.disabled;
         tree.querySelectorAll("[data-search-aircraft]").forEach((branch) => {
             const selected = branch.dataset.searchAircraft === aircraft.value;
             branch.querySelector("summary").classList.toggle("active", selected);
@@ -69,9 +67,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (manual.value) labels.push(manual.selectedOptions[0].textContent.trim());
         if (mode) {
             mode.disabled = Boolean(manual.value);
-            modePanel.hidden = Boolean(manual.value);
-            if (!mode.disabled && mode.value !== "all") {
-                labels.push(mode.selectedOptions[0].textContent.trim());
+            if (!mode.disabled) {
+                labels.push(mode.value === "fault" ? "Fault Code" : "Message");
             }
         }
         scope.textContent = labels.join(" · ");
@@ -91,8 +88,7 @@ document.addEventListener("DOMContentLoaded", function () {
         updateOptions("", true);
     });
     manual.addEventListener("change", () => updateScope());
-    if (mode) mode.addEventListener("change", () => updateScope());
-    storedFields.forEach((field) => { field.disabled = true; });
+    storedManuals.forEach((field) => { field.disabled = true; });
     manual.disabled = false;
     updateAircraftLabels();
     updateOptions(initialManual);

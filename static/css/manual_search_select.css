@@ -21,7 +21,7 @@
 .home-search-selects label {
     margin-bottom: 0.2rem;
     color: var(--home-muted);
-    font-size: var(--manual-search-text-xs);
+    font-size: var(--font-size-label);
     font-weight: 850;
 }
 
@@ -52,7 +52,7 @@
 @media (min-width: 48.0625rem) {
     .manual-search-form :is(.manual-search-primary-aircraft, .manual-search-primary-type) label {
         color: #64748b;
-        font-size: var(--manual-search-text-xs);
+        font-size: var(--font-size-label);
         font-weight: 850;
         letter-spacing: 0.04em;
         text-transform: uppercase;
@@ -63,7 +63,7 @@
         height: 2rem;
         padding-block: 0.15rem;
         border-radius: 0.55rem;
-        font-size: var(--manual-search-text-base) !important;
+        font-size: var(--font-size-compact) !important;
     }
 }
 
@@ -99,7 +99,7 @@
     border: 2px solid #93b4ea;
     border-radius: 0.65rem;
     box-shadow: inset 0 1px 2px rgba(30, 64, 175, 0.08);
-    font-size: 1rem;
+    font-size: var(--font-size-base);
     font-weight: 650;
     transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
@@ -129,7 +129,7 @@
     grid-column: auto;
     height: 2.8rem;
     min-height: 2.8rem;
-    font-size: var(--manual-search-text-sm, clamp(0.84rem, 0.8rem + 0.16vw, 0.9rem)) !important;
+    font-size: var(--font-size-sm) !important;
 }
 
 @media (max-width: 48rem) {
@@ -147,7 +147,7 @@
 
     .search-query-row .search-query-field label {
         grid-column: 1 / -1;
-        font-size: 0.8125rem !important;
+        font-size: var(--font-size-label) !important;
     }
 
     .search-query-row > button {
@@ -193,7 +193,7 @@
 
     :is(.home-search-selects, .search-aircraft-controls) > div label {
         margin-bottom: 0.2rem;
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
         line-height: 1.2;
     }
 
@@ -203,7 +203,7 @@
         height: 2.375rem;
         min-height: 2.375rem;
         padding: 0.35rem 1.75rem 0.35rem 0.5rem;
-        font-size: clamp(0.75rem, 3.2vw, 0.875rem) !important;
+        font-size: var(--font-size-control) !important;
         line-height: 1.2;
     }
 }

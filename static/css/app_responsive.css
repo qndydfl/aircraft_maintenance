@@ -1,28 +1,24 @@
-/* Central desktop/browser typography controls (769px and wider). */
-:root {
-    --desktop-font: 0.9375rem;
-    --desktop-small: 0.8125rem;
-    --desktop-label: 0.75rem;
-    --desktop-card-title: 1rem;
-    --desktop-page-title: 1.5rem;
-    --desktop-navbar-title: 1.125rem;
-    --desktop-button-font: 0.875rem;
-    --desktop-input-font: 0.9375rem;
-}
+/*
+ * 공통 화면의 반응형 규칙과 최종 배치 보정.
+ * 글자 크기 값은 typography.css에서 관리합니다.
+ * base.html에서 페이지별 CSS 뒤에 불러오므로 규칙 순서가 중요합니다.
+ */
 
+/* 1. 데스크톱 — 본문, 제목, 버튼, 입력창 */
 @media (min-width: 48.0625rem) {
     body:not(.pdf-viewer-page) {
-        font-size: var(--desktop-font);
+        font-size: var(--font-size-body);
     }
 
     body:not(.pdf-viewer-page) .app-navbar-page-content .page-title {
-        font-size: var(--desktop-navbar-title);
+        font-size: var(--font-size-md);
+        letter-spacing: 0.025em;
     }
 
     body:not(.pdf-viewer-page) .section-title,
     body:not(.pdf-viewer-page) .portal-card h5,
     body:not(.pdf-viewer-page) .aircraft-title {
-        font-size: var(--desktop-card-title);
+        font-size: var(--font-size-card-title);
         line-height: 1.25;
     }
 
@@ -32,7 +28,7 @@
     body:not(.pdf-viewer-page) .text-muted,
     body:not(.pdf-viewer-page) small,
     body:not(.pdf-viewer-page) .small {
-        font-size: var(--desktop-small);
+        font-size: var(--font-size-label);
     }
 
     body:not(.pdf-viewer-page) .page-eyebrow,
@@ -41,23 +37,23 @@
     body:not(.pdf-viewer-page) .manual-badge,
     body:not(.pdf-viewer-page) .portal-list-badge,
     body:not(.pdf-viewer-page) .portal-detail-pill {
-        font-size: var(--desktop-label) !important;
+        font-size: var(--font-size-xs) !important;
     }
 
     body:not(.pdf-viewer-page) .btn,
     body:not(.pdf-viewer-page) button,
     body:not(.pdf-viewer-page) [role="button"] {
-        font-size: var(--desktop-button-font);
+        font-size: var(--font-size-control);
     }
 
     body:not(.pdf-viewer-page) input,
     body:not(.pdf-viewer-page) select,
     body:not(.pdf-viewer-page) textarea {
-        font-size: var(--desktop-input-font);
+        font-size: var(--font-size-input);
     }
 }
 
-/* Keep the first and last content edges equal on every standard page. */
+/* 2. 공통 페이지 — 본문 위아래 여백 */
 body:not(.pdf-viewer-page):not(.login-page):not(.chapter-page) .app-main {
     padding-top: var(--page-edge-gap) !important;
     padding-bottom: var(--page-edge-gap) !important;
@@ -69,13 +65,11 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
     padding-bottom: 0 !important;
 }
 
-/* Inner pages replace the standard navbar content with their page identity. */
+/* 3. 공통 상단바 — 제목, 리비전, 로그인 정보, 페이지 버튼 */
 .app-navbar-page-content {
     --navbar-control-height: 2.25rem;
     --navbar-control-radius: 0.5rem;
     --navbar-control-padding-x: 0.625rem;
-    --navbar-text-size: 0.85rem;
-    --navbar-title-size: 1rem;
 
     width: 100%;
     min-width: 0;
@@ -109,7 +103,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
     /* background: rgba(59, 130, 246, 0.12); */
     /* border: 1px solid rgba(147, 197, 253, 0.2); */
     /* border-radius: var(--navbar-control-radius); */
-    font-size: var(--navbar-text-size);
+    font-size: var(--font-size-navbar-text);
     line-height: 1;
     white-space: nowrap;
 }
@@ -137,7 +131,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
     /* background: rgba(245, 158, 11, 0.14); */
     /* border: 1px solid rgba(252, 211, 77, 0.28); */
     border-radius: var(--navbar-control-radius);
-    font-size: var(--navbar-text-size);
+    font-size: var(--font-size-navbar-text);
     line-height: 1;
     white-space: nowrap;
 }
@@ -162,7 +156,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
     gap: 0.35rem;
     padding: 0.3rem 0.55rem;
     border-radius: var(--navbar-control-radius);
-    font-size: var(--navbar-text-size);
+    font-size: var(--font-size-navbar-text);
     font-weight: 750;
     line-height: 1;
     white-space: nowrap;
@@ -183,7 +177,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
 .app-navbar-session-user > i {
     flex: 0 0 auto;
     color: #93c5fd;
-    font-size: 0.85rem;
+    font-size: var(--font-size-sm);
 }
 
 .app-navbar-session-form {
@@ -211,13 +205,13 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
 }
 
 .app-navbar-page-content > .app-brand {
-    font-size: var(--navbar-title-size);
+    font-size: var(--font-size-base);
 }
 
 .app-navbar-page-content .page-eyebrow {
     margin: 0 0 0.125rem !important;
     color: #7dd3fc;
-    font-size: var(--navbar-text-size);
+    font-size: var(--font-size-navbar-text);
     line-height: 1;
 }
 
@@ -225,17 +219,18 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
     margin: 0 !important;
     overflow: hidden;
     color: #f8fafc;
-    font-size: var(--navbar-title-size);
+    font-size: var(--font-size-base);
     line-height: 1.15;
     text-overflow: ellipsis;
     white-space: nowrap;
+    letter-spacing: 0.05em !important;
 }
 
 .app-navbar-page-content .page-subtitle {
     margin: 0.125rem 0 0 !important;
     overflow: hidden;
     color: #cbd5e1 !important;
-    font-size: var(--navbar-text-size);
+    font-size: var(--font-size-navbar-text);
     line-height: 1.1;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -276,7 +271,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
     background: rgba(255, 255, 255, 0.07);
     border-color: rgba(248, 250, 252, 0.45);
     border-radius: var(--navbar-control-radius);
-    font-size: var(--navbar-text-size);
+    font-size: var(--font-size-navbar-text);
 }
 
 .app-navbar-page-content .page-actions .btn:hover,
@@ -286,6 +281,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
     border-color: #f8fafc;
 }
 
+/* 첫·마지막 요소의 여백을 제거해 컨테이너 여백만 남깁니다. */
 body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :first-child {
     margin-top: 0 !important;
 }
@@ -294,20 +290,8 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     margin-bottom: 0 !important;
 }
 
+/* 4. 모바일 공통 — 화면 틀, 상단바, 폼, 카드 */
 @media (max-width: 48rem) {
-    :root {
-        /* Central mobile typography controls (phones up to 768px). */
-        --mobile-font: 0.875rem;
-        --mobile-small: 0.75rem;
-        --mobile-label: 0.75rem;
-        --mobile-card-title: 0.9375rem;
-        --mobile-page-title: 1.125rem;
-        --mobile-navbar-title: 1rem;
-        --mobile-button-font: 0.8125rem;
-        --mobile-input-font: 1rem;
-        --mobile-control-font: 0.875rem;
-    }
-
     body.chapter-page {
         padding-top: var(--safe-area-top) !important;
         overflow: auto !important;
@@ -319,7 +303,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     }
 
     body {
-        font-size: var(--mobile-font);
+        font-size: var(--font-size-body);
         line-height: 1.45;
         overflow-x: hidden;
     }
@@ -352,8 +336,6 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     .app-navbar-page-content {
         --navbar-control-height: 2.125rem;
         --navbar-control-padding-x: 0.4375rem;
-        --navbar-text-size: 0.8125rem;
-        --navbar-title-size: 1rem;
 
         gap: 0.5rem;
     }
@@ -376,7 +358,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
         max-width: 5.5rem;
         min-height: var(--navbar-control-height);
         padding-inline: 0.4rem;
-        font-size: var(--navbar-text-size);
+        font-size: var(--font-size-navbar-text);
     }
 
     .app-navbar-session-logout {
@@ -392,7 +374,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
 
     .app-navbar-session-user > i,
     .app-navbar-session-logout > i {
-        font-size: 0.95rem;
+        font-size: var(--font-size-compact);
     }
 
     .app-navbar-page-content .page-eyebrow,
@@ -413,31 +395,32 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     .app-navbar-page-content .page-actions .btn {
         min-width: auto;
         padding-inline: 0.625rem;
-        font-size: var(--navbar-text-size);
+        font-size: var(--font-size-navbar-text);
     }
 
+    /* 모바일 본문 제목과 보조 문구 */
     .page-eyebrow {
-        font-size: var(--mobile-label);
+        font-size: var(--font-size-xs);
     }
 
     .page-title {
-        font-size: var(--mobile-page-title);
+        font-size: var(--font-size-page-title);
         line-height: 1.2;
     }
 
     .page-subtitle {
-        font-size: var(--mobile-small);
+        font-size: var(--font-size-xs);
         line-height: 1.45;
     }
 
     .section-title,
     .aircraft-title {
-        font-size: var(--mobile-card-title);
+        font-size: var(--font-size-card-title);
     }
 
     .portal-card h5,
     .mel-dispatch-results h5 {
-        font-size: var(--mobile-card-title);
+        font-size: var(--font-size-card-title);
         line-height: 1.25;
     }
 
@@ -446,11 +429,11 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     .text-muted,
     small,
     .small {
-        font-size: var(--mobile-small);
+        font-size: var(--font-size-xs);
     }
 
     .form-label {
-        font-size: var(--mobile-label);
+        font-size: var(--font-size-xs);
     }
 
     img,
@@ -464,14 +447,14 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     input,
     select,
     textarea {
-        font-size: var(--mobile-input-font);
+        font-size: var(--font-size-input);
     }
 
     body:not(.pdf-viewer-page) .btn,
     body:not(.pdf-viewer-page) button,
     body:not(.pdf-viewer-page) [role="button"] {
         min-height: 2.75rem;
-        font-size: var(--mobile-button-font);
+        font-size: var(--font-size-control);
     }
 
     body:not(.pdf-viewer-page) .nav-link,
@@ -479,7 +462,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     body:not(.pdf-viewer-page) .manual-badge,
     body:not(.pdf-viewer-page) .portal-list-badge,
     body:not(.pdf-viewer-page) .portal-detail-pill {
-        font-size: var(--mobile-label) !important;
+        font-size: var(--font-size-xs) !important;
     }
 
     .portal-card .card-body,
@@ -492,13 +475,14 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     }
 
     .mobile-nav-text {
-        font-size: var(--mobile-label);
+        font-size: var(--font-size-xs);
     }
 
     .modal-dialog {
         margin: 0.75rem;
     }
 
+    /* 모바일 검색 결과 — Manual Search와 Dispatch의 공통 탭 */
     body.manual-search-page .result-tabs,
     body.dispatch-search-page .result-tabs {
         margin-bottom: 0.75rem !important;
@@ -508,12 +492,12 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     body.dispatch-search-page .result-tabs .nav-link {
         min-height: 2.25rem;
         padding: 0.4rem 0.625rem;
-        font-size: var(--mobile-label) !important;
+        font-size: var(--font-size-xs) !important;
         line-height: 1.2;
     }
 
     body.manual-search-page .result-tabs .nav-link {
-        font-size: var(--mobile-button-font) !important;
+        font-size: var(--font-size-control) !important;
     }
 
     body.manual-search-page .manual-group-info {
@@ -526,7 +510,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
 
 }
 
-/* Compact OTHER folder/file cards on narrow screens. */
+/* 5. Other Manuals — 모바일 폴더·파일 카드 */
 .other-file-ready-mobile {
     display: none;
 }
@@ -552,13 +536,13 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
         display: inline-flex !important;
         min-height: 1.15rem;
         padding: 0.12rem 0.35rem;
-        font-size: 0.7rem !important;
+        font-size: var(--font-size-2xs) !important;
         line-height: 1;
     }
 
     body.other-manual-detail-page .portal-detail-eyebrow,
     body.common-manual-detail-page .portal-detail-eyebrow {
-        font-size: 0.7rem;
+        font-size: var(--font-size-2xs);
         line-height: 1.15;
         letter-spacing: 0.055em;
     }
@@ -566,7 +550,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     body.other-manual-detail-page .portal-card h5.portal-detail-title,
     body.common-manual-detail-page .portal-card h5.portal-detail-title {
         overflow-wrap: anywhere;
-        font-size: 0.85rem;
+        font-size: var(--font-size-sm);
         line-height: 1.25;
     }
 
@@ -574,29 +558,29 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     body.other-manual-detail-page .manual-uploaded,
     body.other-manual-detail-page .portal-detail-card > .card-body > p.small,
     body.common-manual-detail-page .portal-detail-card > .card-body > p.small {
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
         line-height: 1.35;
     }
 
     body.other-manual-detail-page .manual-badge,
     body.common-manual-detail-page .manual-badge {
         padding: 0.18rem 0.35rem;
-        font-size: 0.7rem !important;
+        font-size: var(--font-size-2xs) !important;
     }
 
     body.other-manual-detail-page .other-manual-folder-card-icon {
-        font-size: 1.2rem;
+        font-size: var(--font-size-lg);
     }
 
     body.other-manual-detail-page .portal-detail-card .app-card-btn.mobile-show-btn,
     body.common-manual-detail-page .portal-detail-card .app-card-btn.mobile-show-btn {
         min-height: 2.25rem;
         padding: 0.35rem 0.55rem;
-        font-size: 0.78rem;
+        font-size: var(--font-size-xs);
     }
 }
 
-/* Compact and non-overlapping chapter workspace on mobile. */
+/* 6. ZIP 챕터 화면 — 모바일 검색창, 목록, 사이드 패널 */
 @media (max-width: 48rem) {
     body.chapter-page .app-main {
         height: calc(
@@ -617,7 +601,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     body.chapter-page .manual-workspace-tab {
         min-height: 2.2rem;
         padding: 0.3rem 0.55rem;
-        font-size: 0.82rem;
+        font-size: var(--font-size-label);
     }
 
     body.chapter-page .manual-workspace-sidebar-header {
@@ -626,11 +610,11 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     }
 
     body.chapter-page .manual-workspace-eyebrow {
-        font-size: 0.92rem;
+        font-size: var(--font-size-compact);
     }
 
     body.chapter-page .manual-workspace-revision {
-        font-size: 0.78rem;
+        font-size: var(--font-size-xs);
     }
 
     body.chapter-page .manual-workspace-chapter-count,
@@ -638,38 +622,38 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     body.chapter-page .manual-package-files-count,
     body.chapter-page .manual-package-file-chevron,
     body.chapter-page .manual-workspace-viewer-empty span {
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
     }
 
     body.chapter-page .manual-workspace-result-stat strong {
-        font-size: 0.9rem;
+        font-size: var(--font-size-sm);
     }
 
     body.chapter-page .manual-workspace-search-input-wrap > i,
     body.chapter-page .manual-workspace-sidebar-toggle i {
-        font-size: 0.85rem;
+        font-size: var(--font-size-sm);
     }
 
     body.chapter-page .manual-workspace-viewer-empty strong {
-        font-size: 0.9rem;
+        font-size: var(--font-size-sm);
     }
 
     body.chapter-page .manual-package-file-type {
-        font-size: 0.7rem;
+        font-size: var(--font-size-2xs);
     }
 
     body.chapter-page .manual-package-file-group > summary,
     body.chapter-page .manual-package-file-name {
-        font-size: 0.8rem;
+        font-size: var(--font-size-label);
     }
 
     body.chapter-page .manual-workspace-subchapter-title {
-        font-size: 0.82rem;
+        font-size: var(--font-size-label);
     }
 
     body.chapter-page .manual-workspace-subchapter-page,
     body.chapter-page .manual-workspace-subchapter-empty {
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
     }
 
     body.chapter-page .manual-workspace-search {
@@ -679,7 +663,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     body.chapter-page .manual-workspace-search-input {
         height: 2.25rem;
         padding-inline: 2rem 2.1rem;
-        font-size: 1rem;
+        font-size: var(--font-size-base);
     }
 
     body.chapter-page .manual-workspace-search-btn {
@@ -695,17 +679,17 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
 
     body.chapter-page .manual-workspace-chapter-main strong,
     body.chapter-page .manual-workspace-chapter-group-label {
-        font-size: 0.86rem;
+        font-size: var(--font-size-sm);
         line-height: 1.25;
     }
 
     body.chapter-page .manual-workspace-chapter-main small {
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
     }
 
     body.chapter-page .manual-workspace-match-count,
     body.chapter-page .manual-workspace-chapter-group-count {
-        font-size: 0.75rem;
+        font-size: var(--font-size-xs);
     }
 
     body.chapter-page .manual-workspace-chapters {
@@ -715,30 +699,31 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     }
 }
 
-/* Shared mobile sizing for ordinary content pages. */
+/* 7. 일반 페이지 — 모바일 카드 제목과 동작 버튼 크기 보정 */
 @media (max-width: 48rem) {
     body:not(.pdf-viewer-page):not(.login-page) .app-card-btn,
     body:not(.pdf-viewer-page):not(.login-page) .app-action-btn {
         min-height: 2.5rem;
         padding: 0.4rem 0.7rem;
-        font-size: var(--mobile-button-font);
+        font-size: var(--font-size-control);
         line-height: 1.2;
     }
 
     body:not(.pdf-viewer-page):not(.login-page) .portal-card h5,
     body:not(.pdf-viewer-page):not(.login-page) .aircraft-title,
     body:not(.pdf-viewer-page):not(.login-page) .section-title {
-        font-size: var(--mobile-card-title);
+        font-size: var(--font-size-card-title);
         line-height: 1.25;
     }
 
     body:not(.pdf-viewer-page):not(.login-page) .section-description,
     body:not(.pdf-viewer-page):not(.login-page) .manual-card-note {
-        font-size: var(--mobile-small);
+        font-size: var(--font-size-xs);
         line-height: 1.4;
     }
 }
 
+/* 8. 카드 상태 — 터치 화면의 호버 효과와 공통 카드 강조 */
 @media (hover: none) and (pointer: coarse) {
     .portal-card:hover,
     .portal-detail-card:hover,
@@ -764,12 +749,8 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     transition: none !important;
 }
 
-/* =========================================================
-   PWA standalone footer handling
-========================================================= */
-
+/* 9. 홈 화면에 설치한 앱(PWA) — 하단 메뉴와 안전 여백 */
 @media (max-width: 48rem) {
-
     body.pwa-standalone .app-main {
         padding-bottom: var(--page-edge-gap) !important;
     }
@@ -779,12 +760,13 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     }
 }
 
+/* 10. Dispatch Search — 검색 폼 라벨 보정 */
 body.dispatch-search-page .dispatch-search-form .form-label {
     color: var(--label-color) !important;
-    font-size: var(--label-size) !important;
+    font-size: var(--font-size-compact) !important;
 }
 
-/* Final home spacing rule, including standalone/PWA mode. */
+/* 11. 홈·기종 매뉴얼 상세 — 모바일 상하 여백 최종 보정 */
 @media (max-width: 48rem) {
 
     body.portal-home-page {
@@ -816,7 +798,7 @@ body.dispatch-search-page .dispatch-search-form .form-label {
 
 }
 
-/* Chapter workspace starts at the top on mobile without the global navbar. */
+/* 12. ZIP 챕터 화면 — 상단바 없이 화면을 채우는 최종 모바일 배치 */
 @media (max-width: 48rem) {
     body.chapter-page {
         height: 100dvh;

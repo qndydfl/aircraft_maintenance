@@ -187,7 +187,7 @@ body.calculator-page .app-container {
 
     color: var(--app-primary);
 
-    font-size: var(--font-xs);
+    font-size: var(--font-size-xs);
     font-weight: 900;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -198,7 +198,7 @@ body.calculator-page .app-container {
 
     color: var(--app-text);
 
-    font-size: clamp(var(--title-md), 2.2vw, 1.75rem);
+    font-size: clamp(var(--font-size-page-title), 2.2vw, var(--font-size-2xl));
     font-weight: 900;
     letter-spacing: -0.025em;
     line-height: 1.15;
@@ -210,7 +210,7 @@ body.calculator-page .app-container {
 
     color: var(--app-muted);
 
-    font-size: 0.84rem;
+    font-size: var(--font-size-label);
     line-height: 1.55;
 }
 
@@ -287,7 +287,7 @@ body.calculator-page .app-container {
 
     color: var(--app-text);
 
-    font-size: var(--title-sm);
+    font-size: var(--font-size-md);
     font-weight: 900;
     letter-spacing: -0.015em;
     line-height: 1.25;
@@ -298,7 +298,7 @@ body.calculator-page .app-container {
 
     color: var(--app-muted);
 
-    font-size: var(--font-base);
+    font-size: var(--font-size-base);
     line-height: 1.5;
 }
 
@@ -328,7 +328,7 @@ body.calculator-page .app-container {
     border: 1px solid rgba(148, 163, 184, 0.34);
     border-radius: 999rem;
 
-    font-size: 0.68rem;
+    font-size: var(--font-size-2xs);
     font-weight: 850;
     line-height: 1.15;
 
@@ -544,7 +544,7 @@ body.calculator-page .app-container {
 
 .section-description {
     color: var(--premium-muted);
-    font-size: 0.85rem;
+    font-size: var(--font-size-sm);
 }
 
 /* Keep centered home section headings while retaining the accent. */
@@ -636,7 +636,7 @@ body.home-page .airbus-card:hover {
 
 .aircraft-maker {
     color: var(--premium-primary);
-    font-size: 0.72rem;
+    font-size: var(--font-size-xs);
     font-weight: 800;
     letter-spacing: 0.06em;
 }
@@ -683,7 +683,7 @@ body.home-page .airbus-card:hover {
     border: 1px solid transparent !important;
     border-radius: var(--premium-radius-control) !important;
 
-    font-size: 0.72rem !important;
+    font-size: var(--font-size-xs) !important;
     font-weight: 750 !important;
 
     box-shadow: none;
@@ -730,7 +730,7 @@ body.home-page .airbus-card:hover {
     border: 1px solid rgba(226, 232, 240, 0.78);
     border-radius: var(--premium-radius-control);
 
-    font-size: 0.8rem;
+    font-size: var(--font-size-label);
     line-height: 1.5;
 }
 
@@ -754,7 +754,7 @@ body.home-page .airbus-card:hover {
 
 .mobile-nav-item {
     color: #3b82f6;
-    font-size: 0.68rem;
+    font-size: var(--font-size-2xs);
     font-weight: 600;
     text-decoration: none;
 }
@@ -765,7 +765,7 @@ body.home-page .airbus-card:hover {
 }
 
 .mobile-nav-icon {
-    font-size: 1.3rem;
+    font-size: var(--font-size-lg);
 }
 
 /* =========================================================
@@ -837,27 +837,27 @@ body.pdf-viewer-page .app-container {
 .page-subtitle {
     max-width: 48rem;
     color: var(--text-muted);
-    font-size: var(--text-base);
+    font-size: var(--font-size-base);
     line-height: 1.6;
 }
 
 .page-eyebrow {
     color: var(--aviation-blue);
-    font-size: var(--text-xs);
+    font-size: var(--font-size-xs);
     font-weight: 800;
     letter-spacing: 0.09em;
 }
 
 .section-title {
     color: var(--text-primary);
-    font-size: var(--text-lg);
+    font-size: var(--font-size-lg);
     font-weight: 800;
     letter-spacing: -0.02em;
 }
 
 .aircraft-title {
     color: #172033;
-    font-size: 1.05rem;
+    font-size: var(--font-size-base);
     font-weight: 800;
 }
 
@@ -878,7 +878,7 @@ body.pdf-viewer-page .app-container {
     background: #f1f5f9;
     border: 1px solid var(--border-soft);
     border-radius: 0.4rem;
-    font-size: 0.78rem;
+    font-size: var(--font-size-xs);
     font-weight: 700;
 }
 
@@ -934,7 +934,7 @@ body.pdf-viewer-page .app-container {
     min-height: 2.5rem;
     padding: 0.55rem 1rem;
     border-radius: 0.5rem;
-    font-size: 0.82rem;
+    font-size: var(--font-size-label);
     font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
@@ -1051,7 +1051,7 @@ body.pdf-viewer-page .app-container {
     }
 
     .page-subtitle {
-        font-size: 0.84rem;
+        font-size: var(--font-size-label);
     }
 
     .page-actions {

@@ -1,0 +1,35 @@
+/* Shared text scale. Adjust the sizes here, not in individual page styles. */
+:root {
+    --font-size-3xs: 0.625rem;
+    --font-size-2xs: 0.6875rem;
+    --font-size-xs: 0.75rem;
+    --font-size-label: 0.8125rem;
+    --font-size-sm: 0.875rem;
+    --font-size-compact: 0.9375rem;
+    --font-size-base: 1rem;
+    --font-size-md: 1.125rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 1.75rem;
+    --font-size-3xl: 2rem;
+
+    /* PC 기본값. 실제 적용 규칙은 주로 app_responsive.css에 있습니다. */
+    --font-size-body: var(--font-size-compact);     /* 페이지 본문 기본 글자 */
+    --font-size-control: var(--font-size-sm);      /* 일반 버튼, 모바일 검색 결과 탭·검색 필터 선택란 */
+    --font-size-input: var(--font-size-compact);    /* 기본 입력창·선택란·여러 줄 입력창의 글자 */
+    --font-size-card-title: var(--font-size-base);   /* 섹션 제목, 카드 제목, 기종 제목 */
+    --font-size-page-title: var(--font-size-xl);     /* 페이지 대표 제목과 상세·삭제·입력 화면의 주요 제목 */
+    --font-size-navbar-text: var(--font-size-sm);   /* 상단바 사용자명·로그아웃·리비전·부제목 등 보조 글자 */
+}
+
+/* 모바일(48rem 이하)에서는 위와 같은 요소에 아래 크기를 적용합니다. */
+@media (max-width: 48rem) {
+    :root {
+        --font-size-body: var(--font-size-sm);
+        --font-size-control: var(--font-size-label);
+        --font-size-input: var(--font-size-base);
+        --font-size-card-title: var(--font-size-compact);
+        --font-size-page-title: var(--font-size-md);
+        --font-size-navbar-text: var(--font-size-label);
+    }
+}

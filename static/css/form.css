@@ -56,7 +56,7 @@
     padding-bottom: 0.5rem;
     margin-bottom: 0.875rem;
     border-bottom: 1px solid rgba(203, 213, 225, 0.78);
-    font-size: 0.92rem;
+    font-size: var(--font-size-compact);
     font-weight: 900;
     color: #0f172a;
 }
@@ -69,7 +69,7 @@
     background: rgba(255, 255, 255, 0.78);
     border: 1px solid rgba(203, 213, 225, 0.72);
     border-radius: var(--radius-sm);
-    font-size: 0.8rem;
+    font-size: var(--font-size-label);
     line-height: 1.45;
     color: #334155;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
@@ -101,7 +101,7 @@
     background: #eff6ff;
     border: 1px solid #bfdbfe;
     border-radius: 0.65rem;
-    font-size: 0.78rem;
+    font-size: var(--font-size-xs);
     font-weight: 700;
 }
 
@@ -178,7 +178,7 @@
 
     .portal-form-section-title,
     .common-form-section-title {
-        font-size: var(--mobile-title);
+        font-size: var(--font-size-page-title);
         margin-bottom: 0.625rem;
         padding-bottom: 0.45rem;
     }
@@ -190,7 +190,7 @@
 
     .portal-form-guide,
     .common-upload-guide {
-        font-size: var(--mobile-small);
+        font-size: var(--font-size-xs);
         padding: 0.75rem;
         border-radius: 0.625rem;
     }
@@ -230,6 +230,6 @@
 
     .portal-form-section-title,
     .common-form-section-title {
-        font-size: 1.05rem;
+        font-size: var(--font-size-base);
     }
 }

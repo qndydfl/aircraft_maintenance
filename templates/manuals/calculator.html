@@ -4,11 +4,11 @@
 {% block title %} Date Calculator {% endblock title %} 
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/calculator.css' %}?v=92" />
+<link rel="stylesheet" href="{% static 'css/calculator.css' %}?v=20261205-typography1" />
 {% endblock css %} 
 
 {% block js %}
-<script defer src="{% static 'js/calculator.js' %}?v=92"></script>
+<script defer src="{% static 'js/calculator.js' %}?v=93"></script>
 {% endblock js %}
 
 {% block navbar_content %}
@@ -567,48 +567,40 @@
 
                     <div class="date-custom-row consumption-hours-section">
                         <label
-                            for="consumption-hours-input-1"
+                            for="consumption-hours-input"
                             class="form-label mb-1"
                         >
                             Total Block Time
                         </label>
 
-                        <div
-                            id="consumption-hours-list"
-                            class="consumption-hours-list"
-                        >
-                            <div class="consumption-hours-row">
-                                <input
-                                    id="consumption-hours-input-1"
-                                    type="text"
-                                    inputmode="decimal"
-                                    class="form-control time-calculator-input consumption-hours-input"
-                                    value=""
-                                    placeholder="0:00"
-                                    aria-label="Block time 1"
-                                />
-                            </div>
+                        <div class="consumption-hours-row">
+                            <input
+                                id="consumption-hours-input"
+                                type="text"
+                                inputmode="decimal"
+                                class="form-control time-calculator-input consumption-hours-input"
+                                placeholder="123 + 345"
+                                aria-describedby="consumption-hours-help"
+                            />
+                            <button
+                                id="consumption-add-time-btn"
+                                type="button"
+                                class="btn btn-outline-primary consumption-add-time-btn"
+                                aria-label="다음 Block Time 더하기"
+                            >+</button>
                         </div>
-
-                        <button
-                            id="consumption-add-time-btn"
-                            type="button"
-                            class="btn btn-outline-primary consumption-add-time-btn"
-                        >
-                            <span aria-hidden="true">+</span>
-                            Add Time
-                        </button>
 
                         <p
                             id="consumption-total-time"
                             class="consumption-total-time mb-0"
+                            role="status"
                         >
                             Total Block Time 0:00
                         </p>
 
-                        <p class="calculator-input-help mb-0 text-center">
-                            231은 2:31로 변환됩니다. 2:30 또는 2.5 형식도 사용할
-                            수 있습니다.
+                        <p id="consumption-hours-help" class="calculator-input-help mb-0 text-center">
+                            123은 1시간 23분입니다. +를 눌러 다음 시간을 더할 수 있습니다.
+                            2:30 또는 2.5(시간) 형식도 사용할 수 있습니다.
                         </p>
                     </div>
                 </form>

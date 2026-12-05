@@ -5,13 +5,13 @@
 {% block body_class %}portal-home-page{% endblock body_class %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261204-c45" />
-<link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=11" />
+<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261205-typography1" />
+<link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=20261205-typography1" />
 {% endblock css %}
 
 {% block js %}
 <script defer src="{% static 'js/portal_home.js' %}?v=20261203-2"></script>
-<script defer src="{% static 'js/manual_search.js' %}?v=11"></script>
+<script defer src="{% static 'js/manual_search.js' %}?v=12"></script>
 {% endblock js %}
 
 {% block navbar_content %}
@@ -32,8 +32,16 @@
         </div>
 
         <div class="home-hero-clocks" aria-label="Current time">
-            <article><span>UTC</span><strong data-home-clock="utc">--:--</strong><small data-home-date="utc">---</small></article>
-            <article><span>KST</span><strong data-home-clock="kst">--:--</strong><small data-home-date="kst">---</small></article>
+            <article>
+                <span>UTC</span>
+                <strong data-home-clock="utc">--:--</strong>
+                <small data-home-date="utc">---</small>
+            </article>
+            <article>
+                <span>KST</span>
+                <strong data-home-clock="kst">--:--</strong>
+                <small data-home-date="kst">---</small>
+            </article>
         </div>
     </header>
 

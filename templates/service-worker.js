@@ -1,4 +1,4 @@
-const CACHE_NAME = "manual-portal-static-v227";
+const CACHE_NAME = "manual-portal-static-v232";
 
 const STATIC_ASSETS = [
     "/static/manifest.webmanifest",
@@ -7,6 +7,7 @@ const STATIC_ASSETS = [
     "/static/icons/app-icon-512.png",
     "/static/icons/apple-touch-icon.png",
     "/static/icons/maintenance-aircraft.svg",
+    "/static/css/typography.css",
     "/static/css/base.css",
     "/static/css/calculator.css",
     "/static/css/delete.css",
@@ -20,7 +21,7 @@ const STATIC_ASSETS = [
     "/static/css/manual_search_select.css",
     "/static/css/portal_home.css",
     "/static/css/portal_components.css",
-    "/static/css/mobile_override.css",
+    "/static/css/app_responsive.css",
     "/static/css/sidebar_layout.css",
     "/static/js/base.js",
     "/static/js/portal_home.js",
