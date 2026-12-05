@@ -23,7 +23,7 @@
 .manual-library-tabs .nav-link {
     color: #475569;
     border-radius: 0.5rem;
-    font-size: var(--font-size-label);
+    font-size: var(--font-size-compact);
     font-weight: 750;
     white-space: nowrap;
 }
@@ -40,8 +40,8 @@
     min-height: 1.35rem;
     margin-left: 0.25rem;
     padding-inline: 0.25rem;
-    color: #64748b;
-    background: #ffffff;
+    color: #1f2020;
+    background: #f0cfcf;
     border-radius: 999px;
     font-size: var(--font-size-2xs);
 }
@@ -209,7 +209,7 @@ body.home-page.manual-library-page .app-container {
     .manual-library-tabs .nav-link {
         width: 100%;
         padding: 0.45rem 0.25rem;
-        font-size: var(--font-size-xs);
+        font-size: var(--font-size-label);
         overflow: hidden;
         text-overflow: ellipsis;
     }
@@ -220,7 +220,7 @@ body.home-page.manual-library-page .app-container {
 
     .manual-tab-label-short {
         display: inline;
-        font-size: var(--font-size-xs);
+        font-size: var(--font-size-label);
     }
 
     .manual-library-tabs .manual-tab-count {

@@ -1180,9 +1180,9 @@ class CalculatorClockLayoutTests(TestCase):
         self.assertContains(calculator_response, "calculator-user")
         self.assertContains(calculator_response, "app-navbar-session-logout")
         calculator_html = calculator_response.content.decode()
-        self.assertContains(calculator_response, "typography.css?v=1")
+        self.assertContains(calculator_response, "typography.css?v=3")
         self.assertLess(
-            calculator_html.index("typography.css?v=1"),
+            calculator_html.index("typography.css?v=3"),
             calculator_html.index("base.css?v="),
         )
         self.assertLess(
@@ -1802,7 +1802,7 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertEqual(response.context["initial_viewer_url"], "")
         self.assertIsNone(response.context["initial_chapter"])
         self.assertEqual(len(response.context["matching_chapters"]), 1)
-        self.assertContains(response, "app_responsive.css?v=1")
+        self.assertContains(response, "app_responsive.css?v=2")
         self.assertContains(response, 'class="mobile-bottom-nav"')
 
     def test_chapter_list_search_results_expose_valid_pk_for_viewer_links(self):

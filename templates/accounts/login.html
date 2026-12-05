@@ -1,71 +1,53 @@
-{% extends 'base.html' %}
-{% load static %}
+{% extends 'base.html' %} 
+{% load static %} 
 
-{% block body_class %}
-login-page
-{% endblock body_class %}
+{% block body_class %} login-page {% endblock body_class %} 
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/login.css' %}?v=20261205-typography1">
-{% endblock css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/login.css' %}?v=20261205-c78"
+/>
+{% endblock css %} 
 
-{% block nav %}
-{% endblock nav %}
+{% block nav %} {% endblock nav %} 
 
 {% block inner_content %}
-
 <div class="login-wrapper">
-
     <div class="login-card">
-
         <div class="login-header">
+            <div class="login-logo">📘</div>
 
-            <div class="login-logo">
-                📘
-            </div>
+            <h2 class="login-title">Manual Portal</h2>
 
-            <h2 class="login-title">
-                Manual Portal
-            </h2>
-
-            <p class="login-subtitle">
-                Login to continue
-            </p>
-
+            <p class="login-subtitle">Login to continue</p>
         </div>
 
-        <form method="post">
+        <p class="login-support-note">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            <span>
+                접속 문제가 있는 경우 관리자 <strong>(yongjkim)</strong>에게 문의하세요.
+            </span>
+        </p>
 
+        <form method="post">
             {% csrf_token %}
 
             <div class="mb-3">
-                <label class="form-label">
-                    Username
-                </label>
-
+                <label class="form-label"> Username </label>
                 {{ form.username }}
             </div>
 
             <div class="mb-4">
-                <label class="form-label">
-                    Password
-                </label>
-
+                <label class="form-label"> Password </label>
                 {{ form.password }}
             </div>
 
-            <button
-                type="submit"
-                class="btn btn-primary login-btn">
-
+            <button type="submit" class="btn btn-primary login-btn">
                 Login
-
             </button>
-
         </form>
-
     </div>
-
 </div>
 
 {% endblock inner_content %}

@@ -32,7 +32,7 @@
     }
 
     body:not(.pdf-viewer-page) .page-eyebrow,
-    body:not(.pdf-viewer-page) .form-label,
+    body:not(.pdf-viewer-page, .login-page) .form-label,
     body:not(.pdf-viewer-page) .badge,
     body:not(.pdf-viewer-page) .manual-badge,
     body:not(.pdf-viewer-page) .portal-list-badge,
@@ -46,9 +46,10 @@
         font-size: var(--font-size-control);
     }
 
-    body:not(.pdf-viewer-page) input,
-    body:not(.pdf-viewer-page) select,
-    body:not(.pdf-viewer-page) textarea {
+    /* 로그인 폼의 글자 크기는 login.css에서 관리합니다. */
+    body:not(.pdf-viewer-page, .login-page) input,
+    body:not(.pdf-viewer-page, .login-page) select,
+    body:not(.pdf-viewer-page, .login-page) textarea {
         font-size: var(--font-size-input);
     }
 }
