@@ -587,7 +587,7 @@ body.portal-home-page .home-tool-card small {
 }
 
 .home-updates-panel {
-    height: 33.2rem;
+    height: 33rem;
     display: flex;
     flex-direction: column;
     overflow: hidden;
