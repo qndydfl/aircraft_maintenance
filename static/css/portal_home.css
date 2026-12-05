@@ -263,6 +263,13 @@ body.portal-home-page .app-sidebar-content > .app-container {
     border-color: var(--home-primary);
 }
 
+/* Hide the Aircraft Manuals shortcut on narrow screens and touch-only devices. */
+@media (max-width: 48rem), (hover: none) and (pointer: coarse) {
+    .home-aircraft-section .home-section-action {
+        display: none;
+    }
+}
+
 /* Aircraft manuals */
 .home-aircraft-list {
     overflow: hidden;
@@ -845,32 +852,14 @@ body.portal-home-page .home-update-revision small {
     }
 
     .home-aircraft-section .home-section-heading {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        column-gap: 0.45rem;
-        row-gap: 0;
-    }
-
-    .home-aircraft-section .home-section-heading > div {
-        display: contents;
+        display: block;
     }
 
     .home-aircraft-section .home-section-heading h2 {
-        grid-column: 1;
-        grid-row: 1;
         margin-top: 0;
     }
 
-    .home-aircraft-section .home-section-heading .home-section-action {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
     .home-aircraft-section .home-section-heading p {
-        width: 100%;
-        grid-column: 1 / -1;
-        grid-row: 2;
         white-space: normal;
         word-break: keep-all;
         overflow-wrap: break-word;
@@ -886,12 +875,6 @@ body.portal-home-page .home-update-revision small {
 
     .home-section-heading > div > span {
         font-size: var(--font-size-xs);
-    }
-
-    .home-section-action {
-        min-height: 2.15rem;
-        padding: 0.3rem 0.45rem;
-        font-size: var(--font-size-sm);
     }
 
     .home-aircraft-family-picker,

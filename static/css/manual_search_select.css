@@ -1,4 +1,6 @@
-/* Shared aircraft, manual, and mode selectors. */
+/* 홈·Manual Search·Dispatch Search 공통 검색 폼 */
+
+/* 1. 선택란과 검색 범위 표시의 글자 굵기 */
 .home-section-search,
 .manual-search-form {
     --search-select-font-weight: 750;
@@ -6,7 +8,14 @@
     --search-scope-font-weight: 700;
 }
 
-.home-search-selects {
+/* 2. 기종·매뉴얼 선택란 배치 */
+.search-aircraft-controls {
+    display: contents;
+}
+
+/* 검색 페이지는 JavaScript가 선택란을 준비한 뒤 두 열로 전환합니다. */
+.home-search-selects,
+.is-search-ready .search-aircraft-controls {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -25,26 +34,8 @@
     font-weight: 850;
 }
 
-.search-aircraft-controls {
-    display: contents;
-}
-
-.is-search-ready .search-aircraft-controls {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
-}
-
-.is-search-ready .search-aircraft-controls > div {
-    display: grid;
-    grid-column: auto;
-    min-width: 0;
-    gap: 0.15rem;
-}
-
+.is-search-ready .search-aircraft-controls > div,
 .manual-search-form .manual-search-primary-aircraft {
-    min-width: 0;
     display: grid;
     gap: 0.15rem;
 }
@@ -67,6 +58,7 @@
     }
 }
 
+/* 3. 선택란 기본·선택·포커스 상태 */
 :is(.home-section-search, .manual-search-form) .form-select {
     color: #1e40af;
     background-color: #eff6ff;
@@ -88,6 +80,7 @@
     font-weight: var(--search-option-font-weight);
 }
 
+/* 4. 검색어 입력과 Search 버튼 */
 :is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input) {
     width: 100%;
     min-width: 0;
@@ -132,7 +125,56 @@
     font-size: var(--font-size-sm) !important;
 }
 
+:is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input)::placeholder {
+    color: #64748b;
+    font-weight: 500;
+    opacity: 1;
+}
+
+:is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input):focus {
+    background: #fff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.22rem rgba(37, 99, 235, 0.2);
+    outline: none;
+}
+
+/* 5. 현재 검색 범위 */
+:is(.home-section-search, .manual-search-form) [data-mobile-search-scope] {
+    color: #475569;
+    font-weight: var(--search-scope-font-weight);
+}
+
+/* 6. 모바일 — 선택란과 검색어 줄 배치 */
 @media (max-width: 48rem) {
+    .home-search-selects {
+        gap: 0.4rem;
+    }
+
+    .search-aircraft-controls > div {
+        grid-column: 1 / -1;
+    }
+
+    .is-search-ready .search-aircraft-controls > div {
+        grid-column: auto;
+    }
+
+    :is(.home-search-selects, .search-aircraft-controls) > div label {
+        margin-bottom: 0.2rem;
+        font-size: var(--font-size-xs);
+        line-height: 1.2;
+    }
+
+    :is(.home-search-selects, .search-aircraft-controls) > div select {
+        width: 100%;
+        min-width: 0;
+        height: 2.375rem;
+        min-height: 2.375rem;
+        padding: 0.35rem 1.75rem 0.35rem 0.5rem;
+        font-size: var(--font-size-control) !important;
+        line-height: 1.2;
+    }
+
+    /* 검색어 라벨은 첫 줄, 입력창과 버튼은 둘째 줄에 둡니다. */
     .search-query-row {
         grid-template-columns: minmax(0, 1fr) auto;
     }
@@ -150,60 +192,14 @@
         font-size: var(--font-size-label) !important;
     }
 
+    .search-query-row .search-query-field input,
+    .search-query-row > button {
+        height: 2.375rem !important;
+        min-height: 2.375rem !important;
+        font-size: var(--font-size-control) !important;
+    }
+
     .search-query-row > button {
         padding-inline: 0.55rem;
-    }
-}
-
-:is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input)::placeholder {
-    color: #64748b;
-    font-weight: 500;
-    opacity: 1;
-}
-
-:is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input):focus {
-    background: #fff;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 0.22rem rgba(37, 99, 235, 0.2);
-    outline: none;
-}
-
-:is(.home-section-search, .manual-search-form) [data-mobile-search-scope] {
-    color: #475569;
-    font-weight: var(--search-scope-font-weight);
-}
-
-@media (max-width: 48rem) {
-    .home-search-selects {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.4rem;
-    }
-
-    .search-aircraft-controls > div {
-        grid-column: 1 / -1;
-    }
-
-    .is-search-ready .search-aircraft-controls > div {
-        grid-column: auto;
-    }
-
-    :is(.home-search-selects, .search-aircraft-controls) > div {
-        min-width: 0;
-    }
-
-    :is(.home-search-selects, .search-aircraft-controls) > div label {
-        margin-bottom: 0.2rem;
-        font-size: var(--font-size-xs);
-        line-height: 1.2;
-    }
-
-    :is(.home-search-selects, .search-aircraft-controls) > div select {
-        width: 100%;
-        min-width: 0;
-        height: 2.375rem;
-        min-height: 2.375rem;
-        padding: 0.35rem 1.75rem 0.35rem 0.5rem;
-        font-size: var(--font-size-control) !important;
-        line-height: 1.2;
     }
 }

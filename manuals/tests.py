@@ -325,8 +325,10 @@ class ManualPackageFileTests(TestCase):
         self.assertContains(response, "Recent Updates")
         self.assertContains(response, "2026-10-27")
         self.assertNotContains(response, "27 OCT 2026")
-        self.assertContains(response, "portal_home.css?v=20261205-typography1")
-        self.assertContains(response, "manual_search_select.css?v=20261205-typography1")
+        self.assertContains(response, "portal_home.css?v=20261205-c48")
+        self.assertContains(response, "<span>Library activity</span>", html=True)
+        self.assertContains(response, 'class="home-section-action">Manual Library</a>')
+        self.assertContains(response, "manual_search_select.css?v=20261205-c12")
         self.assertContains(response, 'class="search-query-row"')
         self.assertContains(response, "B737")
         self.assertContains(response, "AMM")
@@ -1382,7 +1384,7 @@ class ManualSearchContentPageTests(TestCase):
         self.assertContains(response, 'id="manual-search-guide"')
         self.assertContains(response, "매뉴얼 본문에서 검색어를 찾습니다.")
         self.assertContains(response, "manual_search.css?v=20261205-typography1")
-        self.assertContains(response, "manual_search_select.css?v=20261205-typography1")
+        self.assertContains(response, "manual_search_select.css?v=20261205-c12")
         self.assertContains(response, "manual_search.js?v=12")
 
     def test_manual_search_accepts_multiple_manual_types(self):
