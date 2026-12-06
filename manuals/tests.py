@@ -133,7 +133,9 @@ class PortalHomeBriefingTests(TestCase):
         self.assertContains(response, briefing.briefing_image.url)
         self.assertContains(response, "정비 안전 공지")
         self.assertContains(response, "이번 주 안내입니다.")
+        self.assertContains(response, 'class="home-briefing-description" tabindex="0"')
         html = response.content.decode()
+        self.assertLess(html.index('class="home-briefing-description"'), html.index("home-briefing-carousel"))
         self.assertLess(html.index('id="home-briefing-title"'), html.index('id="home-dashboard-title"'))
         self.assertLess(html.index('id="home-briefing-title"'), html.index('id="home-tools-title"'))
 
@@ -491,7 +493,7 @@ class ManualPackageFileTests(TestCase):
         self.assertNotContains(response, "Recent Updates")
         self.assertNotContains(response, 'class="home-briefing"')
         self.assertNotContains(response, "home-dashboard--with-briefing")
-        self.assertContains(response, "portal_home.css?v=20261206-c57")
+        self.assertContains(response, "portal_home.css?v=20261206-c60")
         self.assertContains(response, "<span>Daily workspace</span>", html=True)
         self.assertContains(response, 'class="home-section-action">Manual Library</a>')
         self.assertContains(response, "manual_search_select.css?v=20261205-c12")

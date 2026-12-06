@@ -644,7 +644,7 @@ body.portal-home-page .home-tool-card small {
     width: 2.75rem;
     min-height: 2.75rem;
     padding: 0;
-    color: #fff;
+    color: #ffffff;
     background: rgba(15, 23, 42, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.55);
     border-radius: 50%;
@@ -663,15 +663,28 @@ body.portal-home-page .home-tool-card small {
     background: #0f172a;
 }
 
+@media (width > 48rem) {
+    .home-briefing-copy {
+        display: contents;
+    }
+
+    .home-briefing:has(> .home-briefing-copy > .home-briefing-description) {
+        grid-template-rows: auto auto minmax(0, 1fr);
+    }
+}
+
 .home-briefing-description {
+    min-height: 0;
     max-height: 4.5em;
     margin: 0;
-    color: var(--home-muted);
+    color: #0328a1;
     font-size: var(--font-size-sm);
+    font-weight: 700;
     line-height: 1.5;
     white-space: pre-line;
     overflow-wrap: anywhere;
     overflow-y: auto;
+    scrollbar-width: thin;
 }
 
 /* Empty states */
@@ -783,16 +796,64 @@ body.portal-home-page .home-tool-card small {
         grid-template-areas: "briefing" "banner" "primary" "tools";
     }
 
-    /* 모바일에서는 미디어 영역만 일정한 높이의 작은 미리보기로 표시합니다. */
+    /* 모바일 브리핑은 제목과 미리보기를 같은 줄에 배치합니다. */
     .home-briefing {
         height: auto;
-        grid-template-rows: auto clamp(7rem, 36vw, 10rem);
+        grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+        grid-template-rows: clamp(7rem, 36vw, 10rem);
         gap: 0.45rem;
         padding: 0.6rem;
     }
 
+    .home-briefing-copy {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .home-briefing .home-section-heading {
+        flex: none;
+        max-height: 55%;
+        overflow-y: auto;
+        overflow-wrap: anywhere;
+    }
+
     .home-briefing-description {
-        max-height: 3em;
+        max-height: none;
+    }
+
+    /* 보이는 원만 줄이고 버튼의 터치 영역은 유지합니다. */
+    .home-briefing-arrow,
+    .home-briefing-arrow:hover,
+    .home-briefing-arrow:focus-visible {
+        background: transparent;
+        border-color: transparent;
+    }
+
+    .home-briefing-arrow {
+        font-size: var(--font-size-label);
+    }
+
+    .home-briefing-arrow::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 1.75rem;
+        height: 1.75rem;
+        margin: auto;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: 50%;
+        background: rgba(15, 23, 42, 0.72);
+        pointer-events: none;
+    }
+
+    .home-briefing-arrow:is(:hover, :focus-visible)::before {
+        background: #0f172a;
+    }
+
+    .home-briefing-arrow > i {
+        position: relative;
     }
 
     .home-dashboard-banner {

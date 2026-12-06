@@ -273,14 +273,14 @@
 
 .date-clock-date {
     color: #334155;
-    font-size: 1rem;
+    font-size: var(--font-size-md);
     font-weight: 800;
     line-height: 1.25;
 }
 
 .date-clock-time {
     color: var(--app-primary);
-    font-size: 1.35rem;
+    font-size: var(--font-size-lg);
     font-weight: 900;
     letter-spacing: 0.01em;
     line-height: 1.1;

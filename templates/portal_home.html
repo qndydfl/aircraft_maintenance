@@ -5,7 +5,7 @@
 {% block body_class %}portal-home-page{% endblock body_class %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261206-c57" />
+<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261206-c60" />
 <link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=20261205-c12" />
 {% endblock css %}
 
@@ -27,12 +27,19 @@
 <section class="home-dashboard{% if home_briefing %} home-dashboard--with-briefing{% endif %}" aria-labelledby="home-dashboard-title">
     {% if home_briefing %}
     <aside class="home-briefing" aria-labelledby="home-briefing-title">
-        <header class="home-section-heading home-section-heading-compact">
-            <div>
-                <span>Images</span>
-                <h2 id="home-briefing-title">{{ home_briefing.briefing_title }}</h2>
-            </div>
-        </header>
+        <div class="home-briefing-copy">
+            <header class="home-section-heading home-section-heading-compact">
+                <div>
+                    <span>Images</span>
+                    <h2 id="home-briefing-title">{{ home_briefing.briefing_title }}</h2>
+                </div>
+            </header>
+
+            {% if home_briefing.briefing_description %}
+            <p class="home-briefing-description" tabindex="0">{{ home_briefing.briefing_description }}</p>
+            {% endif %}
+        </div>
+
         <div class="carousel slide home-briefing-carousel"{% if home_briefing_slides %} id="home-briefing-carousel" data-briefing-carousel data-briefing-interval="{{ home_briefing.briefing_slide_interval }}" tabindex="0" role="group" aria-label="브리핑 슬라이드"{% endif %}>
             <div class="carousel-inner">
                 <div class="carousel-item active">
@@ -67,9 +74,6 @@
             </button>
             {% endif %}
         </div>
-        {% if home_briefing.briefing_description %}
-        <p class="home-briefing-description">{{ home_briefing.briefing_description }}</p>
-        {% endif %}
     </aside>
     {% endif %}
 
