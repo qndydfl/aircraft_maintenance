@@ -5,12 +5,12 @@
 {% block body_class %}portal-home-page{% endblock body_class %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261205-c48" />
+<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261206-c57" />
 <link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=20261205-c12" />
 {% endblock css %}
 
 {% block js %}
-<script defer src="{% static 'js/portal_home.js' %}?v=20261203-2"></script>
+<script defer src="{% static 'js/portal_home.js' %}?v=20261206-5"></script>
 <script defer src="{% static 'js/manual_search.js' %}?v=12"></script>
 {% endblock js %}
 
@@ -24,7 +24,55 @@
 {% endblock navbar_content %}
 
 {% block inner_content %}
-<section class="home-dashboard" aria-labelledby="home-dashboard-title">
+<section class="home-dashboard{% if home_briefing %} home-dashboard--with-briefing{% endif %}" aria-labelledby="home-dashboard-title">
+    {% if home_briefing %}
+    <aside class="home-briefing" aria-labelledby="home-briefing-title">
+        <header class="home-section-heading home-section-heading-compact">
+            <div>
+                <span>Images</span>
+                <h2 id="home-briefing-title">{{ home_briefing.briefing_title }}</h2>
+            </div>
+        </header>
+        <div class="carousel slide home-briefing-carousel"{% if home_briefing_slides %} id="home-briefing-carousel" data-briefing-carousel data-briefing-interval="{{ home_briefing.briefing_slide_interval }}" tabindex="0" role="group" aria-label="브리핑 슬라이드"{% endif %}>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    {% if home_briefing.briefing_video %}
+                    <video class="home-briefing-media home-briefing-video{% if home_briefing.briefing_video_layout == 'portrait' %} home-briefing-video--portrait{% endif %}"
+                        controls playsinline preload="none"
+                        aria-labelledby="home-briefing-title"
+                        {% if home_briefing.briefing_image %}poster="{{ home_briefing.briefing_image.url }}"{% endif %}>
+                        <source src="{{ home_briefing.briefing_video.url }}" type="video/mp4">
+                        이 브라우저에서는 영상을 재생할 수 없습니다.
+                    </video>
+                    {% else %}
+                    <img class="home-briefing-media home-briefing-image" src="{{ home_briefing.briefing_image.url }}"
+                        alt="{{ home_briefing.briefing_title }}" loading="lazy" decoding="async">
+                    {% endif %}
+                </div>
+                {% for slide in home_briefing_slides %}
+                <div class="carousel-item">
+                    <img class="home-briefing-media home-briefing-image" src="{{ slide.image.url }}"
+                        alt="{{ slide.alt_text|default:home_briefing.briefing_title }}" loading="lazy" decoding="async">
+                </div>
+                {% endfor %}
+            </div>
+            {% if home_briefing_slides %}
+            <button type="button" class="home-briefing-arrow home-briefing-arrow--previous"
+                data-bs-target="#home-briefing-carousel" data-bs-slide="prev" aria-label="이전 슬라이드">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="home-briefing-arrow home-briefing-arrow--next"
+                data-bs-target="#home-briefing-carousel" data-bs-slide="next" aria-label="다음 슬라이드">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+            {% endif %}
+        </div>
+        {% if home_briefing.briefing_description %}
+        <p class="home-briefing-description">{{ home_briefing.briefing_description }}</p>
+        {% endif %}
+    </aside>
+    {% endif %}
+
     <header class="home-dashboard-banner">
         <div class="home-dashboard-banner-copy">
             <span class="home-dashboard-banner-eyebrow">Aircraft Maintenance Workspace</span>
@@ -45,135 +93,110 @@
         </div>
     </header>
 
-    <div class="home-content-layout">
-        <main class="home-primary-column">
-            <section aria-labelledby="home-manual-search-title">
-                <div class="home-section-heading">
-                    <div>
-                        <h2 id="home-manual-search-title">Manual Search</h2>
-                        <p>기종과 매뉴얼을 선택하거나 전체 매뉴얼에서 검색하세요.</p>
-                    </div>
+    <div class="home-primary-column">
+        <section aria-labelledby="home-manual-search-title">
+            <div class="home-section-heading">
+                <div>
+                    <h2 id="home-manual-search-title">Manual Search</h2>
+                    <p>기종과 매뉴얼을 선택하거나 전체 매뉴얼에서 검색하세요.</p>
                 </div>
-                <form method="get" action="{% url 'manual_search' %}" class="home-section-search" role="search" aria-labelledby="home-manual-search-title" data-home-search>
-                    {% include "includes/manual_search_select.html" with search_route="manual_search" aircraft_select_id="home-search-aircraft" query_input_id="home-manual-search" aircrafts=dashboard_aircrafts selected_aircraft="" home_layout=True %}
-                </form>
-            </section>
+            </div>
+            <form method="get" action="{% url 'manual_search' %}" class="home-section-search" role="search" aria-labelledby="home-manual-search-title" data-home-search>
+                {% include "includes/manual_search_select.html" with search_route="manual_search" aircraft_select_id="home-search-aircraft" query_input_id="home-manual-search" aircrafts=dashboard_aircrafts selected_aircraft="" home_layout=True %}
+            </form>
+        </section>
 
-            <section class="home-aircraft-section" aria-labelledby="home-aircraft-title">
-                <div class="home-section-heading">
-                    <div>
-                        <h2 id="home-aircraft-title">Aircraft Manuals</h2>
-                        <p>기종을 선택하거나 필요한 매뉴얼로 바로 이동하세요.</p>
-                    </div>
-                    <a href="{% url 'manual_home' %}" class="home-section-action">Manual Library</a>
+        <section class="home-aircraft-section" aria-labelledby="home-aircraft-title">
+            <div class="home-section-heading">
+                <div>
+                    <h2 id="home-aircraft-title">Aircraft Manuals</h2>
+                    <p>기종을 선택하거나 필요한 매뉴얼로 바로 이동하세요.</p>
                 </div>
+                <a href="{% url 'manual_home' %}" class="home-section-action">Manual Library</a>
+            </div>
 
-                <div class="home-aircraft-list">
-                    {% for family in dashboard_aircraft_families %}
-                    <div class="home-aircraft-family" data-aircraft-family>
-                        <div class="home-aircraft-family-picker" hidden>
-                            <label for="home-aircraft-family-{{ forloop.counter }}"><strong>{{ family.name|default:family.variants.0.name }}</strong> 기종</label>
-                            <select id="home-aircraft-family-{{ forloop.counter }}" data-aircraft-family-select>
-                                <option value="" selected>선택</option>
-                                {% for variant in family.variants %}
-                                <option value="{{ variant.id }}">{{ variant.name }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                    {% for aircraft in family.variants %}
-                    <article class="home-aircraft-row" data-aircraft-variant="{{ aircraft.id }}">
-                        <div class="home-aircraft-identity">
-                            <span class="home-aircraft-icon"><i class="bi bi-airplane-engines-fill"></i></span>
-                            <span class="home-aircraft-name"><small>{{ aircraft.maker }}</small><strong>{{ aircraft.name }}</strong></span>
-                            <span class="home-aircraft-count"
-                                title="{{ aircraft.manual_count }} registered manuals"
-                                aria-label="{{ aircraft.manual_count }} registered manuals">
-                                {{ aircraft.manual_count }}
-                            </span>
-                        </div>
-                        <div class="home-aircraft-manuals" aria-label="{{ aircraft.name }} manuals">
-                            {% for manual in aircraft.manuals %}
-                            <a href="{{ manual.url }}" class="home-manual-pill home-manual-{{ manual.style_key }}"
-                                title="Open {{ aircraft.name }} {{ manual.label }} ({{ manual.mode }})">
-                                <i class="bi {{ manual.icon }}"></i><span>{{ manual.label }}</span>
-                            </a>
-                            {% empty %}
-                            <span class="home-empty-inline">등록된 매뉴얼이 없습니다.</span>
+            <div class="home-aircraft-list">
+                {% for family in dashboard_aircraft_families %}
+                <div class="home-aircraft-family" data-aircraft-family>
+                    <div class="home-aircraft-family-picker" hidden>
+                        <label for="home-aircraft-family-{{ forloop.counter }}"><strong>{{ family.name|default:family.variants.0.name }}</strong> 기종</label>
+                        <select id="home-aircraft-family-{{ forloop.counter }}" data-aircraft-family-select>
+                            <option value="" selected>선택</option>
+                            {% for variant in family.variants %}
+                            <option value="{{ variant.id }}">{{ variant.name }}</option>
                             {% endfor %}
-                        </div>
-                        <a href="{{ aircraft.url }}" class="home-aircraft-row-open" aria-label="Open {{ aircraft.name }} manuals">
-                            <i class="bi bi-chevron-right"></i>
+                        </select>
+                    </div>
+                {% for aircraft in family.variants %}
+                <article class="home-aircraft-row" data-aircraft-variant="{{ aircraft.id }}">
+                    <div class="home-aircraft-identity">
+                        <span class="home-aircraft-icon"><i class="bi bi-airplane-engines-fill"></i></span>
+                        <span class="home-aircraft-name"><small>{{ aircraft.maker }}</small><strong>{{ aircraft.name }}</strong></span>
+                        <span class="home-aircraft-count"
+                            title="{{ aircraft.manual_count }} registered manuals"
+                            aria-label="{{ aircraft.manual_count }} registered manuals">
+                            {{ aircraft.manual_count }}
+                        </span>
+                    </div>
+                    <div class="home-aircraft-manuals" aria-label="{{ aircraft.name }} manuals">
+                        {% for manual in aircraft.manuals %}
+                        <a href="{{ manual.url }}" class="home-manual-pill home-manual-{{ manual.style_key }}"
+                            title="Open {{ aircraft.name }} {{ manual.label }} ({{ manual.mode }})">
+                            <i class="bi {{ manual.icon }}"></i><span>{{ manual.label }}</span>
                         </a>
-                    </article>
-                    {% endfor %}
+                        {% empty %}
+                        <span class="home-empty-inline">등록된 매뉴얼이 없습니다.</span>
+                        {% endfor %}
                     </div>
-                    {% empty %}
-                    <div class="home-empty-state">
-                        <i class="bi bi-airplane"></i>
-                        <strong>No aircraft registered</strong>
-                        <span>Add an aircraft to start building the manual library.</span>
-                    </div>
-                    {% endfor %}
+                    <a href="{{ aircraft.url }}" class="home-aircraft-row-open" aria-label="Open {{ aircraft.name }} manuals">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </article>
+                {% endfor %}
                 </div>
-            </section>
+                {% empty %}
+                <div class="home-empty-state">
+                    <i class="bi bi-airplane"></i>
+                    <strong>No aircraft registered</strong>
+                    <span>Add an aircraft to start building the manual library.</span>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
 
-            <section class="home-tools-section" aria-labelledby="home-tools-title">
-                <div class="home-section-heading home-section-heading-compact">
-                    <div>
-                        <span>Daily workspace</span>
-                        <h2 id="home-tools-title">Quick Tools</h2>
-                    </div>
-                </div>
-                <div class="home-tool-grid">
-                    <a href="{% url 'manual_search' %}" class="home-tool-card home-tool-card-search">
-                        <i class="bi bi-search"></i>
-                        <span>
-                            <strong>Manual Search</strong>
-                            <small>색인된 기술 문서 전체 검색</small>
-                        </span>
-                    </a>
-                    <a href="{% url 'dispatch_search' %}" class="home-tool-card home-tool-card-dispatch">
-                        <i class="bi bi-exclamation-triangle-fill"></i>
-                        <span>
-                            <strong>Dispatch</strong>
-                            <small>결함 메시지와 관련 문서 확인</small>
-                        </span>
-                    </a>
-                    <a href="{% url 'calculator' %}" class="home-tool-card home-tool-card-calculator">
-                        <i class="bi bi-calculator-fill"></i>
-                        <span>
-                            <strong>Calculator</strong>
-                            <small>날짜·시간·오일 소모율 계산</small>
-                        </span>
-                    </a>
-                </div>
-            </section>
-        </main>
-
-        <aside class="home-update-sidebar" aria-labelledby="home-updates-title">
-            <section class="home-updates-panel">
-                <div class="home-section-heading home-section-heading-compact">
-                    <div>
-                        <span>Library activity</span>
-                        <h2 id="home-updates-title">Recent Updates</h2>
-                        <p>최근 등록·개정된 문서 정보입니다.</p>
-                    </div>
-                </div>
-                <div class="home-update-list">
-                    {% for update in recent_updates %}
-                    <article class="home-update-item">
-                        <div class="home-update-meta"><span>{{ update.kind }}</span><time>{{ update.display_date }}</time></div>
-                        <strong>{{ update.title }}</strong>
-                        {% if update.subtitle %}<small class="home-update-subtitle">{{ update.subtitle }}</small>{% endif %}
-                        <div class="home-update-revision"><small>Revision</small><span>{{ update.revision|default:"Current" }}</span></div>
-                    </article>
-                    {% empty %}
-                    <div class="home-empty-state"><i class="bi bi-clock-history"></i><strong>No manual updates yet</strong><span>Uploaded manuals will appear here.</span></div>
-                    {% endfor %}
-                </div>
-            </section>
-        </aside>
     </div>
+
+    <section class="home-tools-section" aria-labelledby="home-tools-title">
+        <div class="home-section-heading home-section-heading-compact">
+            <div>
+                <span>Daily workspace</span>
+                <h2 id="home-tools-title">Quick Tools</h2>
+            </div>
+        </div>
+        <div class="home-tool-grid">
+            <a href="{% url 'manual_search' %}" class="home-tool-card home-tool-card-search">
+                <i class="bi bi-search"></i>
+                <span>
+                    <strong>Manual Search</strong>
+                    <small>색인된 기술 문서 전체 검색</small>
+                </span>
+            </a>
+            <a href="{% url 'dispatch_search' %}" class="home-tool-card home-tool-card-dispatch">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <span>
+                    <strong>Dispatch</strong>
+                    <small>결함 메시지와 관련 문서 확인</small>
+                </span>
+            </a>
+            <a href="{% url 'calculator' %}" class="home-tool-card home-tool-card-calculator">
+                <i class="bi bi-calculator-fill"></i>
+                <span>
+                    <strong>Calculator</strong>
+                    <small>날짜·시간·오일 소모율 계산</small>
+                </span>
+            </a>
+        </div>
+    </section>
 
 </section>
 {% endblock inner_content %}

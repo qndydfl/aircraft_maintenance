@@ -1,5 +1,5 @@
 import os, shutil, json, re, logging, time, mimetypes, tempfile
-from datetime import date, datetime, timedelta
+from datetime import timedelta
 
 from django.urls import reverse_lazy, reverse
 from django.conf import settings
@@ -95,72 +95,6 @@ from .merged_package import load_merged_package, merged_pdf_response
 def refresh_uploaded_at(instance):
     instance.uploaded_at = timezone.now()
     instance.save(update_fields=["uploaded_at"])
-
-
-def format_home_update_date(value, fallback=None):
-    """Return revision/upload dates in a consistent YYYY-MM-DD format."""
-    parsed_date = None
-
-    if isinstance(value, datetime):
-        parsed_date = (
-            timezone.localtime(value).date()
-            if timezone.is_aware(value)
-            else value.date()
-        )
-    elif isinstance(value, date):
-        parsed_date = value
-    else:
-        date_text = str(value or "").strip()
-        if date_text:
-            korean_date = re.fullmatch(
-                r"(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일",
-                date_text,
-            )
-            if korean_date:
-                try:
-                    parsed_date = date(*map(int, korean_date.groups()))
-                except ValueError:
-                    parsed_date = None
-
-            if parsed_date is None:
-                parsed_date = parse_date(date_text)
-
-            if parsed_date is None:
-                normalized_text = re.sub(r"\s+", " ", date_text.upper())
-                for date_format in (
-                    "%d %b %Y",
-                    "%d%b%Y",
-                    "%d-%b-%Y",
-                    "%d/%b/%Y",
-                    "%b %d %Y",
-                    "%Y/%m/%d",
-                    "%Y.%m.%d",
-                    "%Y%m%d",
-                    "%d/%m/%Y",
-                ):
-                    try:
-                        parsed_date = datetime.strptime(
-                            normalized_text,
-                            date_format,
-                        ).date()
-                        break
-                    except ValueError:
-                        continue
-
-    if parsed_date is None and fallback:
-        if isinstance(fallback, datetime):
-            parsed_date = (
-                timezone.localtime(fallback).date()
-                if timezone.is_aware(fallback)
-                else fallback.date()
-            )
-        elif isinstance(fallback, date):
-            parsed_date = fallback
-
-    if parsed_date is None:
-        return ""
-
-    return parsed_date.strftime("%Y-%m-%d")
 
 
 def delete_file_field(file_field):
@@ -536,105 +470,18 @@ class PortalHomeView(LoginRequiredMixin, TemplateView):
             family["variants"].append(aircraft_entry)
 
         home_settings = PortalHomeSettings.objects.first()
-
-        recent_updates = []
-        recent_packages = ManualPackage.objects.select_related("aircraft").order_by(
-            "-uploaded_at"
-        )[:6]
-        recent_manual_files = ManualFile.objects.select_related("aircraft").order_by(
-            "-uploaded_at"
-        )[:6]
-        recent_common_files = CommonManualFile.objects.select_related(
-            "category"
-        ).order_by("-uploaded_at")[:6]
-        recent_other_files = OtherManualFile.objects.select_related(
-            "category",
-            "category__aircraft",
-        ).order_by("-uploaded_at")[:6]
-
-        for package in recent_packages:
-            recent_updates.append(
-                {
-                    "title": f"{package.aircraft.name} · {package.manual_type}",
-                    "kind": "ZIP",
-                    "revision": package.display_revision_no,
-                    "revision_date": package.display_revision_date_text,
-                    "uploaded_at": package.uploaded_at,
-                    "url": reverse("manual_package_open", args=[package.pk]),
-                }
-            )
-
-        for manual_file in recent_manual_files:
-            recent_updates.append(
-                {
-                    "title": f"{manual_file.aircraft.name} · {manual_file.manual_type}",
-                    "kind": "PDF",
-                    "revision": manual_file.display_revision_no,
-                    "revision_date": manual_file.display_revision_date_text,
-                    "uploaded_at": manual_file.uploaded_at,
-                    "url": reverse(
-                        "manual_file_pdf_viewer",
-                        args=[manual_file.pk],
-                    ),
-                }
-            )
-
-        for common_file in recent_common_files:
-            recent_updates.append(
-                {
-                    "title": f"{common_file.category.name} · {common_file.title}",
-                    "kind": "COMMON",
-                    "revision": common_file.display_revision_no,
-                    "revision_date": common_file.display_revision_date_text,
-                    "uploaded_at": common_file.uploaded_at,
-                    "url": reverse(
-                        "common_manual_file_pdf_viewer",
-                        args=[common_file.pk],
-                    ),
-                }
-            )
-
-        for other_file in recent_other_files:
-            recent_updates.append(
-                {
-                    "title": (
-                        f"{other_file.category.aircraft.name} · "
-                        f"{other_file.category.manual_type}"
-                    ),
-                    "subtitle": other_file.title,
-                    "kind": "OTHER",
-                    "revision": other_file.display_revision_no,
-                    "revision_date": other_file.display_revision_date_text,
-                    "uploaded_at": other_file.uploaded_at,
-                    "url": (
-                        reverse("other_manual_file_pdf_viewer", args=[other_file.pk])
-                        if other_file.is_pdf
-                        else reverse(
-                            "other_manual_category_detail",
-                            args=[other_file.category_id],
-                        )
-                    ),
-                }
-            )
-
-        for update in recent_updates:
-            update["display_date"] = format_home_update_date(
-                update["revision_date"],
-                update["uploaded_at"],
-            )
+        home_briefing = (
+            home_settings
+            if home_settings and home_settings.has_published_briefing
+            else None
+        )
 
         context.update(
             {
                 "dashboard_aircrafts": dashboard_aircrafts,
                 "dashboard_aircraft_families": list(aircraft_families.values()),
-                "hero_image_url": (
-                    home_settings.hero_image_url if home_settings else ""
-                ),
-                "recent_updates": sorted(
-                    recent_updates,
-                    key=lambda item: item["uploaded_at"],
-                    reverse=True,
-                )[:6],
+                "home_briefing": home_briefing,
+                "home_briefing_slides": list(home_briefing.briefing_slides.all()) if home_briefing else [],
             }
         )
         return context

@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator, MaxValueValidator, MinValueValidator
 import os
 
 from .revision_utils import extract_revision_info_from_filename
@@ -952,7 +953,20 @@ class ReindexJob(models.Model):
         }
 
 
+BRIEFING_VIDEO_MAX_MB = 100
+BRIEFING_IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp"]
+
+
+def validate_briefing_video_size(video):
+    if video.size > BRIEFING_VIDEO_MAX_MB * 1024 * 1024:
+        raise ValidationError(f"브리핑 영상은 {BRIEFING_VIDEO_MAX_MB}MB 이하로 업로드하세요.")
+
+
 class PortalHomeSettings(models.Model):
+    class BriefingVideoLayout(models.TextChoices):
+        LANDSCAPE = "landscape", "가로형 (16:9)"
+        PORTRAIT = "portrait", "세로형 (9:16)"
+
     hero_image = models.ImageField(
         upload_to="portal_home/",
         blank=True,
@@ -965,19 +979,89 @@ class PortalHomeSettings(models.Model):
         null=True,
         help_text="Primary Tools 패널 배경에 표시할 이미지를 업로드하세요.",
     )
+    briefing_title = models.CharField("브리핑 제목", max_length=120, blank=True)
+    briefing_description = models.TextField("짧은 설명", max_length=400, blank=True)
+    briefing_image = models.ImageField(
+        "브리핑 이미지",
+        upload_to="portal_home/briefing/",
+        blank=True,
+        validators=[FileExtensionValidator(BRIEFING_IMAGE_EXTENSIONS)],
+        help_text="JPG, PNG, WebP. 영상이 있으면 썸네일로, 없으면 첫 슬라이드로 사용합니다.",
+    )
+    briefing_video = models.FileField(
+        "브리핑 영상",
+        upload_to="portal_home/briefing/",
+        blank=True,
+        validators=[FileExtensionValidator(["mp4"]), validate_briefing_video_size],
+        help_text=(
+            f"{BRIEFING_VIDEO_MAX_MB}MB 이하 MP4. "
+            "휴대폰 재생 호환성을 위해 H.264/AAC로 저장하는 것을 권장합니다."
+        ),
+    )
+    briefing_video_layout = models.CharField(
+        "영상 화면 비율",
+        max_length=9,
+        choices=BriefingVideoLayout.choices,
+        default=BriefingVideoLayout.LANDSCAPE,
+        help_text="세로 숏폼은 세로형을 선택하세요. 이미지만 등록한 경우에는 원본 비율을 사용합니다.",
+    )
+    briefing_slide_interval = models.PositiveSmallIntegerField(
+        "슬라이드 전환 시간(초)",
+        default=5,
+        validators=[MinValueValidator(3), MaxValueValidator(60)],
+        help_text="여러 장일 때 적용됩니다. 3~60초 사이로 설정하세요.",
+    )
+    briefing_published = models.BooleanField("홈에 게시", default=False)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        verbose_name = "Portal Home Settings"
-        verbose_name_plural = "Portal Home Settings"
+        verbose_name = "Portal Home Settings Image"
+        verbose_name_plural = "Portal Home Settings Image"
 
     def save(self, *args, **kwargs):
         self.pk = 1
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return "Portal Home Settings"
+        return self._meta.verbose_name
+
+    def clean(self):
+        super().clean()
+        if not self.briefing_published:
+            return
+        errors = {}
+        if not self.briefing_title.strip():
+            errors["briefing_title"] = "게시하려면 제목을 입력하세요."
+        if not (self.briefing_image or self.briefing_video):
+            errors["briefing_published"] = "게시하려면 이미지나 영상을 등록하세요."
+        if errors:
+            raise ValidationError(errors)
 
     @property
-    def hero_image_url(self):
-        return self.hero_image.url if self.hero_image else ""
+    def has_published_briefing(self):
+        return bool(
+            self.briefing_published
+            and self.briefing_title.strip()
+            and (self.briefing_image or self.briefing_video)
+        )
+
+
+class PortalHomeBriefingImage(models.Model):
+    home_settings = models.ForeignKey(
+        PortalHomeSettings, on_delete=models.CASCADE, related_name="briefing_slides"
+    )
+    image = models.ImageField(
+        "이미지",
+        upload_to="portal_home/briefing/slides/",
+        validators=[FileExtensionValidator(BRIEFING_IMAGE_EXTENSIONS)],
+    )
+    alt_text = models.CharField("이미지 설명", max_length=150, blank=True)
+    position = models.PositiveIntegerField("표시 순서", default=0)
+
+    class Meta:
+        ordering = ("position", "pk")
+        verbose_name = "브리핑 슬라이드 이미지"
+        verbose_name_plural = "브리핑 슬라이드 이미지 관리"
+
+    def __str__(self):
+        return self.alt_text or os.path.basename(self.image.name)
