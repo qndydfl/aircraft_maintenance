@@ -49,6 +49,8 @@
     updateClocks();
     window.setInterval(updateClocks, 1000);
 
+    const briefingDialog = document.querySelector("[data-briefing-preview-dialog]");
+    let syncBriefingRotation = () => {};
     const briefingCarousel = document.querySelector("[data-briefing-carousel]");
     if (briefingCarousel && window.bootstrap?.Carousel) {
         const video = briefingCarousel.querySelector("video");
@@ -61,8 +63,9 @@
         let pointerInside = false;
         let keyboardFocusInside = false;
 
-        const syncRotation = () => {
+        syncBriefingRotation = () => {
             if (!reducedMotion.matches && !pointerInside && !keyboardFocusInside
+                && !briefingDialog?.open
                 && (!video || video.paused || video.ended)) {
                 carousel.cycle();
             } else {
@@ -72,31 +75,76 @@
         briefingCarousel.addEventListener("pointerenter", (event) => {
             if (event.pointerType === "mouse") {
                 pointerInside = true;
-                syncRotation();
+                syncBriefingRotation();
             }
         });
         briefingCarousel.addEventListener("pointerleave", (event) => {
             if (event.pointerType === "mouse") {
                 pointerInside = false;
-                syncRotation();
+                syncBriefingRotation();
             }
         });
         briefingCarousel.addEventListener("focusin", (event) => {
             keyboardFocusInside = event.target.matches(":focus-visible");
-            syncRotation();
+            syncBriefingRotation();
         });
         briefingCarousel.addEventListener("focusout", (event) => {
             if (!briefingCarousel.contains(event.relatedTarget)) {
                 keyboardFocusInside = false;
-                syncRotation();
+                syncBriefingRotation();
             }
         });
-        reducedMotion.addEventListener("change", syncRotation);
-        ["play", "pause", "ended"].forEach((name) => video?.addEventListener(name, syncRotation));
+        reducedMotion.addEventListener("change", syncBriefingRotation);
+        ["play", "pause", "ended"].forEach((name) => video?.addEventListener(name, syncBriefingRotation));
         briefingCarousel.addEventListener("slide.bs.carousel", () => {
             briefingCarousel.querySelector(".carousel-item.active video")?.pause();
         });
-        syncRotation();
+        syncBriefingRotation();
+    }
+
+    if (typeof briefingDialog?.showModal === "function") {
+        const previewImage = briefingDialog.querySelector("img");
+        const triggers = Array.from(document.querySelectorAll("[data-briefing-preview]"));
+        const position = briefingDialog.querySelector("[data-briefing-preview-position]");
+        let previewIndex = 0;
+
+        const showPreview = (index) => {
+            previewIndex = (index + triggers.length) % triggers.length;
+            const trigger = triggers[previewIndex];
+            previewImage.src = trigger.href;
+            previewImage.alt = trigger.previousElementSibling.alt;
+            position.textContent = triggers.length > 1 ? `${previewIndex + 1} / ${triggers.length}` : "";
+        };
+
+        triggers.forEach((trigger, index) => {
+            trigger.addEventListener("click", (event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                showPreview(index);
+                briefingDialog.showModal();
+                syncBriefingRotation();
+            });
+        });
+        if (triggers.length > 1) {
+            briefingDialog.querySelectorAll("[data-briefing-preview-step]").forEach((button) => {
+                button.hidden = false;
+                button.addEventListener("click", () => {
+                    showPreview(previewIndex + Number(button.dataset.briefingPreviewStep));
+                });
+            });
+            briefingDialog.addEventListener("keydown", (event) => {
+                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                event.preventDefault();
+                showPreview(previewIndex + (event.key === "ArrowLeft" ? -1 : 1));
+            });
+        }
+        briefingDialog.querySelector("[data-briefing-preview-close]").addEventListener("click", () => {
+            briefingDialog.close();
+        });
+        briefingDialog.addEventListener("close", () => {
+            previewImage.removeAttribute("src");
+            syncBriefingRotation();
+        });
     }
 
     document.querySelectorAll("[data-aircraft-family]").forEach((family) => {

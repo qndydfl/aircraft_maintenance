@@ -5,12 +5,12 @@
 {% block body_class %}portal-home-page{% endblock body_class %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261206-c60" />
+<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261207-c63" />
 <link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=20261205-c12" />
 {% endblock css %}
 
 {% block js %}
-<script defer src="{% static 'js/portal_home.js' %}?v=20261206-5"></script>
+<script defer src="{% static 'js/portal_home.js' %}?v=20261207-7"></script>
 <script defer src="{% static 'js/manual_search.js' %}?v=12"></script>
 {% endblock js %}
 
@@ -54,12 +54,16 @@
                     {% else %}
                     <img class="home-briefing-media home-briefing-image" src="{{ home_briefing.briefing_image.url }}"
                         alt="{{ home_briefing.briefing_title }}" loading="lazy" decoding="async">
+                    <a class="home-briefing-preview-trigger" href="{{ home_briefing.briefing_image.url }}"
+                        data-briefing-preview aria-haspopup="dialog" aria-label="이미지 크게 보기"></a>
                     {% endif %}
                 </div>
                 {% for slide in home_briefing_slides %}
                 <div class="carousel-item">
                     <img class="home-briefing-media home-briefing-image" src="{{ slide.image.url }}"
                         alt="{{ slide.alt_text|default:home_briefing.briefing_title }}" loading="lazy" decoding="async">
+                    <a class="home-briefing-preview-trigger" href="{{ slide.image.url }}"
+                        data-briefing-preview aria-haspopup="dialog" aria-label="이미지 크게 보기"></a>
                 </div>
                 {% endfor %}
             </div>
@@ -75,6 +79,28 @@
             {% endif %}
         </div>
     </aside>
+    {% if not home_briefing.briefing_video or home_briefing_slides %}
+    <dialog class="home-briefing-preview-dialog" data-briefing-preview-dialog aria-labelledby="home-briefing-preview-title">
+        <h2 id="home-briefing-preview-title" class="visually-hidden">이미지 크게 보기</h2>
+        <div class="home-briefing-preview-frame">
+            <img class="home-briefing-preview-image" alt="" decoding="async">
+            {% if home_briefing_slides %}
+            <button type="button" class="home-briefing-preview-arrow home-briefing-preview-arrow--previous"
+                data-briefing-preview-step="-1" aria-label="이전 이미지" hidden>
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="home-briefing-preview-arrow home-briefing-preview-arrow--next"
+                data-briefing-preview-step="1" aria-label="다음 이미지" hidden>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+            {% endif %}
+        </div>
+        <div class="home-briefing-preview-actions">
+            <span data-briefing-preview-position aria-live="polite"></span>
+            <button type="button" class="home-briefing-preview-close" data-briefing-preview-close autofocus>닫기</button>
+        </div>
+    </dialog>
+    {% endif %}
     {% endif %}
 
     <header class="home-dashboard-banner">

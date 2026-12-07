@@ -11,7 +11,9 @@ list-page dispatch-list-page
 {% endblock css %}
 
 {% block navbar_content %}
-<div class="app-navbar-page-content">    
+
+<div class="app-navbar-page-content">
+    {% if user.is_superuser %} 
     <div class="app-navbar-title">
         <h2 class="page-title mb-2">
             Dispatch List
@@ -19,19 +21,18 @@ list-page dispatch-list-page
     </div>
 
     <div class="page-actions">
-
-        {% if user.is_superuser %}
+        
         <a href="{% url 'dispatch_create' %}"
             class="btn btn-primary app-action-btn d-none d-md-inline-flex">
             Add Dispatch
-        </a>
-        {% endif %}
+        </a>        
 
         <a href="{% url 'dispatch_search' %}"
             class="btn btn-outline-primary app-action-btn d-none d-md-inline-flex">
             Search
         </a>
     </div>
+    {% endif %}
     {% include 'includes/navbar_ending.html' %}
 </div>
 {% endblock navbar_content %}

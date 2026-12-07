@@ -24,11 +24,10 @@ dispatch-search-page manual-search-page
 
     <div class="page-actions">
         {% if user.is_superuser %}
-            <a href="{% url 'dispatch_csv_upload' %}"
-                class="btn btn-outline-danger app-action-btn d-none d-md-inline-flex">
-                CSV Upload
-            </a>
-        {% endif %}
+        <a href="{% url 'dispatch_csv_upload' %}"
+            class="btn btn-outline-danger app-action-btn d-none d-md-inline-flex">
+            CSV Upload
+        </a>        
 
         <a href="{% url 'dispatch_list' %}"
             class="btn btn-outline-primary app-action-btn d-none d-md-inline-flex">
@@ -39,6 +38,7 @@ dispatch-search-page manual-search-page
             class="btn btn-outline-success app-action-btn d-none d-md-inline-flex">
             CSV Download
         </a>
+        {% endif %}
 
     </div>
     {% include 'includes/navbar_ending.html' %}

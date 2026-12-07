@@ -663,6 +663,84 @@ body.portal-home-page .home-tool-card small {
     background: #0f172a;
 }
 
+.home-briefing-preview-trigger {
+    display: none;
+    position: absolute;
+    inset: 0;
+}
+
+.home-briefing-preview-trigger:focus-visible {
+    outline: 2px solid var(--home-primary);
+    outline-offset: -3px;
+}
+
+.home-briefing-preview-dialog {
+    width: min(94vw, 48rem);
+    max-height: 92dvh;
+    padding: 0.65rem;
+    border: 0;
+    border-radius: 0.85rem;
+    background: #0f172a;
+    color: #fff;
+}
+
+.home-briefing-preview-dialog::backdrop {
+    background: rgba(2, 6, 23, 0.8);
+}
+
+.home-briefing-preview-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.home-briefing-preview-frame {
+    position: relative;
+}
+
+.home-briefing-preview-arrow:not([hidden]) {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 1px solid #94a3b8;
+    border-radius: 50%;
+    color: inherit;
+    background: rgba(15, 23, 42, 0.82);
+}
+
+.home-briefing-preview-arrow--previous {
+    inset-inline-start: 0.25rem;
+}
+
+.home-briefing-preview-arrow--next {
+    inset-inline-end: 0.25rem;
+}
+
+.home-briefing-preview-close {
+    min-height: 2.75rem;
+    padding-inline: 0.85rem;
+    border: 1px solid #94a3b8;
+    border-radius: 0.5rem;
+    color: inherit;
+    background: #1e293b;
+}
+
+.home-briefing-preview-image {
+    display: block;
+    width: 100%;
+    height: min(75dvh, calc(92dvh - 4.4rem));
+    object-fit: contain;
+}
+
 @media (width > 48rem) {
     .home-briefing-copy {
         display: contents;
@@ -823,37 +901,12 @@ body.portal-home-page .home-tool-card small {
         max-height: none;
     }
 
-    /* 보이는 원만 줄이고 버튼의 터치 영역은 유지합니다. */
-    .home-briefing-arrow,
-    .home-briefing-arrow:hover,
-    .home-briefing-arrow:focus-visible {
-        background: transparent;
-        border-color: transparent;
-    }
-
     .home-briefing-arrow {
-        font-size: var(--font-size-label);
+        display: none;
     }
 
-    .home-briefing-arrow::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        width: 1.75rem;
-        height: 1.75rem;
-        margin: auto;
-        border: 1px solid rgba(255, 255, 255, 0.55);
-        border-radius: 50%;
-        background: rgba(15, 23, 42, 0.72);
-        pointer-events: none;
-    }
-
-    .home-briefing-arrow:is(:hover, :focus-visible)::before {
-        background: #0f172a;
-    }
-
-    .home-briefing-arrow > i {
-        position: relative;
+    .home-briefing-preview-trigger {
+        display: block;
     }
 
     .home-dashboard-banner {
@@ -873,18 +926,27 @@ body.portal-home-page .home-tool-card small {
         letter-spacing: 0.02em;
     }
 
-    .home-hero-clocks span,
-    body.portal-home-page .home-hero-clocks small {
+    .home-hero-clocks span {
+        grid-row: auto;
         font-size: var(--font-size-sm) !important;
     }
 
+    body.portal-home-page .home-hero-clocks small {
+        grid-column: 1 / -1;
+        overflow: visible;
+        font-size: var(--font-size-sm) !important;
+        white-space: normal;
+    }
+
     .home-dashboard-banner .home-hero-clocks {
+        order: -1;
         width: 100%;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.4rem;
     }
 
     .home-dashboard-banner .home-hero-clocks article {
+        column-gap: 0.35rem;
         padding: 0.4rem 0.55rem;
     }
 
