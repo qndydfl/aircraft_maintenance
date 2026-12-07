@@ -264,6 +264,7 @@ body.manual-search-page .app-container {
 .manual-search-guide {
     grid-column: 1 / -1;
     margin: 0;
+    padding: 0 0.25rem;
     color: #044299;
     font-size: var(--font-size-sm);
     font-weight: 700;
