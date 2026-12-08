@@ -49,13 +49,15 @@
     updateClocks();
     window.setInterval(updateClocks, 1000);
 
-    const briefingDialog = document.querySelector("[data-briefing-preview-dialog]");
-    let syncBriefingRotation = () => {};
-    const briefingCarousel = document.querySelector("[data-briefing-carousel]");
-    if (briefingCarousel && window.bootstrap?.Carousel) {
-        const video = briefingCarousel.querySelector("video");
-        const interval = Number(briefingCarousel.dataset.briefingInterval) * 1000;
-        const carousel = window.bootstrap.Carousel.getOrCreateInstance(briefingCarousel, {
+    const mediaDialog = document.querySelector("[data-home-media-preview-dialog]");
+    let syncMediaRotation = () => {};
+    const mediaCarousel = document.querySelector("[data-home-media-carousel]");
+    if (mediaCarousel && window.bootstrap?.Carousel) {
+        const video = mediaCarousel.querySelector("video");
+        const titleKind = document.querySelector("[data-home-media-title-kind]");
+        const titleName = document.querySelector("[data-home-media-title-name]");
+        const interval = Number(mediaCarousel.dataset.homeMediaInterval) * 1000;
+        const carousel = window.bootstrap.Carousel.getOrCreateInstance(mediaCarousel, {
             interval,
             pause: false,
         });
@@ -63,49 +65,64 @@
         let pointerInside = false;
         let keyboardFocusInside = false;
 
-        syncBriefingRotation = () => {
+        syncMediaRotation = () => {
             if (!reducedMotion.matches && !pointerInside && !keyboardFocusInside
-                && !briefingDialog?.open
+                && !mediaDialog?.open
                 && (!video || video.paused || video.ended)) {
                 carousel.cycle();
             } else {
                 carousel.pause();
             }
         };
-        briefingCarousel.addEventListener("pointerenter", (event) => {
+        mediaCarousel.addEventListener("pointerenter", (event) => {
             if (event.pointerType === "mouse") {
                 pointerInside = true;
-                syncBriefingRotation();
+                syncMediaRotation();
             }
         });
-        briefingCarousel.addEventListener("pointerleave", (event) => {
+        mediaCarousel.addEventListener("pointerleave", (event) => {
             if (event.pointerType === "mouse") {
                 pointerInside = false;
-                syncBriefingRotation();
+                syncMediaRotation();
             }
         });
-        briefingCarousel.addEventListener("focusin", (event) => {
+        mediaCarousel.addEventListener("focusin", (event) => {
             keyboardFocusInside = event.target.matches(":focus-visible");
-            syncBriefingRotation();
+            syncMediaRotation();
         });
-        briefingCarousel.addEventListener("focusout", (event) => {
-            if (!briefingCarousel.contains(event.relatedTarget)) {
+        mediaCarousel.addEventListener("focusout", (event) => {
+            if (!mediaCarousel.contains(event.relatedTarget)) {
                 keyboardFocusInside = false;
-                syncBriefingRotation();
+                syncMediaRotation();
             }
         });
-        reducedMotion.addEventListener("change", syncBriefingRotation);
-        ["play", "pause", "ended"].forEach((name) => video?.addEventListener(name, syncBriefingRotation));
-        briefingCarousel.addEventListener("slide.bs.carousel", () => {
-            briefingCarousel.querySelector(".carousel-item.active video")?.pause();
+        reducedMotion.addEventListener("change", syncMediaRotation);
+        ["play", "pause", "ended"].forEach((name) => video?.addEventListener(name, syncMediaRotation));
+        mediaCarousel.addEventListener("slide.bs.carousel", () => {
+            mediaCarousel.querySelector(".carousel-item.active video")?.pause();
         });
-        syncBriefingRotation();
+        mediaCarousel.addEventListener("slid.bs.carousel", (event) => {
+            const slide = event.relatedTarget;
+            const { homeMediaKind, homeMediaName } = slide.dataset;
+            titleKind.textContent = homeMediaKind;
+            titleName.textContent = homeMediaName;
+            titleName.hidden = !homeMediaName;
+
+            const activeVideo = slide.querySelector("video");
+            if (activeVideo) {
+                activeVideo.currentTime = 0;
+                activeVideo.muted = true;
+                activeVideo.play().catch(syncMediaRotation);
+            }
+        });
+        syncMediaRotation();
     }
 
-    if (typeof briefingDialog?.showModal === "function") {
-        const previewImage = briefingDialog.querySelector("img");
-        const triggers = Array.from(document.querySelectorAll("[data-briefing-preview]"));
-        const position = briefingDialog.querySelector("[data-briefing-preview-position]");
+    if (typeof mediaDialog?.showModal === "function") {
+        const previewImage = mediaDialog.querySelector("img");
+        const previewTitle = mediaDialog.querySelector("[data-home-media-preview-title]");
+        const triggers = Array.from(document.querySelectorAll("[data-home-media-preview]"));
+        const position = mediaDialog.querySelector("[data-home-media-preview-position]");
         let previewIndex = 0;
 
         const showPreview = (index) => {
@@ -113,6 +130,7 @@
             const trigger = triggers[previewIndex];
             previewImage.src = trigger.href;
             previewImage.alt = trigger.previousElementSibling.alt;
+            previewTitle.textContent = trigger.closest(".carousel-item").dataset.homeMediaName || "이미지 크게 보기";
             position.textContent = triggers.length > 1 ? `${previewIndex + 1} / ${triggers.length}` : "";
         };
 
@@ -121,29 +139,29 @@
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
                 showPreview(index);
-                briefingDialog.showModal();
-                syncBriefingRotation();
+                mediaDialog.showModal();
+                syncMediaRotation();
             });
         });
         if (triggers.length > 1) {
-            briefingDialog.querySelectorAll("[data-briefing-preview-step]").forEach((button) => {
+            mediaDialog.querySelectorAll("[data-home-media-preview-step]").forEach((button) => {
                 button.hidden = false;
                 button.addEventListener("click", () => {
-                    showPreview(previewIndex + Number(button.dataset.briefingPreviewStep));
+                    showPreview(previewIndex + Number(button.dataset.homeMediaPreviewStep));
                 });
             });
-            briefingDialog.addEventListener("keydown", (event) => {
+            mediaDialog.addEventListener("keydown", (event) => {
                 if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
                 event.preventDefault();
                 showPreview(previewIndex + (event.key === "ArrowLeft" ? -1 : 1));
             });
         }
-        briefingDialog.querySelector("[data-briefing-preview-close]").addEventListener("click", () => {
-            briefingDialog.close();
+        mediaDialog.querySelector("[data-home-media-preview-close]").addEventListener("click", () => {
+            mediaDialog.close();
         });
-        briefingDialog.addEventListener("close", () => {
+        mediaDialog.addEventListener("close", () => {
             previewImage.removeAttribute("src");
-            syncBriefingRotation();
+            syncMediaRotation();
         });
     }
 

@@ -29,8 +29,8 @@ body.portal-home-page .app-sidebar-content > .app-container {
     margin-inline: auto;
 }
 
-.home-dashboard--with-briefing {
-    grid-template-areas: "banner" "primary" "briefing" "tools";
+.home-dashboard--with-media {
+    grid-template-areas: "banner" "primary" "media" "tools";
 }
 
 /* Dashboard banner */
@@ -515,7 +515,7 @@ body.portal-home-page .app-sidebar-content > .app-container {
 }
 
 .home-tools-section,
-.home-briefing {
+.home-media {
     padding: 0.85rem;
     background: #fff;
     border: 1px solid var(--home-border);
@@ -585,44 +585,71 @@ body.portal-home-page .home-tool-card small {
     white-space: nowrap;
 }
 
-/* 정비 브리핑 카드 */
-.home-briefing {
-    grid-area: briefing;
+/* 홈 이미지·영상 카드 */
+.home-media {
+    grid-area: media;
     min-width: 0;
     height: clamp(28rem, 74svh, 33.9rem);
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
-    gap: 0.7rem;
+    gap: 0.55rem;
 }
 
-.home-briefing .home-section-heading {
-    margin-bottom: 0;
+.home-media-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.55rem;
+    min-width: 0;
+    min-height: 2.7em;
+    font-size: var(--font-size-sm);
 }
 
-.home-briefing-carousel {
+.home-media-kind,
+.home-media-name {
+    margin: 0;
+    line-height: 1.35;
+}
+
+.home-media-kind {
+    color: var(--home-primary-dark);
+    font-size: var(--font-size-md);
+    font-weight: 850;
+}
+
+.home-media-name {
+    min-width: 0;
+    max-height: 2.7em;
+    font-size: var(--font-size-sm);
+    font-weight: 750;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+.home-media-carousel {
     position: relative;
     min-width: 0;
     min-height: 0;
 }
 
-.home-briefing-carousel .carousel-inner,
-.home-briefing-carousel .carousel-item {
+.home-media-carousel .carousel-inner,
+.home-media-carousel .carousel-item {
     height: 100%;
 }
 
-.home-briefing-carousel .carousel-inner {
+.home-media-carousel .carousel-inner {
     border-radius: 0.65rem;
     background: #f1f5f9;
 }
 
-.home-briefing-media {
+.home-media-content {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
-.home-briefing-video {
+.home-media-video {
     width: auto;
     max-width: 100%;
     aspect-ratio: 16 / 9;
@@ -630,11 +657,11 @@ body.portal-home-page .home-tool-card small {
     background: #0f172a;
 }
 
-.home-briefing-video--portrait {
+.home-media-video--portrait {
     aspect-ratio: 9 / 16;
 }
 
-.home-briefing-arrow {
+.home-media-arrow {
     position: absolute;
     z-index: 2;
     top: 50%;
@@ -650,31 +677,31 @@ body.portal-home-page .home-tool-card small {
     border-radius: 50%;
 }
 
-.home-briefing-arrow--previous {
+.home-media-arrow--previous {
     inset-inline-start: 0.5rem;
 }
 
-.home-briefing-arrow--next {
+.home-media-arrow--next {
     inset-inline-end: 0.5rem;
 }
 
-.home-briefing-arrow:hover,
-.home-briefing-arrow:focus-visible {
+.home-media-arrow:hover,
+.home-media-arrow:focus-visible {
     background: #0f172a;
 }
 
-.home-briefing-preview-trigger {
+.home-media-preview-trigger {
     display: none;
     position: absolute;
     inset: 0;
 }
 
-.home-briefing-preview-trigger:focus-visible {
+.home-media-preview-trigger:focus-visible {
     outline: 2px solid var(--home-primary);
     outline-offset: -3px;
 }
 
-.home-briefing-preview-dialog {
+.home-media-preview-dialog {
     width: min(94vw, 48rem);
     max-height: 92dvh;
     padding: 0.65rem;
@@ -684,11 +711,18 @@ body.portal-home-page .home-tool-card small {
     color: #fff;
 }
 
-.home-briefing-preview-dialog::backdrop {
+.home-media-preview-dialog::backdrop {
     background: rgba(2, 6, 23, 0.8);
 }
 
-.home-briefing-preview-actions {
+.home-media-preview-title {
+    margin: 0 0 0.45rem;
+    font-size: var(--font-size-base);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.home-media-preview-actions {
     display: flex;
     justify-content: flex-end;
     align-items: center;
@@ -698,11 +732,11 @@ body.portal-home-page .home-tool-card small {
     font-variant-numeric: tabular-nums;
 }
 
-.home-briefing-preview-frame {
+.home-media-preview-frame {
     position: relative;
 }
 
-.home-briefing-preview-arrow:not([hidden]) {
+.home-media-preview-arrow:not([hidden]) {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -717,15 +751,15 @@ body.portal-home-page .home-tool-card small {
     background: rgba(15, 23, 42, 0.82);
 }
 
-.home-briefing-preview-arrow--previous {
+.home-media-preview-arrow--previous {
     inset-inline-start: 0.25rem;
 }
 
-.home-briefing-preview-arrow--next {
+.home-media-preview-arrow--next {
     inset-inline-end: 0.25rem;
 }
 
-.home-briefing-preview-close {
+.home-media-preview-close {
     min-height: 2.75rem;
     padding-inline: 0.85rem;
     border: 1px solid #94a3b8;
@@ -734,35 +768,11 @@ body.portal-home-page .home-tool-card small {
     background: #1e293b;
 }
 
-.home-briefing-preview-image {
+.home-media-preview-image {
     display: block;
     width: 100%;
-    height: min(75dvh, calc(92dvh - 4.4rem));
+    height: min(73dvh, max(0px, 92dvh - 7rem));
     object-fit: contain;
-}
-
-@media (width > 48rem) {
-    .home-briefing-copy {
-        display: contents;
-    }
-
-    .home-briefing:has(> .home-briefing-copy > .home-briefing-description) {
-        grid-template-rows: auto auto minmax(0, 1fr);
-    }
-}
-
-.home-briefing-description {
-    min-height: 0;
-    max-height: 4.5em;
-    margin: 0;
-    color: #0328a1;
-    font-size: var(--font-size-sm);
-    font-weight: 700;
-    line-height: 1.5;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
-    overflow-y: auto;
-    scrollbar-width: thin;
 }
 
 /* Empty states */
@@ -826,26 +836,26 @@ body.portal-home-page .home-tool-card small {
     .home-manual-pill:hover span { letter-spacing: 0.025em; }
 }
 
-/* 넓은 화면에서는 브리핑을 오른쪽에 두고 상단바 아래에 고정합니다. */
+/* 넓은 화면에서는 미디어을 오른쪽에 두고 상단바 아래에 고정합니다. */
 @media (width > 75rem) {
     html body.portal-home-page {
         /* 가로 넘침만 자르고, sticky가 페이지 스크롤을 따라가게 합니다. */
         overflow-x: clip;
     }
 
-    .home-dashboard--with-briefing {
+    .home-dashboard--with-media {
         grid-template-columns: minmax(0, 1fr) minmax(18rem, 20rem);
         grid-template-areas:
             "banner banner"
-            "primary briefing"
-            "tools briefing";
+            "primary media"
+            "tools media";
     }
 
-    .home-briefing {
-        --home-briefing-sticky-top: calc(var(--navbar-height) + var(--safe-area-top) + var(--page-edge-gap));
+    .home-media {
+        --home-media-sticky-top: calc(var(--navbar-height) + var(--safe-area-top) + var(--page-edge-gap));
         position: sticky;
-        top: var(--home-briefing-sticky-top);
-        max-height: calc(100dvh - var(--home-briefing-sticky-top) - var(--safe-area-bottom) - var(--page-edge-gap));
+        top: var(--home-media-sticky-top);
+        max-height: calc(100dvh - var(--home-media-sticky-top) - var(--safe-area-bottom) - var(--page-edge-gap));
     }
 }
 
@@ -870,42 +880,40 @@ body.portal-home-page .home-tool-card small {
         gap: 0.65rem;
     }
 
-    .home-dashboard--with-briefing {
-        grid-template-areas: "briefing" "banner" "primary" "tools";
+    .home-dashboard--with-media {
+        grid-template-areas: "media" "banner" "primary" "tools";
     }
 
-    /* 모바일 브리핑은 제목과 미리보기를 같은 줄에 배치합니다. */
-    .home-briefing {
+    .home-media {
         height: auto;
-        grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-        grid-template-rows: clamp(7rem, 36vw, 10rem);
-        gap: 0.45rem;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        grid-template-rows: clamp(7.5rem, 39vw, 10.5rem);
         padding: 0.6rem;
     }
 
-    .home-briefing-copy {
-        min-height: 0;
+    .home-media-heading {
         display: flex;
         flex-direction: column;
-        gap: 0.35rem;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 0.25rem;
+        min-height: 0;
     }
 
-    .home-briefing .home-section-heading {
-        flex: none;
-        max-height: 55%;
-        overflow-y: auto;
-        overflow-wrap: anywhere;
-    }
-
-    .home-briefing-description {
+    .home-media-name {
+        min-height: 0;
         max-height: none;
     }
 
-    .home-briefing-arrow {
+    .home-media-kind {
+        font-size: var(--font-size-compact);
+    }
+
+    .home-media-arrow {
         display: none;
     }
 
-    .home-briefing-preview-trigger {
+    .home-media-preview-trigger {
         display: block;
     }
 

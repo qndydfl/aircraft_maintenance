@@ -21,17 +21,17 @@ from .models import (
     ReindexJob,
     ManualType,
     PortalHomeSettings,
-    PortalHomeBriefingImage,
-    BRIEFING_IMAGE_EXTENSIONS,
+    PortalHomeSlideImage,
+    HOME_MEDIA_IMAGE_EXTENSIONS,
 )
 
 
-class MultipleBriefingImageInput(forms.ClearableFileInput):
+class MultipleMediaImageInput(forms.ClearableFileInput):
     allow_multiple_selected = True
 
 
-class MultipleBriefingImageField(forms.ImageField):
-    widget = MultipleBriefingImageInput(attrs={"accept": ".jpg,.jpeg,.png,.webp"})
+class MultipleMediaImageField(forms.ImageField):
+    widget = MultipleMediaImageInput(attrs={"accept": ".jpg,.jpeg,.png,.webp"})
 
     def clean(self, data, initial=None):
         clean_image = super().clean
@@ -39,10 +39,10 @@ class MultipleBriefingImageField(forms.ImageField):
 
 
 class PortalHomeSettingsAdminForm(forms.ModelForm):
-    add_briefing_images = MultipleBriefingImageField(
+    add_media_images = MultipleMediaImageField(
         label="슬라이드 이미지 추가",
         required=False,
-        validators=[FileExtensionValidator(BRIEFING_IMAGE_EXTENSIONS)],
+        validators=[FileExtensionValidator(HOME_MEDIA_IMAGE_EXTENSIONS)],
         help_text="여러 장을 한 번에 선택하세요. 대표 이미지와 영상이 없으면 첫 장이 대표 이미지가 됩니다.",
     )
 
@@ -52,16 +52,16 @@ class PortalHomeSettingsAdminForm(forms.ModelForm):
 
     def clean(self):
         data = super().clean()
-        images = data.get("add_briefing_images")
-        if images and not (data.get("briefing_image") or data.get("briefing_video")):
-            data["briefing_image"] = images[0]
-            data["add_briefing_images"] = images[1:]
+        images = data.get("add_media_images")
+        if images and not (data.get("media_image") or data.get("media_video")):
+            data["media_image"] = images[0]
+            data["add_media_images"] = images[1:]
         return data
 
 
-class PortalHomeBriefingImageInline(admin.TabularInline):
-    model = PortalHomeBriefingImage
-    fields = ("image", "alt_text", "position")
+class PortalHomeSlideImageInline(admin.TabularInline):
+    model = PortalHomeSlideImage
+    fields = ("image", "name", "position")
     extra = 0
 
     def has_add_permission(self, request, obj=None):
@@ -71,19 +71,19 @@ class PortalHomeBriefingImageInline(admin.TabularInline):
 @admin.register(PortalHomeSettings)
 class PortalHomeSettingsAdmin(admin.ModelAdmin):
     form = PortalHomeSettingsAdminForm
-    inlines = (PortalHomeBriefingImageInline,)
-    list_display = ("__str__", "briefing_title", "briefing_published", "updated_at")
+    inlines = (PortalHomeSlideImageInline,)
+    list_display = ("__str__", "media_enabled", "updated_at")
     fieldsets = (
-        ("정비 브리핑", {
+        ("이미지·영상", {
             "fields": (
-                "briefing_title",
-                "briefing_description",
-                "briefing_image",
-                "briefing_video",
-                "briefing_video_layout",
-                "add_briefing_images",
-                "briefing_slide_interval",
-                "briefing_published",
+                "media_image",
+                "media_image_name",
+                "media_video",
+                "media_video_name",
+                "media_video_layout",
+                "add_media_images",
+                "media_slide_interval",
+                "media_enabled",
             ),
         }),
     )
@@ -93,9 +93,9 @@ class PortalHomeSettingsAdmin(admin.ModelAdmin):
 
     def save_related(self, request, form, formsets, change):
         super().save_related(request, form, formsets, change)
-        images = form.cleaned_data.get("add_briefing_images")
+        images = form.cleaned_data.get("add_media_images")
         if images:
-            slides = form.instance.briefing_slides
+            slides = form.instance.media_slides
             last_position = slides.aggregate(last=Max("position"))["last"] or 0
             for position, image in enumerate(images, start=last_position + 1):
                 slides.create(image=image, position=position)

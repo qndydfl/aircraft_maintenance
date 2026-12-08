@@ -469,19 +469,30 @@ class PortalHomeView(LoginRequiredMixin, TemplateView):
             )
             family["variants"].append(aircraft_entry)
 
-        home_settings = PortalHomeSettings.objects.first()
-        home_briefing = (
-            home_settings
-            if home_settings and home_settings.has_published_briefing
-            else None
-        )
+        home_media = PortalHomeSettings.objects.filter(media_enabled=True).first()
+        media_slides = list(home_media.media_slides.all()) if home_media else []
+        has_primary_media = bool(home_media and (home_media.media_image or home_media.media_video))
+        media_count = len(media_slides) + int(has_primary_media)
+        initial_media_kind = "Image"
+        initial_media_name = ""
+        if home_media and home_media.media_video:
+            initial_media_kind = "Video"
+            initial_media_name = home_media.media_video_name
+        elif home_media and home_media.media_image:
+            initial_media_name = home_media.media_image_name
+        elif media_slides:
+            initial_media_name = media_slides[0].name
 
         context.update(
             {
                 "dashboard_aircrafts": dashboard_aircrafts,
                 "dashboard_aircraft_families": list(aircraft_families.values()),
-                "home_briefing": home_briefing,
-                "home_briefing_slides": list(home_briefing.briefing_slides.all()) if home_briefing else [],
+                "home_media": home_media if media_count else None,
+                "home_media_slides": media_slides,
+                "home_media_has_primary": has_primary_media,
+                "home_media_has_multiple": media_count > 1,
+                "home_media_initial_kind": initial_media_kind,
+                "home_media_initial_name": initial_media_name,
             }
         )
         return context

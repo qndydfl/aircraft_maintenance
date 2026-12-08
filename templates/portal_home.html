@@ -5,12 +5,12 @@
 {% block body_class %}portal-home-page{% endblock body_class %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261207-c63" />
+<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261208-c66" />
 <link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=20261205-c12" />
 {% endblock css %}
 
 {% block js %}
-<script defer src="{% static 'js/portal_home.js' %}?v=20261207-7"></script>
+<script defer src="{% static 'js/portal_home.js' %}?v=20261208-10"></script>
 <script defer src="{% static 'js/manual_search.js' %}?v=12"></script>
 {% endblock js %}
 
@@ -24,80 +24,76 @@
 {% endblock navbar_content %}
 
 {% block inner_content %}
-<section class="home-dashboard{% if home_briefing %} home-dashboard--with-briefing{% endif %}" aria-labelledby="home-dashboard-title">
-    {% if home_briefing %}
-    <aside class="home-briefing" aria-labelledby="home-briefing-title">
-        <div class="home-briefing-copy">
-            <header class="home-section-heading home-section-heading-compact">
-                <div>
-                    <span>Images</span>
-                    <h2 id="home-briefing-title">{{ home_briefing.briefing_title }}</h2>
-                </div>
-            </header>
-
-            {% if home_briefing.briefing_description %}
-            <p class="home-briefing-description" tabindex="0">{{ home_briefing.briefing_description }}</p>
-            {% endif %}
-        </div>
-
-        <div class="carousel slide home-briefing-carousel"{% if home_briefing_slides %} id="home-briefing-carousel" data-briefing-carousel data-briefing-interval="{{ home_briefing.briefing_slide_interval }}" tabindex="0" role="group" aria-label="브리핑 슬라이드"{% endif %}>
+<section class="home-dashboard{% if home_media %} home-dashboard--with-media{% endif %}" aria-labelledby="home-dashboard-title">
+    {% if home_media %}
+    <aside class="home-media" aria-label="홈 이미지 및 영상">
+        <header class="home-media-heading">
+            <h2 class="home-media-kind" data-home-media-title-kind>{{ home_media_initial_kind }}</h2>
+            <p class="home-media-name" data-home-media-title-name{% if not home_media_initial_name %} hidden{% endif %}>{{ home_media_initial_name }}</p>
+        </header>
+        <div class="carousel slide home-media-carousel"{% if home_media_has_multiple %} id="home-media-carousel" data-home-media-carousel data-home-media-interval="{{ home_media.media_slide_interval }}" tabindex="0" role="group" aria-label="이미지 및 영상 슬라이드"{% endif %}>
             <div class="carousel-inner">
-                <div class="carousel-item active">
-                    {% if home_briefing.briefing_video %}
-                    <video class="home-briefing-media home-briefing-video{% if home_briefing.briefing_video_layout == 'portrait' %} home-briefing-video--portrait{% endif %}"
-                        controls playsinline preload="none"
-                        aria-labelledby="home-briefing-title"
-                        {% if home_briefing.briefing_image %}poster="{{ home_briefing.briefing_image.url }}"{% endif %}>
-                        <source src="{{ home_briefing.briefing_video.url }}" type="video/mp4">
+                {% if home_media_has_primary %}
+                <div class="carousel-item active"
+                    {% if home_media.media_video %}data-home-media-kind="Video" data-home-media-name="{{ home_media.media_video_name }}"
+                    {% else %}data-home-media-kind="Image" data-home-media-name="{{ home_media.media_image_name }}"{% endif %}>
+                    {% if home_media.media_video %}
+                    <video class="home-media-content home-media-video{% if home_media.media_video_layout == 'portrait' %} home-media-video--portrait{% endif %}"
+                        controls autoplay muted playsinline{% if not home_media_has_multiple %} loop{% endif %} preload="metadata"
+                        aria-label="{{ home_media.media_video_name|default:'홈 영상' }}"
+                        {% if home_media.media_image %}poster="{{ home_media.media_image.url }}"{% endif %}>
+                        <source src="{{ home_media.media_video.url }}" type="video/mp4">
                         이 브라우저에서는 영상을 재생할 수 없습니다.
                     </video>
                     {% else %}
-                    <img class="home-briefing-media home-briefing-image" src="{{ home_briefing.briefing_image.url }}"
-                        alt="{{ home_briefing.briefing_title }}" loading="lazy" decoding="async">
-                    <a class="home-briefing-preview-trigger" href="{{ home_briefing.briefing_image.url }}"
-                        data-briefing-preview aria-haspopup="dialog" aria-label="이미지 크게 보기"></a>
+                    <img class="home-media-content home-media-image" src="{{ home_media.media_image.url }}"
+                        alt="{{ home_media.media_image_name|default:'홈 이미지' }}" loading="lazy" decoding="async">
+                    <a class="home-media-preview-trigger" href="{{ home_media.media_image.url }}"
+                        data-home-media-preview aria-haspopup="dialog" aria-label="이미지 크게 보기"></a>
                     {% endif %}
                 </div>
-                {% for slide in home_briefing_slides %}
-                <div class="carousel-item">
-                    <img class="home-briefing-media home-briefing-image" src="{{ slide.image.url }}"
-                        alt="{{ slide.alt_text|default:home_briefing.briefing_title }}" loading="lazy" decoding="async">
-                    <a class="home-briefing-preview-trigger" href="{{ slide.image.url }}"
-                        data-briefing-preview aria-haspopup="dialog" aria-label="이미지 크게 보기"></a>
+                {% endif %}
+                {% for slide in home_media_slides %}
+                <div class="carousel-item{% if forloop.first and not home_media_has_primary %} active{% endif %}"
+                    data-home-media-kind="Image" data-home-media-name="{{ slide.name }}">
+                    <img class="home-media-content home-media-image" src="{{ slide.image.url }}"
+                        alt="{{ slide.name|default:'홈 이미지' }}" loading="lazy" decoding="async">
+                    <a class="home-media-preview-trigger" href="{{ slide.image.url }}"
+                        data-home-media-preview aria-haspopup="dialog" aria-label="이미지 크게 보기"></a>
                 </div>
                 {% endfor %}
             </div>
-            {% if home_briefing_slides %}
-            <button type="button" class="home-briefing-arrow home-briefing-arrow--previous"
-                data-bs-target="#home-briefing-carousel" data-bs-slide="prev" aria-label="이전 슬라이드">
+            {% if home_media_has_multiple %}
+            <button type="button" class="home-media-arrow home-media-arrow--previous"
+                data-bs-target="#home-media-carousel" data-bs-slide="prev" aria-label="이전 슬라이드">
                 <i class="bi bi-chevron-left" aria-hidden="true"></i>
             </button>
-            <button type="button" class="home-briefing-arrow home-briefing-arrow--next"
-                data-bs-target="#home-briefing-carousel" data-bs-slide="next" aria-label="다음 슬라이드">
+            <button type="button" class="home-media-arrow home-media-arrow--next"
+                data-bs-target="#home-media-carousel" data-bs-slide="next" aria-label="다음 슬라이드">
                 <i class="bi bi-chevron-right" aria-hidden="true"></i>
             </button>
             {% endif %}
         </div>
     </aside>
-    {% if not home_briefing.briefing_video or home_briefing_slides %}
-    <dialog class="home-briefing-preview-dialog" data-briefing-preview-dialog aria-labelledby="home-briefing-preview-title">
-        <h2 id="home-briefing-preview-title" class="visually-hidden">이미지 크게 보기</h2>
-        <div class="home-briefing-preview-frame">
-            <img class="home-briefing-preview-image" alt="" decoding="async">
-            {% if home_briefing_slides %}
-            <button type="button" class="home-briefing-preview-arrow home-briefing-preview-arrow--previous"
-                data-briefing-preview-step="-1" aria-label="이전 이미지" hidden>
+    {% if not home_media.media_video or home_media_slides %}
+    <dialog class="home-media-preview-dialog" data-home-media-preview-dialog aria-labelledby="home-media-preview-title">
+        <h2 id="home-media-preview-title" class="home-media-preview-title" data-home-media-preview-title>이미지 크게 보기</h2>
+        <div class="home-media-preview-frame">
+            <img class="home-media-preview-image" alt="" decoding="async">
+            {% if home_media_has_multiple %}
+            <button type="button" class="home-media-preview-arrow home-media-preview-arrow--previous"
+                data-home-media-preview-step="-1" aria-label="이전 이미지" hidden>
                 <i class="bi bi-chevron-left" aria-hidden="true"></i>
             </button>
-            <button type="button" class="home-briefing-preview-arrow home-briefing-preview-arrow--next"
-                data-briefing-preview-step="1" aria-label="다음 이미지" hidden>
+            <button type="button" class="home-media-preview-arrow home-media-preview-arrow--next"
+                data-home-media-preview-step="1" aria-label="다음 이미지" hidden>
                 <i class="bi bi-chevron-right" aria-hidden="true"></i>
             </button>
             {% endif %}
         </div>
-        <div class="home-briefing-preview-actions">
-            <span data-briefing-preview-position aria-live="polite"></span>
-            <button type="button" class="home-briefing-preview-close" data-briefing-preview-close autofocus>닫기</button>
+        <div class="home-media-preview-actions">
+            <span data-home-media-preview-position aria-live="polite"></span>
+            <button type="button" class="home-media-preview-close" data-home-media-preview-close autofocus>닫기</button>
         </div>
     </dialog>
     {% endif %}

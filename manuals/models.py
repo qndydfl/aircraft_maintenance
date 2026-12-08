@@ -953,17 +953,21 @@ class ReindexJob(models.Model):
         }
 
 
-BRIEFING_VIDEO_MAX_MB = 100
-BRIEFING_IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp"]
+HOME_MEDIA_VIDEO_MAX_MB = 100
+HOME_MEDIA_IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp"]
 
 
-def validate_briefing_video_size(video):
-    if video.size > BRIEFING_VIDEO_MAX_MB * 1024 * 1024:
-        raise ValidationError(f"브리핑 영상은 {BRIEFING_VIDEO_MAX_MB}MB 이하로 업로드하세요.")
+def validate_home_media_video_size(video):
+    if video.size > HOME_MEDIA_VIDEO_MAX_MB * 1024 * 1024:
+        raise ValidationError(f"영상은 {HOME_MEDIA_VIDEO_MAX_MB}MB 이하로 업로드하세요.")
+
+
+# Used by the historical media migrations (0039 and 0040).
+validate_briefing_video_size = validate_home_media_video_size
 
 
 class PortalHomeSettings(models.Model):
-    class BriefingVideoLayout(models.TextChoices):
+    class MediaVideoLayout(models.TextChoices):
         LANDSCAPE = "landscape", "가로형 (16:9)"
         PORTRAIT = "portrait", "세로형 (9:16)"
 
@@ -979,44 +983,47 @@ class PortalHomeSettings(models.Model):
         null=True,
         help_text="Primary Tools 패널 배경에 표시할 이미지를 업로드하세요.",
     )
-    briefing_title = models.CharField("브리핑 제목", max_length=120, blank=True)
-    briefing_description = models.TextField("짧은 설명", max_length=400, blank=True)
-    briefing_image = models.ImageField(
-        "브리핑 이미지",
-        upload_to="portal_home/briefing/",
+    # Historical text is kept for existing records, but no longer displayed or edited.
+    legacy_media_title = models.CharField(max_length=120, blank=True, editable=False)
+    legacy_media_description = models.TextField(max_length=400, blank=True, editable=False)
+    media_image = models.ImageField(
+        "대표 이미지",
+        upload_to="portal_home/media/",
         blank=True,
-        validators=[FileExtensionValidator(BRIEFING_IMAGE_EXTENSIONS)],
+        validators=[FileExtensionValidator(HOME_MEDIA_IMAGE_EXTENSIONS)],
         help_text="JPG, PNG, WebP. 영상이 있으면 썸네일로, 없으면 첫 슬라이드로 사용합니다.",
     )
-    briefing_video = models.FileField(
-        "브리핑 영상",
-        upload_to="portal_home/briefing/",
+    media_image_name = models.CharField("대표 이미지 이름", max_length=120, blank=True)
+    media_video = models.FileField(
+        "동영상",
+        upload_to="portal_home/media/",
         blank=True,
-        validators=[FileExtensionValidator(["mp4"]), validate_briefing_video_size],
+        validators=[FileExtensionValidator(["mp4"]), validate_home_media_video_size],
         help_text=(
-            f"{BRIEFING_VIDEO_MAX_MB}MB 이하 MP4. "
+            f"{HOME_MEDIA_VIDEO_MAX_MB}MB 이하 MP4. "
             "휴대폰 재생 호환성을 위해 H.264/AAC로 저장하는 것을 권장합니다."
         ),
     )
-    briefing_video_layout = models.CharField(
+    media_video_name = models.CharField("영상 이름", max_length=120, blank=True)
+    media_video_layout = models.CharField(
         "영상 화면 비율",
         max_length=9,
-        choices=BriefingVideoLayout.choices,
-        default=BriefingVideoLayout.LANDSCAPE,
+        choices=MediaVideoLayout.choices,
+        default=MediaVideoLayout.LANDSCAPE,
         help_text="세로 숏폼은 세로형을 선택하세요. 이미지만 등록한 경우에는 원본 비율을 사용합니다.",
     )
-    briefing_slide_interval = models.PositiveSmallIntegerField(
+    media_slide_interval = models.PositiveSmallIntegerField(
         "슬라이드 전환 시간(초)",
         default=5,
         validators=[MinValueValidator(3), MaxValueValidator(60)],
         help_text="여러 장일 때 적용됩니다. 3~60초 사이로 설정하세요.",
     )
-    briefing_published = models.BooleanField("홈에 게시", default=False)
+    media_enabled = models.BooleanField("홈에 표시", default=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        verbose_name = "Portal Home Settings Image"
-        verbose_name_plural = "Portal Home Settings Image"
+        verbose_name = "Portal Home Media"
+        verbose_name_plural = "Portal Home Media"
 
     def save(self, *args, **kwargs):
         self.pk = 1
@@ -1025,43 +1032,22 @@ class PortalHomeSettings(models.Model):
     def __str__(self):
         return self._meta.verbose_name
 
-    def clean(self):
-        super().clean()
-        if not self.briefing_published:
-            return
-        errors = {}
-        if not self.briefing_title.strip():
-            errors["briefing_title"] = "게시하려면 제목을 입력하세요."
-        if not (self.briefing_image or self.briefing_video):
-            errors["briefing_published"] = "게시하려면 이미지나 영상을 등록하세요."
-        if errors:
-            raise ValidationError(errors)
-
-    @property
-    def has_published_briefing(self):
-        return bool(
-            self.briefing_published
-            and self.briefing_title.strip()
-            and (self.briefing_image or self.briefing_video)
-        )
-
-
-class PortalHomeBriefingImage(models.Model):
+class PortalHomeSlideImage(models.Model):
     home_settings = models.ForeignKey(
-        PortalHomeSettings, on_delete=models.CASCADE, related_name="briefing_slides"
+        PortalHomeSettings, on_delete=models.CASCADE, related_name="media_slides"
     )
     image = models.ImageField(
         "이미지",
-        upload_to="portal_home/briefing/slides/",
-        validators=[FileExtensionValidator(BRIEFING_IMAGE_EXTENSIONS)],
+        upload_to="portal_home/media/slides/",
+        validators=[FileExtensionValidator(HOME_MEDIA_IMAGE_EXTENSIONS)],
     )
-    alt_text = models.CharField("이미지 설명", max_length=150, blank=True)
+    name = models.CharField("이미지 이름", max_length=150, blank=True)
     position = models.PositiveIntegerField("표시 순서", default=0)
 
     class Meta:
         ordering = ("position", "pk")
-        verbose_name = "브리핑 슬라이드 이미지"
-        verbose_name_plural = "브리핑 슬라이드 이미지 관리"
+        verbose_name = "슬라이드 이미지"
+        verbose_name_plural = "슬라이드 이미지 관리"
 
     def __str__(self):
-        return self.alt_text or os.path.basename(self.image.name)
+        return self.name or os.path.basename(self.image.name)

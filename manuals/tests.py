@@ -39,7 +39,7 @@ from .models import (
     ReindexJob,
     ManualType,
     PortalHomeSettings,
-    validate_briefing_video_size,
+    validate_home_media_video_size,
 )
 
 
@@ -59,10 +59,10 @@ class OtherManualAdminRegistrationTests(TestCase):
     "default": {"BACKEND": "django.core.files.storage.InMemoryStorage"},
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 })
-class PortalHomeBriefingTests(TestCase):
+class PortalHomeMediaTests(TestCase):
     BASE_ADMIN_FIELDS = {
-        "briefing_slides-TOTAL_FORMS": "0", "briefing_slides-INITIAL_FORMS": "0",
-        "briefing_slide_interval": "5",
+        "media_slides-TOTAL_FORMS": "0", "media_slides-INITIAL_FORMS": "0",
+        "media_slide_interval": "5",
     }
 
     @staticmethod
@@ -74,148 +74,155 @@ class PortalHomeBriefingTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         users = get_user_model().objects
-        cls.reader = users.create_user(username="briefing-reader")
-        cls.admin = users.create_superuser(username="briefing-admin", password="test-password")
+        cls.reader = users.create_user(username="media-reader")
+        cls.admin = users.create_superuser(username="media-admin", password="test-password")
 
-    def test_admin_uses_the_new_name_and_only_shows_briefing_fields(self):
-        briefing = PortalHomeSettings.objects.create(
+    def test_admin_uses_the_new_name_and_only_shows_media_fields(self):
+        media = PortalHomeSettings.objects.create(
             hero_image="portal_home/legacy-hero.jpg",
             primary_tools_image="portal_home/legacy-tools.jpg",
+            legacy_media_title="기존 제목",
+            legacy_media_description="기존 설명",
         )
         self.client.force_login(self.admin)
         index = self.client.get(reverse("admin:index"))
-        self.assertContains(index, "Portal Home Settings Image")
+        self.assertContains(index, "Portal Home Media")
 
-        url = reverse("admin:manuals_portalhomesettings_change", args=[briefing.pk])
+        url = reverse("admin:manuals_portalhomesettings_change", args=[media.pk])
         response = self.client.get(url)
         fields = response.context["adminform"].form.fields
-        self.assertIn("briefing_image", fields)
-        self.assertIn("briefing_video", fields)
-        self.assertIn("briefing_slide_interval", fields)
+        self.assertIn("media_image", fields)
+        self.assertIn("media_video", fields)
+        self.assertIn("media_image_name", fields)
+        self.assertIn("media_video_name", fields)
+        self.assertIn("media_slide_interval", fields)
         self.assertNotIn("hero_image", fields)
         self.assertNotIn("primary_tools_image", fields)
+        self.assertNotIn("legacy_media_title", fields)
+        self.assertNotIn("legacy_media_description", fields)
 
         save = self.client.post(url, {
             **self.BASE_ADMIN_FIELDS,
-            "briefing_title": "새 브리핑",
-            "briefing_video_layout": "landscape",
+            "media_video_layout": "landscape",
             "_save": "Save",
         })
         self.assertEqual(save.status_code, 302)
-        briefing.refresh_from_db()
-        self.assertEqual(briefing.briefing_title, "새 브리핑")
-        self.assertEqual(briefing.hero_image.name, "portal_home/legacy-hero.jpg")
-        self.assertEqual(briefing.primary_tools_image.name, "portal_home/legacy-tools.jpg")
+        media.refresh_from_db()
+        self.assertEqual(media.legacy_media_title, "기존 제목")
+        self.assertEqual(media.legacy_media_description, "기존 설명")
+        self.assertEqual(media.hero_image.name, "portal_home/legacy-hero.jpg")
+        self.assertEqual(media.primary_tools_image.name, "portal_home/legacy-tools.jpg")
 
-    def test_admin_can_publish_an_uploaded_briefing_image(self):
+    def test_admin_can_upload_an_image_without_a_title_or_description(self):
         self.client.force_login(self.admin)
         response = self.client.post(reverse("admin:manuals_portalhomesettings_add"), {
             **self.BASE_ADMIN_FIELDS,
-            "briefing_title": "정비 안전 공지",
-            "briefing_description": "이번 주 안내입니다.",
-            "briefing_image": self.image_upload("briefing.png"),
-            "briefing_video_layout": "portrait",
-            "briefing_published": "on",
+            "media_image": self.image_upload("media.png"),
+            "media_video_layout": "portrait",
+            "media_enabled": "on",
             "_save": "Save",
         })
         self.assertEqual(response.status_code, 302)
-        briefing = PortalHomeSettings.objects.get()
-        self.assertEqual(briefing.briefing_video_layout, PortalHomeSettings.BriefingVideoLayout.PORTRAIT)
-        self.assertTrue(briefing.briefing_image.storage.exists(briefing.briefing_image.name))
+        media = PortalHomeSettings.objects.get()
+        self.assertEqual(media.media_video_layout, PortalHomeSettings.MediaVideoLayout.PORTRAIT)
+        self.assertTrue(media.media_image.storage.exists(media.media_image.name))
 
         self.client.force_login(self.reader)
         response = self.client.get(reverse("home"))
-        self.assertContains(response, "home-dashboard--with-briefing")
-        self.assertContains(response, 'class="home-briefing-media home-briefing-image"')
-        self.assertContains(response, 'data-briefing-preview aria-haspopup="dialog"')
-        self.assertContains(response, "data-briefing-preview-dialog")
-        self.assertContains(response, 'data-briefing-preview-close autofocus')
+        self.assertContains(response, "home-dashboard--with-media")
+        self.assertContains(response, 'class="home-media-content home-media-image"')
+        self.assertContains(response, 'data-home-media-preview aria-haspopup="dialog"')
+        self.assertContains(response, "data-home-media-preview-dialog")
+        self.assertContains(response, 'data-home-media-preview-close autofocus')
         self.assertNotContains(response, 'method="dialog"')
-        self.assertNotContains(response, 'data-briefing-preview-step=')
-        self.assertNotContains(response, "data-briefing-carousel")
-        self.assertNotContains(response, "home-briefing-arrow")
-        self.assertNotContains(response, "home-briefing-video--portrait")
-        self.assertContains(response, briefing.briefing_image.url)
-        self.assertContains(response, "정비 안전 공지")
-        self.assertContains(response, "이번 주 안내입니다.")
-        self.assertContains(response, 'class="home-briefing-description" tabindex="0"')
+        self.assertNotContains(response, 'data-home-media-preview-step=')
+        self.assertNotContains(response, "data-home-media-carousel")
+        self.assertNotContains(response, "home-media-arrow")
+        self.assertNotContains(response, "home-media-video--portrait")
+        self.assertContains(response, media.media_image.url)
+        self.assertContains(response, 'data-home-media-title-kind>Image</h2>')
+        self.assertContains(response, 'data-home-media-title-name hidden')
         html = response.content.decode()
-        self.assertLess(html.index('class="home-briefing-description"'), html.index("home-briefing-carousel"))
-        self.assertLess(html.index('id="home-briefing-title"'), html.index('id="home-dashboard-title"'))
-        self.assertLess(html.index('id="home-briefing-title"'), html.index('id="home-tools-title"'))
+        self.assertLess(html.index('class="home-media"'), html.index('id="home-dashboard-title"'))
 
     def test_admin_multi_upload_promotes_first_image_and_renders_ordered_slides(self):
         self.client.force_login(self.admin)
         response = self.client.post(reverse("admin:manuals_portalhomesettings_add"), {
             **self.BASE_ADMIN_FIELDS,
-            "briefing_slide_interval": "8",
-            "briefing_title": "정비 브리핑 사진",
-            "briefing_video_layout": "landscape",
-            "briefing_published": "on",
-            "add_briefing_images": [self.image_upload(name) for name in ("first.png", "second.png", "third.png")],
+            "media_slide_interval": "8",
+            "media_image_name": "대표 사진",
+            "media_video_layout": "landscape",
+            "media_enabled": "on",
+            "add_media_images": [self.image_upload(name) for name in ("first.png", "second.png", "third.png")],
             "_save": "Save",
         })
         self.assertEqual(response.status_code, 302)
-        briefing = PortalHomeSettings.objects.get()
-        self.assertEqual(briefing.briefing_slide_interval, 8)
-        self.assertTrue(briefing.briefing_image.name.endswith("first.png"))
-        second, third = briefing.briefing_slides.all()
+        media = PortalHomeSettings.objects.get()
+        self.assertEqual(media.media_slide_interval, 8)
+        self.assertTrue(media.media_image.name.endswith("first.png"))
+        second, third = media.media_slides.all()
         self.assertTrue(second.image.name.endswith("second.png"))
         self.assertTrue(third.image.name.endswith("third.png"))
         third.position = 0
-        third.save(update_fields=["position"])
+        third.name = "세 번째 사진"
+        third.save(update_fields=["position", "name"])
 
         self.client.force_login(self.reader)
         response = self.client.get(reverse("home"))
-        self.assertContains(response, "data-briefing-carousel")
-        self.assertContains(response, 'data-briefing-interval="8"')
-        self.assertContains(response, 'data-briefing-preview aria-haspopup="dialog"', count=3)
-        self.assertContains(response, 'data-briefing-preview-step="-1"')
-        self.assertContains(response, 'data-briefing-preview-step="1"')
-        self.assertContains(response, "data-briefing-preview-position")
+        self.assertContains(response, "data-home-media-carousel")
+        self.assertContains(response, 'data-home-media-interval="8"')
+        self.assertContains(response, 'data-home-media-title-name>대표 사진</p>')
+        self.assertContains(response, 'data-home-media-kind="Image" data-home-media-name="세 번째 사진"')
+        self.assertContains(response, 'data-home-media-preview aria-haspopup="dialog"', count=3)
+        self.assertContains(response, 'data-home-media-preview-step="-1"')
+        self.assertContains(response, 'data-home-media-preview-step="1"')
+        self.assertContains(response, "data-home-media-preview-position")
         self.assertContains(response, 'data-bs-slide="prev" aria-label="이전 슬라이드"')
         self.assertContains(response, 'data-bs-slide="next" aria-label="다음 슬라이드"')
-        self.assertNotContains(response, "data-briefing-toggle")
-        self.assertNotContains(response, "data-briefing-position")
+        self.assertNotContains(response, "data-home-media-toggle")
+        self.assertNotContains(response, "data-home-media-position")
         html = response.content.decode()
-        self.assertLess(html.index('class="home-briefing-preview-image"'), html.index("data-briefing-preview-close"))
-        self.assertLess(html.index(briefing.briefing_image.url), html.index(third.image.url))
+        self.assertLess(html.index('class="home-media-preview-image"'), html.index("data-home-media-preview-close"))
+        self.assertLess(html.index(media.media_image.url), html.index(third.image.url))
         self.assertLess(html.index(third.image.url), html.index(second.image.url))
 
-    def test_video_uses_image_as_poster_and_does_not_autoplay(self):
-        briefing = PortalHomeSettings.objects.create(
-            briefing_title="작업 절차 숏폼",
-            briefing_video="portal_home/briefing/intro.mp4",
-            briefing_image="portal_home/briefing/poster.webp",
-            briefing_published=True,
+    def test_video_autoplays_muted_and_loops_only_without_image_slides(self):
+        media = PortalHomeSettings.objects.create(
+            media_video="portal_home/media/intro.mp4",
+            media_video_name="작업 소개 영상",
+            media_image="portal_home/media/poster.webp",
+            media_enabled=True,
         )
         self.client.force_login(self.reader)
         response = self.client.get(reverse("home"))
-        self.assertContains(response, 'controls playsinline preload="none"')
-        self.assertContains(response, f'poster="{briefing.briefing_image.url}"')
-        self.assertContains(response, f'src="{briefing.briefing_video.url}" type="video/mp4"')
-        self.assertNotContains(response, "autoplay")
-        self.assertNotContains(response, "home-briefing-image")
-        self.assertNotContains(response, "data-briefing-preview-dialog")
-        self.assertNotContains(response, "home-briefing-video--portrait")
+        self.assertContains(response, 'controls autoplay muted playsinline loop preload="metadata"')
+        self.assertContains(response, 'data-home-media-title-kind>Video</h2>')
+        self.assertContains(response, 'data-home-media-title-name>작업 소개 영상</p>')
+        self.assertContains(response, f'poster="{media.media_image.url}"')
+        self.assertContains(response, f'src="{media.media_video.url}" type="video/mp4"')
+        self.assertNotContains(response, "home-media-image")
+        self.assertNotContains(response, "data-home-media-preview-dialog")
+        self.assertNotContains(response, "home-media-video--portrait")
 
-        briefing.briefing_video_layout = PortalHomeSettings.BriefingVideoLayout.PORTRAIT
-        briefing.save(update_fields=["briefing_video_layout"])
-        slide = briefing.briefing_slides.create(image="portal_home/briefing/slides/notes.png")
+        media.media_video_layout = PortalHomeSettings.MediaVideoLayout.PORTRAIT
+        media.save(update_fields=["media_video_layout"])
+        slide = media.media_slides.create(image="portal_home/media/slides/notes.png")
         response = self.client.get(reverse("home"))
-        self.assertContains(response, "home-briefing-video--portrait")
-        self.assertContains(response, f'poster="{briefing.briefing_image.url}"')
+        self.assertContains(response, 'controls autoplay muted playsinline preload="metadata"')
+        self.assertNotContains(response, 'playsinline loop')
+        self.assertContains(response, "home-media-video--portrait")
+        self.assertContains(response, f'poster="{media.media_image.url}"')
         self.assertContains(response, slide.image.url)
-        self.assertContains(response, 'data-briefing-interval="5"')
+        self.assertContains(response, 'data-home-media-interval="5"')
 
     def test_video_upload_limit_includes_100_mb(self):
         limit = 100 * 1024 * 1024
-        validate_briefing_video_size(SimpleNamespace(size=limit))
+        validate_home_media_video_size(SimpleNamespace(size=limit))
         with self.assertRaisesMessage(ValidationError, "100MB 이하"):
-            validate_briefing_video_size(SimpleNamespace(size=limit + 1))
+            validate_home_media_video_size(SimpleNamespace(size=limit + 1))
 
     def test_slide_interval_is_between_three_seconds_and_one_minute(self):
-        field = PortalHomeSettings._meta.get_field("briefing_slide_interval")
+        field = PortalHomeSettings._meta.get_field("media_slide_interval")
         self.assertEqual(field.get_default(), 5)
         for seconds in (3, 60):
             field.run_validators(seconds)
@@ -223,25 +230,39 @@ class PortalHomeBriefingTests(TestCase):
             with self.assertRaises(ValidationError):
                 field.run_validators(seconds)
 
-    def test_unpublished_briefing_is_not_rendered(self):
+    def test_disabled_media_is_not_rendered(self):
         PortalHomeSettings.objects.create(
-            briefing_title="게시 전 브리핑", briefing_image="portal_home/briefing/draft.png"
+            media_enabled=False, media_image="portal_home/media/draft.png"
         )
         self.client.force_login(self.reader)
         response = self.client.get(reverse("home"))
-        self.assertNotContains(response, "home-briefing-title")
+        self.assertNotContains(response, "home-dashboard--with-media")
         self.assertNotContains(response, "draft.png")
 
-    def test_admin_rejects_publishing_without_media_and_a_valid_title(self):
+    def test_empty_media_settings_hide_the_card(self):
         self.client.force_login(self.admin)
         response = self.client.post(reverse("admin:manuals_portalhomesettings_add"), {
             **self.BASE_ADMIN_FIELDS,
-            "briefing_title": " ", "briefing_video_layout": "landscape",
-            "briefing_published": "on", "_save": "Save",
+            "media_video_layout": "landscape",
+            "media_enabled": "on", "_save": "Save",
         })
-        self.assertContains(response, "게시하려면 제목을 입력하세요.")
-        self.assertContains(response, "게시하려면 이미지나 영상을 등록하세요.")
-        self.assertFalse(PortalHomeSettings.objects.exists())
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(PortalHomeSettings.objects.exists())
+        self.client.force_login(self.reader)
+        self.assertNotContains(self.client.get(reverse("home")), "home-dashboard--with-media")
+
+    def test_slides_remain_visible_without_a_cover_or_video(self):
+        media = PortalHomeSettings.objects.create(
+            legacy_media_title="이전 안내 제목", legacy_media_description="이전 안내 본문",
+        )
+        slide = media.media_slides.create(image="portal_home/media/slides/one.png")
+        self.client.force_login(self.reader)
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, slide.image.url)
+        self.assertContains(response, 'class="carousel-item active"', count=1)
+        self.assertNotContains(response, "data-home-media-carousel")
+        self.assertNotContains(response, "이전 안내 제목")
+        self.assertNotContains(response, "이전 안내 본문")
 
 
 class ManualPackageFileTests(TestCase):
@@ -502,9 +523,9 @@ class ManualPackageFileTests(TestCase):
         self.assertContains(response, "Maintenance Overview")
         self.assertContains(response, "Aircraft Manuals")
         self.assertNotContains(response, "Recent Updates")
-        self.assertNotContains(response, 'class="home-briefing"')
-        self.assertNotContains(response, "home-dashboard--with-briefing")
-        self.assertContains(response, "portal_home.css?v=20261207-c63")
+        self.assertNotContains(response, 'class="home-media"')
+        self.assertNotContains(response, "home-dashboard--with-media")
+        self.assertContains(response, "portal_home.css?v=20261208-c66")
         self.assertContains(response, 'data-home-date="utc"', count=1)
         self.assertContains(response, 'data-home-date="kst"', count=1)
         self.assertContains(response, "<span>Daily workspace</span>", html=True)
