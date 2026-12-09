@@ -143,7 +143,9 @@ class PortalHomeMediaTests(TestCase):
         self.assertContains(response, 'data-home-media-title-kind>Image</h2>')
         self.assertContains(response, 'data-home-media-title-name hidden')
         html = response.content.decode()
-        self.assertLess(html.index('class="home-media"'), html.index('id="home-dashboard-title"'))
+        self.assertLess(html.index('id="home-dashboard-title"'), html.index('class="home-hero-clocks"'))
+        self.assertLess(html.index('class="home-hero-clocks"'), html.index('class="home-media"'))
+        self.assertLess(html.index('class="home-media"'), html.index('class="home-primary-column"'))
 
     def test_admin_multi_upload_promotes_first_image_and_renders_ordered_slides(self):
         self.client.force_login(self.admin)
@@ -525,7 +527,7 @@ class ManualPackageFileTests(TestCase):
         self.assertNotContains(response, "Recent Updates")
         self.assertNotContains(response, 'class="home-media"')
         self.assertNotContains(response, "home-dashboard--with-media")
-        self.assertContains(response, "portal_home.css?v=20261208-c66")
+        self.assertContains(response, "portal_home.css?v=20261209-c68")
         self.assertContains(response, 'data-home-date="utc"', count=1)
         self.assertContains(response, 'data-home-date="kst"', count=1)
         self.assertContains(response, "<span>Daily workspace</span>", html=True)
@@ -1474,6 +1476,13 @@ class ManualFilePDFEndpointTests(TestCase):
         self.assertContains(response, "A320")
         self.assertContains(response, "MEL")
         self.assertContains(response, "manual_pdf_viewer.css?v=")
+        self.assertContains(response, 'data-mobile-viewer-pane="viewer"')
+        self.assertContains(response, 'data-mobile-viewer-button="contents" aria-controls="outline-panel"')
+        self.assertContains(response, 'data-mobile-viewer-button="viewer" aria-controls="pdf-viewer-panel"')
+        self.assertContains(response, 'data-mobile-viewer-menu-toggle')
+        self.assertContains(response, 'data-mobile-viewer-menu hidden')
+        self.assertContains(response, "mobile_viewer_nav.js?v=1")
+        self.assertNotContains(response, "data-mobile-contents-root")
         self.assertContains(
             response, '<span class="viewer-manual-type">MEL</span>', count=2
         )
@@ -2002,8 +2011,14 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertEqual(response.context["initial_viewer_url"], "")
         self.assertIsNone(response.context["initial_chapter"])
         self.assertEqual(len(response.context["matching_chapters"]), 1)
-        self.assertContains(response, "app_responsive.css?v=2")
-        self.assertContains(response, 'class="mobile-bottom-nav"')
+        self.assertContains(response, "app_responsive.css?v=3")
+        self.assertContains(response, 'data-mobile-viewer-pane="contents"')
+        self.assertContains(response, 'aria-controls="workspace-contents"')
+        self.assertContains(response, 'aria-pressed="false" disabled')
+        self.assertContains(response, 'class="mobile-bottom-nav mobile-viewer-nav"')
+        menu = response.content.decode().split('data-mobile-viewer-menu hidden>', 1)[1].split("</nav>", 1)[0]
+        for name in ("home", "manual_home", "manual_search", "dispatch_search", "calculator"):
+            self.assertIn(f'href="{reverse(name)}"', menu)
 
     def test_chapter_list_search_results_expose_valid_pk_for_viewer_links(self):
         response = self.client.get(
@@ -2284,6 +2299,8 @@ class ManualPackageViewerMatchCountTests(TestCase):
         )
         self.assertIn("embedded=1", initial_viewer_url)
         self.assertIn("page=25", initial_viewer_url)
+        self.assertContains(response, 'data-mobile-viewer-pane="viewer"')
+        self.assertNotContains(response, 'aria-pressed="false" disabled')
 
     def test_chapter_viewer_preserves_embedded_mode(self):
         response = self.client.get(
@@ -2300,6 +2317,8 @@ class ManualPackageViewerMatchCountTests(TestCase):
         )
 
         self.assertTrue(response.context["embedded"])
+        self.assertNotContains(response, "data-mobile-viewer-nav")
+        self.assertNotContains(response, "data-mobile-viewer-panel")
         self.assertEqual(response.headers["X-Frame-Options"], "SAMEORIGIN")
         self.assertIn("embedded=1", response.context["package_chapters_json"])
 

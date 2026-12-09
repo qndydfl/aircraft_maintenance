@@ -594,17 +594,6 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
         min-height: 0 !important;
     }
 
-    body.chapter-page .manual-workspace-tabs {
-        gap: 0.2rem;
-        padding: 0.25rem;
-    }
-
-    body.chapter-page .manual-workspace-tab {
-        min-height: 2.2rem;
-        padding: 0.3rem 0.55rem;
-        font-size: var(--font-size-label);
-    }
-
     body.chapter-page .manual-workspace-sidebar-header {
         min-height: 3rem;
         padding: 0.5rem 0.65rem;

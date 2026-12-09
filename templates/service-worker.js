@@ -1,4 +1,4 @@
-const CACHE_NAME = "manual-portal-static-v260";
+const CACHE_NAME = "manual-portal-static-v265";
 
 const STATIC_ASSETS = [
     "/static/manifest.webmanifest",
@@ -17,6 +17,7 @@ const STATIC_ASSETS = [
     "/static/css/list.css",
     "/static/css/manual_detail.css",
     "/static/css/manual_pdf_viewer.css",
+    "/static/css/mobile_viewer_nav.css",
     "/static/css/manual_search.css",
     "/static/css/manual_search_select.css",
     "/static/css/portal_home.css",
@@ -26,6 +27,7 @@ const STATIC_ASSETS = [
     "/static/js/base.js",
     "/static/js/portal_home.js",
     "/static/js/sidebar.js",
+    "/static/js/mobile_viewer_nav.js",
 ];
 
 self.addEventListener("install", function (event) {

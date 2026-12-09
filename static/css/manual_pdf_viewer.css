@@ -270,10 +270,6 @@ body.pdf-viewer-embedded .outline-resizer {
     display: none;
 }
 
-.viewer-mobile-tabs {
-    display: none;
-}
-
 #toggle-outline,
 #focus-viewer {
     color: #fff;
@@ -1295,42 +1291,6 @@ body.pdf-viewer-embedded .outline-resizer {
         display: none !important;
     }
 
-    .viewer-mobile-tabs {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.2rem;
-        padding: 0.25rem;
-        margin: 0.3125rem 0.3125rem 0;
-        background: #e2e8f0;
-        border: 1px solid rgba(148, 163, 184, 0.45);
-        border-radius: 0.875rem;
-    }
-
-    .viewer-mobile-tab {
-        min-height: 2.2rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.35rem;
-        padding: 0.3rem 0.55rem;
-        color: #475569;
-        background: transparent;
-        border: 0;
-        border-radius: 0.5rem;
-        font-size: var(--font-size-label);
-        font-weight: 850;
-    }
-
-    .viewer-mobile-tab.is-active {
-        color: #0f172a;
-        background: #fff;
-        box-shadow: 0 0.2rem 0.65rem rgba(15, 23, 42, 0.12);
-    }
-
-    .viewer-page.viewer-focus-mode .viewer-mobile-tabs {
-        display: none;
-    }
-
     /* Search */
 
     .viewer-search-panel {
@@ -1405,27 +1365,31 @@ body.pdf-viewer-embedded .outline-resizer {
         border-radius: 0.875rem;
     }
 
-    /* Outline Pane (Contents tab) */
-
-    .outline-panel {
-        position: absolute;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        z-index: 100;
-
-        width: 100% !important;
-        min-width: 100% !important;
-        max-width: 100% !important;
-
-        padding: 0;
-
-        background: linear-gradient(180deg, #f8fafc, #f1f5f9);
-
-        border-right: 0;
+    .viewer-page[data-mobile-viewer-pane] .manual-pdf-layout {
+        display: grid;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     }
 
-    .outline-hidden .outline-panel {
+    .viewer-page[data-mobile-viewer-pane] [data-mobile-viewer-panel] {
+        grid-area: 1 / 1;
+    }
+
+    .viewer-page[data-mobile-viewer-pane] .outline-panel {
+        display: block !important;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        padding: 0;
+        background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+        border-right: 0;
+        overscroll-behavior: contain;
+    }
+
+    body.pdf-viewer-page .viewer-page[data-mobile-viewer-pane="contents"] {
+        padding-bottom: calc(var(--viewer-bottom-nav-height) + 0.375rem);
+    }
+
+    .viewer-page[data-mobile-viewer-pane="contents"] :is(.viewer-commandbar, .mobile-page-nav, .viewer-focus-exit) {
         display: none !important;
     }
 
@@ -1498,12 +1462,7 @@ body.pdf-viewer-embedded .outline-resizer {
         min-width: 100%;
     }
 
-    /* The toolbar belongs to the Viewer tab only. */
     .viewer-commandbar .viewer-title-area {
-        display: none;
-    }
-
-    .viewer-page.is-contents-pane .viewer-commandbar {
         display: none;
     }
 
@@ -1533,6 +1492,11 @@ body.pdf-viewer-embedded .outline-resizer {
     }
 
     /* Bottom Navigation */
+
+    /* The expanded portal menu must paint above the PDF's Prev/Next bar. */
+    body.pdf-viewer-page .mobile-viewer-nav {
+        z-index: 1310;
+    }
 
     .mobile-page-nav {
         display: flex !important;

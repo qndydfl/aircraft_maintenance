@@ -1,0 +1,22 @@
+{% with current=request.resolver_match.url_name %}
+<a href="{% url 'home' %}" class="mobile-nav-item{% if current == 'home' %} active{% endif %}">
+    <i class="bi bi-house-fill mobile-nav-icon" aria-hidden="true"></i>
+    <span class="mobile-nav-text">Home</span>
+</a>
+<a href="{% url 'manual_home' %}" class="mobile-nav-item{% if current == 'manual_home' or current == 'aircraft_manual_detail' or current == 'manual_chapter_list' %} active{% endif %}">
+    <i class="bi bi-journal-text mobile-nav-icon" aria-hidden="true"></i>
+    <span class="mobile-nav-text">Manuals</span>
+</a>
+<a href="{% url 'manual_search' %}" class="mobile-nav-item{% if current == 'manual_search' or current == 'manual_pdf_viewer' or current == 'manual_chapter_pdf_viewer' or current == 'manual_file_pdf_viewer' %} active{% endif %}">
+    <i class="bi bi-search mobile-nav-icon" aria-hidden="true"></i>
+    <span class="mobile-nav-text">Search</span>
+</a>
+<a href="{% url 'dispatch_search' %}" class="mobile-nav-item{% if current == 'dispatch_search' or current == 'dispatch_detail' %} active{% endif %}">
+    <i class="bi bi-exclamation-triangle-fill mobile-nav-icon" aria-hidden="true"></i>
+    <span class="mobile-nav-text">Dispatch</span>
+</a>
+<a href="{% url 'calculator' %}" class="mobile-nav-item{% if current == 'calculator' %} active{% endif %}">
+    <i class="bi bi-calculator-fill mobile-nav-icon" aria-hidden="true"></i>
+    <span class="mobile-nav-text">Calculator</span>
+</a>
+{% endwith %}

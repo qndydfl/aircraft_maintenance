@@ -2,9 +2,10 @@
 {% load static %} 
 {% block body_class %}pdf-viewer-page{% if embedded %} pdf-viewer-embedded{% endif %}{% endblock body_class %}
 {% block css %}
+{% if not embedded %}<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=1" />{% endif %}
 <link
     rel="stylesheet"
-    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261205-typography1"
+    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261209-menu-layer"
 />
 {% endblock css %} 
 {% block js %}
@@ -63,45 +64,25 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
 ></script>
 
+{% if not embedded %}<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=1"></script>{% endif %}
 <script
     defer
-    src="{% static 'js/manual_pdf_viewer.js' %}?v=20261113-ws11"
+    src="{% static 'js/manual_pdf_viewer.js' %}?v=20261209-bottom-nav"
 ></script>
 {% endblock js %} 
 {% block nav %} {% endblock nav %} 
 
+{% block mobile_bottom_nav %}
+    {% if not embedded %}
+        {% include "manuals/includes/mobile_viewer_nav.html" with contents_id="outline-panel" viewer_id="pdf-viewer-panel" viewer_ready=True %}
+    {% endif %}
+{% endblock mobile_bottom_nav %}
+
 {% block inner_content %}
 <div
     class="viewer-page{% if viewer_type != 'chapter' and not embedded %} viewer-workspace{% endif %}{% if from_search_page %} viewer-from-search-page{% endif %}{% if query %} viewer-has-query{% endif %}"
+    {% if not embedded %}data-mobile-viewer-pane="viewer"{% endif %}
 >
-    {% if not embedded %}
-    <div
-        class="viewer-mobile-tabs"
-        role="tablist"
-        aria-label="PDF viewer"
-    >
-        <button
-            type="button"
-            class="viewer-mobile-tab"
-            role="tab"
-            aria-selected="false"
-            data-viewer-pane-button="contents"
-        >
-            <i class="bi bi-list-ul" aria-hidden="true"></i>
-            <span>Contents</span>
-        </button>
-        <button
-            type="button"
-            class="viewer-mobile-tab is-active"
-            role="tab"
-            aria-selected="true"
-            data-viewer-pane-button="viewer"
-        >
-            <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-            <span>Viewer</span>
-        </button>
-    </div>
-    {% endif %}
     <div class="viewer-commandbar">
         <div class="viewer-commandbar-left">
             {% if show_app_sidebar %}
@@ -129,6 +110,9 @@
                 <button
                     id="toggle-outline"
                     class="btn btn-outline-dark viewer-tool-btn"
+                    type="button"
+                    aria-controls="outline-panel"
+                    aria-expanded="false"
                 >
                     Contents
                 </button>
@@ -312,7 +296,7 @@
             Exit
         </button>
 
-        <aside id="outline-panel" class="outline-panel">
+        <aside id="outline-panel" class="outline-panel"{% if not embedded %} data-mobile-viewer-panel="contents"{% endif %} aria-label="PDF 목차">
             {% if not embedded %}
             <div class="viewer-panel-header">
                 <div class="viewer-panel-heading">
@@ -351,7 +335,7 @@
             {% endif %}
         </div>
 
-        <div class="pdf-viewer-scroll">
+        <div id="pdf-viewer-panel" class="pdf-viewer-scroll"{% if not embedded %} data-mobile-viewer-panel="viewer"{% endif %}>
             <div id="single-page-viewer" class="pdf-viewer-wrap">
                 <div id="viewer-loading" class="viewer-loading">
                     <div

@@ -59,7 +59,7 @@
         {% block css %}{% endblock css %}
 
         <link
-            href="{% static 'css/app_responsive.css' %}?v=2"
+            href="{% static 'css/app_responsive.css' %}?v=3"
             rel="stylesheet"
         />
 
@@ -131,57 +131,11 @@
             {% endblock main_content %}
         </main>
 
-        <nav class="mobile-bottom-nav">
-            <!-- HOME -->
-
-            <a
-                href="{% url 'home' %}"
-                class="mobile-nav-item {% if request.resolver_match.url_name == 'home' %} active {% endif %}"
-            >
-                <i class="bi bi-house-fill mobile-nav-icon" aria-hidden="true"></i>
-                <span class="mobile-nav-text">Home</span>
-            </a>
-
-            <!-- MANUALS -->
-
-            <a
-                href="{% url 'manual_home' %}"
-                class="mobile-nav-item {% if request.resolver_match.url_name == 'manual_home' or request.resolver_match.url_name == 'aircraft_manual_detail' or request.resolver_match.url_name == 'manual_chapter_list' %} active {% endif %}"
-            >
-                <i class="bi bi-journal-text mobile-nav-icon" aria-hidden="true"></i>
-                <span class="mobile-nav-text">Manuals</span>
-            </a>
-
-            <!-- SEARCH -->
-
-            <a
-                href="{% url 'manual_search' %}"
-                class="mobile-nav-item {% if request.resolver_match.url_name == 'manual_search' or request.resolver_match.url_name == 'manual_pdf_viewer' or request.resolver_match.url_name == 'manual_chapter_pdf_viewer' or request.resolver_match.url_name == 'manual_file_pdf_viewer' %} active {% endif %}"
-            >
-                <i class="bi bi-search mobile-nav-icon" aria-hidden="true"></i>
-                <span class="mobile-nav-text">Search</span>
-            </a>
-
-            <!-- DISPATCH -->
-
-            <a
-                href="{% url 'dispatch_search' %}"
-                class="mobile-nav-item {% if request.resolver_match.url_name == 'dispatch_search' or request.resolver_match.url_name == 'dispatch_detail' %} active {% endif %}"
-            >
-                <i class="bi bi-exclamation-triangle-fill mobile-nav-icon" aria-hidden="true"></i>
-                <span class="mobile-nav-text">Dispatch</span>
-            </a>
-
-            <!-- CALCULATOR -->
-
-            <a
-                href="{% url 'calculator' %}"
-                class="mobile-nav-item {% if request.resolver_match.url_name == 'calculator' %} active {% endif %}"
-            >
-                <i class="bi bi-calculator-fill mobile-nav-icon" aria-hidden="true"></i>
-                <span class="mobile-nav-text">Calculator</span>
-            </a>
+        {% block mobile_bottom_nav %}
+        <nav class="mobile-bottom-nav" aria-label="하단 메뉴">
+            {% include "includes/mobile_nav_links.html" %}
         </nav>
+        {% endblock mobile_bottom_nav %}
 
         <div id="global-loading" class="global-loading-overlay d-none">
             <div class="loading-box">

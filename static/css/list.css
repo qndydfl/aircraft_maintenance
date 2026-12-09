@@ -474,10 +474,6 @@ body.chapter-page .app-main > .app-container {
     box-shadow: none;
 }
 
-.manual-workspace-tabs {
-    display: none;
-}
-
 .manual-workspace-sidebar {
     min-width: 0;
     min-height: 0;
@@ -1384,81 +1380,20 @@ button.manual-workspace-subchapter:focus-visible {
 @media (max-width: 48rem) {
     .manual-workspace {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
         height: 100%;
         min-height: 0;
         border-radius: 0;
-    }
-
-    .manual-workspace-tabs {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.25rem;
-        padding: 0.3rem;
-        background: #e2e8f0;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.45);
     }
 
     .manual-workspace-resizer {
         display: none;
     }
 
-    .manual-workspace-tab {
-        min-height: 2.35rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.35rem;
-        padding: 0.35rem 0.75rem;
-        color: #475569;
-        background: transparent;
-        border: 0;
-        border-radius: 0.5rem;
-        font-size: var(--font-size-xs);
-        font-weight: 850;
-    }
-
-    .manual-workspace-tab.is-active {
-        color: #0f172a;
-        background: #fff;
-        box-shadow: 0 0.2rem 0.65rem rgba(15, 23, 42, 0.12);
-    }
-
-    .manual-workspace-tab:disabled {
-        opacity: 0.45;
-    }
-
     .manual-workspace-sidebar,
     .manual-workspace-viewer {
-        position: static;
         grid-column: 1;
-        grid-row: 2;
-        width: 100%;
-        height: 100%;
-    }
-
-    .manual-workspace-sidebar {
-        display: none;
-    }
-
-    .manual-workspace-viewer {
-        display: flex;
-    }
-
-    .manual-workspace[data-active-pane="chapters"] .manual-workspace-sidebar {
-        display: flex;
-    }
-
-    .manual-workspace[data-active-pane="chapters"] .manual-workspace-viewer {
-        display: none;
-    }
-
-    .manual-workspace[data-active-pane="viewer"] .manual-workspace-sidebar {
-        display: none;
-    }
-
-    .manual-workspace[data-active-pane="viewer"] .manual-workspace-viewer {
-        display: flex;
+        grid-row: 1;
     }
 
     .manual-workspace-chapter {

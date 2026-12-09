@@ -157,6 +157,8 @@ const focusViewerBtn = document.getElementById("focus-viewer");
 const focusExitBtn = document.getElementById("focus-exit");
 const outlinePanel = document.getElementById("outline-panel");
 const toggleOutlineBtn = document.getElementById("toggle-outline");
+const viewerPage = document.querySelector(".viewer-page");
+let mobileViewerNav;
 const manualPdfLayout = document.getElementById("manual-pdf-layout");
 const outlineResizer = document.getElementById("outline-resizer");
 const singlePageViewer = document.getElementById("single-page-viewer");
@@ -872,8 +874,6 @@ function applyFocusMode(shouldFocus, options) {
     isFocusMode = Boolean(shouldFocus);
     sessionStorage.setItem(VIEWER_FOCUS_KEY, isFocusMode ? "true" : "false");
 
-    const viewerPage = document.querySelector(".viewer-page");
-
     if (viewerPage) {
         viewerPage.classList.toggle("viewer-focus-mode", isFocusMode);
     }
@@ -884,6 +884,7 @@ function applyFocusMode(shouldFocus, options) {
     }
 
     if (isFocusMode && manualPdfLayout) {
+        mobileViewerNav?.showViewer();
         manualPdfLayout.classList.add("outline-hidden");
     }
 
@@ -1197,15 +1198,8 @@ function goToPage(pageNumber, options) {
 
     currentPage = pageNumber;
     skipRenderLoadingOnce = Boolean(options.silent);
+    if (isMobileViewport()) mobileViewerNav?.showViewer();
     syncOutlineToPage(currentPage);
-
-    if (
-        isMobileViewport() &&
-        !manualPdfLayout.classList.contains("outline-hidden")
-    ) {
-        manualPdfLayout.classList.add("outline-hidden");
-        sessionStorage.setItem(outlineStorageKey, "true");
-    }
 
     queueRenderPage(currentPage);
 }
@@ -1296,7 +1290,9 @@ function scrollActiveOutlineIntoView(row) {
     if (
         !outlinePanel ||
         !row ||
-        manualPdfLayout.classList.contains("outline-hidden") ||
+        (isMobileViewport()
+            ? viewerPage.dataset.mobileViewerPane !== "contents"
+            : manualPdfLayout.classList.contains("outline-hidden")) ||
         outlinePanel.getClientRects().length === 0
     ) {
         return;
@@ -1475,11 +1471,6 @@ function createOutlineTree(items, depth = 0, destinationPromises = []) {
             activeOutlineRow = row;
             row.classList.add("is-active");
             row.setAttribute("aria-current", "page");
-
-            if (isMobileViewport() && manualPdfLayout) {
-                manualPdfLayout.classList.add("outline-hidden");
-                sessionStorage.setItem(outlineStorageKey, "true");
-            }
 
             if (row.dataset.matchPage) {
                 goToPage(Number(row.dataset.matchPage));
@@ -1749,7 +1740,7 @@ if (focusExitBtn) {
 }
 
 document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && isFocusMode) {
+    if (event.key === "Escape" && !event.defaultPrevented && isFocusMode) {
         applyFocusMode(false);
     }
 });
@@ -1886,8 +1877,7 @@ function applyOutlineState() {
         isHidden = false;
         sessionStorage.setItem(outlineStorageKey, "false");
     } else if (storedValue === null) {
-        isHidden = isMobileViewport();
-        sessionStorage.setItem(outlineStorageKey, isHidden ? "true" : "false");
+        isHidden = embedded;
     } else {
         isHidden = storedValue === "true";
     }
@@ -1908,6 +1898,7 @@ function setOutlineHidden(isHidden) {
     }
 
     manualPdfLayout.classList.toggle("outline-hidden", isHidden);
+    toggleOutlineBtn.setAttribute("aria-expanded", String(!isHidden));
     sessionStorage.setItem(outlineStorageKey, isHidden ? "true" : "false");
 
     setTimeout(function () {
@@ -1922,52 +1913,16 @@ function setOutlineHidden(isHidden) {
 }
 
 toggleOutlineBtn.addEventListener("click", function () {
-    setOutlineHidden(!manualPdfLayout.classList.contains("outline-hidden"));
+    if (!isMobileViewport() && !embedded) {
+        setOutlineHidden(!manualPdfLayout.classList.contains("outline-hidden"));
+    }
 });
 
-(function initMobilePaneTabs() {
-    const tabButtons = document.querySelectorAll("[data-viewer-pane-button]");
-
-    if (!tabButtons.length) {
-        return;
-    }
-
-    const viewerPage = document.querySelector(".viewer-page");
-
-    function syncTabs() {
-        const pane = manualPdfLayout.classList.contains("outline-hidden")
-            ? "viewer"
-            : "contents";
-
-        if (viewerPage) {
-            viewerPage.classList.toggle("is-contents-pane", pane === "contents");
-        }
-
-        tabButtons.forEach(function (button) {
-            const isActive = button.dataset.viewerPaneButton === pane;
-            button.classList.toggle("is-active", isActive);
-            button.setAttribute("aria-selected", isActive ? "true" : "false");
-        });
-    }
-
-    tabButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            const wantsViewer = button.dataset.viewerPaneButton === "viewer";
-
-            if (
-                wantsViewer !== manualPdfLayout.classList.contains("outline-hidden")
-            ) {
-                setOutlineHidden(wantsViewer);
-            }
-        });
+if (!embedded) {
+    mobileViewerNav = window.initMobileViewerNav(viewerPage, {
+        onContents: () => syncOutlineToPage(currentPage),
     });
-
-    new MutationObserver(syncTabs).observe(manualPdfLayout, {
-        attributes: true,
-        attributeFilter: ["class"],
-    });
-    syncTabs();
-})();
+}
 
 const outlineCollapseBtn = document.getElementById("outline-collapse-toggle");
 

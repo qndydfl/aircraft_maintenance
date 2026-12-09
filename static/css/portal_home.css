@@ -877,11 +877,12 @@ body.portal-home-page .home-tool-card small {
     }
 
     .home-dashboard {
-        gap: 0.65rem;
+        --home-mobile-section-gap: 1rem;
+        gap: var(--home-mobile-section-gap);
     }
 
     .home-dashboard--with-media {
-        grid-template-areas: "media" "banner" "primary" "tools";
+        grid-template-areas: "banner" "media" "primary" "tools";
     }
 
     .home-media {
@@ -947,7 +948,6 @@ body.portal-home-page .home-tool-card small {
     }
 
     .home-dashboard-banner .home-hero-clocks {
-        order: -1;
         width: 100%;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.4rem;
@@ -963,7 +963,7 @@ body.portal-home-page .home-tool-card small {
     }
 
     .home-primary-column {
-        gap: 0.65rem;
+        gap: var(--home-mobile-section-gap);
     }
 
     .home-section-search {

@@ -6,13 +6,15 @@
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
 />
-<link rel="stylesheet" href="{% static 'css/list.css' %}?v=20261205-typography1" />
+<link rel="stylesheet" href="{% static 'css/list.css' %}?v=20261209-bottom-nav" />
+<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=1" />
 {% endblock css %} 
 
 {% block js %}
+<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=1"></script>
 <script
     defer
-    src="{% static 'js/manual_chapter_workspace.js' %}?v=20260927-merge2"
+    src="{% static 'js/manual_chapter_workspace.js' %}?v=20261209-bottom-nav"
 ></script>
 {% endblock js %}
 
@@ -20,66 +22,18 @@
 
 {% block nav %}{% endblock nav %}
 
+{% block mobile_bottom_nav %}
+    {% include "manuals/includes/mobile_viewer_nav.html" with contents_id="workspace-contents" viewer_id="workspace-viewer" viewer_ready=initial_viewer_url %}
+{% endblock mobile_bottom_nav %}
+
 {% block inner_content %}
 
 <section
     class="manual-workspace"
     data-chapter-workspace
-    data-active-pane="chapters"
+    data-mobile-viewer-pane="{% if initial_viewer_url %}viewer{% else %}contents{% endif %}"
 >
-    <!-- =====================================================
-    MOBILE WORKSPACE TABS
-    ====================================================== -->
-
-    <div
-        class="manual-workspace-tabs"
-        role="tablist"
-        aria-label="Manual workspace"
-    >
-        {% if show_app_sidebar %}
-        <button
-            type="button"
-            class="sidebar-mobile-toggle manual-workspace-navigation-toggle"
-            data-sidebar-open
-            aria-controls="app-sidebar"
-            aria-expanded="false"
-            aria-label="Open navigation"
-            title="Open navigation"
-        >
-            <i class="bi bi-list" aria-hidden="true"></i>
-        </button>
-        {% endif %}
-        <button
-            type="button"
-            class="manual-workspace-tab is-active"
-            role="tab"
-            aria-selected="true"
-            data-workspace-pane-button="chapters"
-        >
-            <i class="bi bi-list-ul" aria-hidden="true"></i>
-
-            <span> Contents </span>
-        </button>
-
-        <button
-            type="button"
-            class="manual-workspace-tab"
-            role="tab"
-            aria-selected="false"
-            data-workspace-pane-button="viewer"
-            {% if not initial_viewer_url %}disabled{% endif %}
-        >
-            <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-
-            <span> Viewer </span>
-        </button>
-    </div>
-
-    <!-- =====================================================
-    LEFT : CHAPTER NAVIGATOR
-    ====================================================== -->
-
-    <aside class="manual-workspace-sidebar" data-workspace-pane="chapters">
+    <aside id="workspace-contents" class="manual-workspace-sidebar" data-mobile-viewer-panel="contents" aria-label="챕터 목차">
         <!-- =================================================
         SIDEBAR HEADER
         ================================================== -->
@@ -398,7 +352,7 @@
     RIGHT : PDF VIEWER
     ====================================================== -->
 
-    <section class="manual-workspace-viewer" data-workspace-pane="viewer">
+    <section id="workspace-viewer" class="manual-workspace-viewer" data-mobile-viewer-panel="viewer">
         <!-- =================================================
         VIEWER BODY
         ================================================== -->

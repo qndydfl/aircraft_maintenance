@@ -32,20 +32,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const loading = workspace.querySelector("[data-chapter-viewer-loading]");
     const viewerEmpty = workspace.querySelector("[data-chapter-viewer-empty]");
 
-    const paneButtons = workspace.querySelectorAll(
-        "[data-workspace-pane-button]",
-    );
-
     const chapterLinks = workspace.querySelectorAll(
         "[data-chapter-viewer-link]",
     );
 
     const chapterGroupToggles = workspace.querySelectorAll(
         "[data-chapter-group-toggle]",
-    );
-
-    const viewerButton = workspace.querySelector(
-        '[data-workspace-pane-button="viewer"]',
     );
 
     const viewerChapter = workspace.querySelector("[data-viewer-chapter]");
@@ -263,21 +255,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    /* =================================================
-    Pane
-    ================================================= */
-
-    function setActivePane(pane) {
-        workspace.dataset.activePane = pane;
-
-        paneButtons.forEach(function (button) {
-            const isActive = button.dataset.workspacePaneButton === pane;
-
-            button.classList.toggle("is-active", isActive);
-
-            button.setAttribute("aria-selected", isActive ? "true" : "false");
-        });
-    }
+    const mobileViewerNav = window.initMobileViewerNav(workspace);
 
     function setChapterGroupExpanded(toggle, expanded) {
         const group = toggle ? toggle.closest("[data-chapter-group]") : null;
@@ -350,10 +328,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             viewerStatus.classList.remove("is-loading");
         }
-    }
-
-    function frameHasViewer() {
-        return frame && frame.dataset.hasViewer === "true";
     }
 
     /* =================================================
@@ -625,8 +599,7 @@ document.addEventListener("DOMContentLoaded", function () {
             activePageNumber = pageNumber;
             setActiveChapter(chapterId);
             updateWorkspaceUrl(chapterId, pageNumber);
-            if (viewerButton) viewerButton.disabled = false;
-            if (mobileQuery.matches) setActivePane("viewer");
+            mobileViewerNav.showViewer();
             return;
         }
         activePageNumber = pageNumber;
@@ -643,9 +616,7 @@ document.addEventListener("DOMContentLoaded", function () {
             window.location.origin,
         );
 
-        if (mobileQuery.matches) {
-            setActivePane("viewer");
-        }
+        mobileViewerNav.showViewer();
     }
 
     function createOutlineNode(node, chapterId) {
@@ -955,26 +926,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* =================================================
-           Pane Buttons
-        ================================================= */
-
-    paneButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            if (button.disabled) {
-                return;
-            }
-
-            const pane = button.dataset.workspacePaneButton;
-
-            if (!pane) {
-                return;
-            }
-
-            setActivePane(pane);
-        });
-    });
-
-    /* =================================================
            Chapter Click
         ================================================= */
 
@@ -1046,13 +997,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 frame.src = viewerUrl;
             }
 
-            if (viewerButton) {
-                viewerButton.disabled = false;
-            }
-
-            if (mobileQuery.matches) {
-                setActivePane("viewer");
-            }
+            mobileViewerNav.showViewer();
         });
     });
 
@@ -1196,37 +1141,5 @@ document.addEventListener("DOMContentLoaded", function () {
         if (initialChapterId) {
             setActiveChapter(initialChapterId);
         }
-    }
-
-    /* =================================================
-           Initial Mobile State
-        ================================================= */
-
-    if (mobileQuery.matches) {
-        if (frameHasViewer()) {
-            setActivePane("viewer");
-        } else {
-            setActivePane("chapters");
-        }
-    }
-
-    /* =================================================
-           Responsive
-        ================================================= */
-
-    function handleResponsiveChange(event) {
-        if (!event.matches) {
-            return;
-        }
-
-        if (frameHasViewer()) {
-            setActivePane("viewer");
-        } else {
-            setActivePane("chapters");
-        }
-    }
-
-    if (typeof mobileQuery.addEventListener === "function") {
-        mobileQuery.addEventListener("change", handleResponsiveChange);
     }
 });

@@ -1,0 +1,22 @@
+<nav class="mobile-bottom-nav mobile-viewer-nav" data-mobile-viewer-nav aria-label="뷰어 하단 메뉴">
+    <button type="button" class="mobile-nav-item{% if not viewer_ready %} active{% endif %}"
+        data-mobile-viewer-button="contents" aria-controls="{{ contents_id }}"
+        aria-pressed="{% if viewer_ready %}false{% else %}true{% endif %}">
+        <i class="bi bi-list-ul mobile-nav-icon" aria-hidden="true"></i>
+        <span class="mobile-nav-text">Contents</span>
+    </button>
+    <button type="button" class="mobile-nav-item{% if viewer_ready %} active{% endif %}"
+        data-mobile-viewer-button="viewer" aria-controls="{{ viewer_id }}"
+        aria-pressed="{% if viewer_ready %}true{% else %}false{% endif %}"{% if not viewer_ready %} disabled{% endif %}>
+        <i class="bi bi-file-earmark-pdf mobile-nav-icon" aria-hidden="true"></i>
+        <span class="mobile-nav-text">Viewer</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-mobile-viewer-menu-toggle
+        aria-controls="mobile-viewer-menu" aria-expanded="false">
+        <i class="bi bi-grid mobile-nav-icon" aria-hidden="true"></i>
+        <span class="mobile-nav-text">메뉴</span>
+    </button>
+    <div class="mobile-viewer-menu" id="mobile-viewer-menu" data-mobile-viewer-menu hidden>
+        {% include "includes/mobile_nav_links.html" %}
+    </div>
+</nav>
