@@ -12,23 +12,33 @@
         </select>
     </div>
     <div class="manual-search-primary-type">
-        <label for="{{ search_route }}-manual-type">매뉴얼</label>
-        <select id="{{ search_route }}-manual-type" name="manual_type"
-            class="form-select" data-search-manual disabled>
-            <option value="">전체 매뉴얼</option>
-            {% if search_route == "manual_search" and sidebar_common_groups %}
-            <option value="COMMON" data-aircraft="">공통 매뉴얼</option>
-            {% endif %}
-            {% for tree in sidebar_search_trees %}
-                {% if tree.route == search_route %}
-                    {% for aircraft in tree.aircrafts %}
-                        {% for manual in aircraft.manuals %}
-                        <option value="{{ manual.value }}" data-aircraft="{{ aircraft.id }}">{{ manual.label }}</option>
-                        {% endfor %}
-                    {% endfor %}
+        <span class="search-manual-label" id="{{ search_route }}-manual-label">매뉴얼</span>
+        <details id="{{ search_route }}-manual-type" class="search-manual-picker" data-search-manual>
+            <summary class="form-select" aria-labelledby="{{ search_route }}-manual-label {{ search_route }}-manual-summary">
+                <span id="{{ search_route }}-manual-summary" data-search-manual-summary>전체 매뉴얼</span>
+            </summary>
+            <div class="search-manual-options" role="group" aria-labelledby="{{ search_route }}-manual-label">
+                <p class="search-manual-hint" data-search-manual-hint></p>
+                {% if search_route == "manual_search" and sidebar_common_groups %}
+                <label class="search-manual-option" data-aircraft="" hidden>
+                    <input type="checkbox" name="manual_type" value="COMMON" disabled>
+                    <span>공통 매뉴얼</span>
+                </label>
                 {% endif %}
-            {% endfor %}
-        </select>
+                {% for tree in sidebar_search_trees %}
+                    {% if tree.route == search_route %}
+                        {% for aircraft in tree.aircrafts %}
+                            {% for manual in aircraft.manuals %}
+                            <label class="search-manual-option" data-aircraft="{{ aircraft.id }}" hidden>
+                                <input type="checkbox" name="manual_type" value="{{ manual.value }}" disabled>
+                                <span>{{ manual.label }}</span>
+                            </label>
+                            {% endfor %}
+                        {% endfor %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </details>
     </div>
 </div>
 
@@ -41,7 +51,7 @@
             검색어 입력
             {% if not home_layout %}
                 {% if search_route == "dispatch_search" %}
-                    {% if selected_dispatch_manual_type %}<span class="search-desktop-scope"> · {{ selected_dispatch_manual_type }}</span>
+                    {% if selected_dispatch_manual_types %}<span class="search-desktop-scope"> · {{ selected_dispatch_manual_types|join:", " }}</span>
                     {% elif search_type == "message" %}<span class="search-desktop-scope"> · Message</span>
                     {% elif search_type == "fault" %}<span class="search-desktop-scope"> · Fault Code</span>{% endif %}
                 {% elif selected_manual_types %}

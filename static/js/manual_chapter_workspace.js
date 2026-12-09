@@ -545,13 +545,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         collapseOutlineBranches(container);
         expandActiveOutlinePath(activeButton);
-
-        if (activeButton) {
-            activeButton.scrollIntoView({
-                block: "nearest",
-                behavior: "auto",
-            });
-        }
     }
 
     function buildOutlineTree(outline) {

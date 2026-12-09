@@ -532,7 +532,7 @@ class ManualPackageFileTests(TestCase):
         self.assertContains(response, 'data-home-date="kst"', count=1)
         self.assertContains(response, "<span>Daily workspace</span>", html=True)
         self.assertContains(response, 'class="home-section-action">Manual Library</a>')
-        self.assertContains(response, "manual_search_select.css?v=20261205-c12")
+        self.assertContains(response, "manual_search_select.css?v=20261210-multi")
         self.assertContains(response, 'class="search-query-row"')
         self.assertContains(response, "B737")
         self.assertContains(response, "AMM")
@@ -546,7 +546,7 @@ class ManualPackageFileTests(TestCase):
         self.assertContains(response, 'id="manual_search-manual-type"')
         self.assertContains(response, "data-search-manual")
         self.assertContains(
-            response, f'<option value="{self.aircraft.pk}:AMM" data-aircraft="{self.aircraft.pk}">AMM</option>'
+            response, f'type="checkbox" name="manual_type" value="{self.aircraft.pk}:AMM"'
         )
         self.assertContains(response, 'class="home-aircraft-list"')
         self.assertContains(response, 'class="home-aircraft-row"')
@@ -1524,9 +1524,7 @@ class ManualSearchContentPageTests(TestCase):
         self.assertEqual(selected.context["selected_aircraft"], str(pk))
         self.assertIn(f"{pk}:MEL", selected.context["selected_manual_type_values"])
         self.assertContains(selected, '<span class="search-desktop-scope"> · MEL</span>')
-        self.assertContains(
-            selected, f'<option value="{pk}:MEL" data-aircraft="{pk}">MEL</option>'
-        )
+        self.assertContains(selected, f'type="checkbox" name="manual_type" value="{pk}:MEL"')
         self.assertContains(
             selected, f'class="sidebar-tree-link active" data-search-manual-link="{pk}:MEL"'
         )
@@ -1593,8 +1591,8 @@ class ManualSearchContentPageTests(TestCase):
         self.assertContains(response, 'id="manual-search-guide"')
         self.assertContains(response, "매뉴얼 본문에서 검색어를 찾습니다.")
         self.assertContains(response, "manual_search.css?v=20261205-typography1")
-        self.assertContains(response, "manual_search_select.css?v=20261205-c12")
-        self.assertContains(response, "manual_search.js?v=12")
+        self.assertContains(response, "manual_search_select.css?v=20261210-multi")
+        self.assertContains(response, "manual_search.js?v=13")
 
     def test_manual_search_accepts_multiple_manual_types(self):
         cdl = ManualFile.objects.create(
@@ -1612,7 +1610,7 @@ class ManualSearchContentPageTests(TestCase):
             reverse("manual_search"),
             {
                 "aircraft": self.aircraft.pk,
-                "manual_type": ["MEL", "CDL"],
+                "manual_type": [f"{self.aircraft.pk}:MEL", f"{self.aircraft.pk}:CDL"],
                 "q": "nav gnss * rejected by*",
             },
         )
@@ -1624,6 +1622,11 @@ class ManualSearchContentPageTests(TestCase):
             {"MEL", "CDL"},
         )
         self.assertEqual(response.context["selected_manual_types"], ["MEL", "CDL"])
+        for code in ("MEL", "CDL"):
+            value = f"{self.aircraft.pk}:{code}"
+            self.assertContains(response, f'type="checkbox" name="manual_type" value="{value}"')
+            self.assertContains(response, f'<input type="hidden" name="manual_type" value="{value}">')
+            self.assertContains(response, f'class="sidebar-tree-link active" data-search-manual-link="{value}"')
 
     def test_all_aircraft_options_show_manual_counts_and_filter_by_aircraft(self):
         other_aircraft = Aircraft.objects.create(name="B737", maker="BOEING")
@@ -2030,6 +2033,7 @@ class ManualPackageViewerMatchCountTests(TestCase):
         )
 
         self.assertTrue(response.context["matching_chapters"])
+        self.assertContains(response, 'class="manual-workspace-chapter-entry"')
         for item in response.context["matching_chapters"]:
             self.assertTrue(item.get("pk"))
             self.assertIsNotNone(item.get("pk"))
@@ -2044,6 +2048,7 @@ class ManualPackageViewerMatchCountTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.context["chapter_bookmarks"])
+        self.assertContains(response, 'class="manual-workspace-chapter-entry"')
 
     def test_chapter_list_keeps_zero_section_inside_ipc_group(self):
         self.package.manual_type = "IPC"

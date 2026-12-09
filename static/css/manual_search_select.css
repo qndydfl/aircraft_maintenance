@@ -27,7 +27,7 @@
     min-width: 0;
 }
 
-.home-search-selects label {
+.home-search-selects :is(.manual-search-primary-aircraft > label, .search-manual-label) {
     margin-bottom: 0.2rem;
     color: var(--home-muted);
     font-size: var(--font-size-label);
@@ -41,7 +41,7 @@
 }
 
 @media (min-width: 48.0625rem) {
-    .manual-search-form :is(.manual-search-primary-aircraft, .manual-search-primary-type) label {
+    .manual-search-form :is(.manual-search-primary-aircraft > label, .search-manual-label) {
         color: #64748b;
         font-size: var(--font-size-label);
         font-weight: 850;
@@ -49,7 +49,7 @@
         text-transform: uppercase;
     }
 
-    .manual-search-form :is(.manual-search-primary-aircraft, .manual-search-primary-type) select {
+    .manual-search-form :is(.manual-search-primary-aircraft select, .search-manual-picker > summary) {
         min-width: 0;
         height: 2rem;
         padding-block: 0.15rem;
@@ -66,7 +66,8 @@
     font-weight: var(--search-select-font-weight);
 }
 
-:is(.home-section-search, .manual-search-form) .form-select:has(option:checked:not([value=""]):not([value="all"])) {
+:is(.home-section-search, .manual-search-form) .form-select:has(option:checked:not([value=""]):not([value="all"])),
+.search-manual-picker.has-selection > summary.form-select {
     background-color: #dbeafe;
     border-color: #60a5fa;
 }
@@ -78,6 +79,75 @@
 
 :is(.home-section-search, .manual-search-form) .form-select option {
     font-weight: var(--search-option-font-weight);
+}
+
+/* 개별 매뉴얼을 터치하거나 체크해 선택하는 펼침 목록 */
+.search-manual-picker {
+    position: relative;
+    min-width: 0;
+}
+
+.search-manual-picker > summary {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+}
+
+.search-manual-picker > summary::-webkit-details-marker {
+    display: none;
+}
+
+.search-manual-picker > summary span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.search-manual-options {
+    position: absolute;
+    z-index: 20;
+    inset: calc(100% + 0.25rem) 0 auto auto;
+    width: max(100%, min(14rem, calc(100vw - 2rem)));
+    max-height: min(16rem, 40vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.3rem;
+    background: #fff;
+    border: 1px solid #93b4ea;
+    border-radius: 0.65rem;
+    box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.15);
+}
+
+.search-manual-hint {
+    margin: 0;
+    padding: 0.35rem 0.5rem;
+    color: #475569;
+    font-size: var(--font-size-compact);
+}
+
+.search-manual-option:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.5rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.4rem;
+    font-size: var(--font-size-control);
+    font-weight: var(--search-option-font-weight);
+    cursor: pointer;
+}
+
+.search-manual-option:focus-within,
+.search-manual-option:has(:checked) {
+    color: #1e40af;
+    background: #dbeafe;
+}
+
+.search-manual-option input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #1e40af;
 }
 
 /* 4. 검색어 입력과 Search 버튼 */
@@ -158,13 +228,13 @@
         grid-column: auto;
     }
 
-    :is(.home-search-selects, .search-aircraft-controls) > div label {
+    :is(.home-search-selects, .search-aircraft-controls) :is(.manual-search-primary-aircraft > label, .search-manual-label) {
         margin-bottom: 0.2rem;
         font-size: var(--font-size-xs);
         line-height: 1.2;
     }
 
-    :is(.home-search-selects, .search-aircraft-controls) > div select {
+    :is(.home-search-selects, .search-aircraft-controls) :is(.manual-search-primary-aircraft select, .search-manual-picker > summary) {
         width: 100%;
         min-width: 0;
         height: 2.375rem;
@@ -201,5 +271,13 @@
 
     .search-query-row > button {
         padding-inline: 0.55rem;
+    }
+
+    .search-manual-hint {
+        font-size: var(--font-size-control);
+    }
+
+    .search-manual-option:has(> input[type="checkbox"]) {
+        font-size: var(--font-size-xs);
     }
 }

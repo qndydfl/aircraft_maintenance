@@ -37,7 +37,7 @@ class DispatchSearchViewTests(TestCase):
 
     def test_dispatch_search_modes_are_available_from_sidebar(self):
         response = self.client.get(self.url, {"search_type": "fault"})
-        self.assertContains(response, "manual_search_select.css?v=20261205-c12")
+        self.assertContains(response, "manual_search_select.css?v=20261210-multi")
         self.assertContains(response, 'id="dispatch_search-manual-type"')
         self.assertContains(response, "data-search-manual")
         self.assertContains(response, 'id="dispatch-search-guide"')
@@ -66,9 +66,7 @@ class DispatchSearchViewTests(TestCase):
         self.assertContains(
             response, f'{self.url}?aircraft={pk}&amp;manual_type=CDL#dispatch-search-query'
         )
-        self.assertContains(
-            response, f'<option value="CDL" data-aircraft="{pk}">CDL</option>'
-        )
+        self.assertContains(response, 'type="checkbox" name="manual_type" value="CDL"')
 
         selected = self.client.get(
             self.url, {"aircraft": pk, "manual_type": "CDL", "q": "HYD PRESS LOW"}
@@ -79,6 +77,29 @@ class DispatchSearchViewTests(TestCase):
         )
         self.assertEqual(selected.context["cdl_page_data"]["total"], 1)
         self.assertEqual(selected.context["mel_page_data"]["total"], 0)
+
+    def test_dispatch_search_accepts_multiple_manual_types(self):
+        for code in ("MEL", "CDL"):
+            manual = ManualFile.objects.create(
+                aircraft=self.aircraft, manual_type=code, file=f"manuals/{code}.pdf"
+            )
+            ManualFilePDFPage.objects.create(
+                manual_file=manual, page_number=1, text="HYD PRESS LOW"
+            )
+
+        response = self.client.get(
+            self.url,
+            {
+                "aircraft": self.aircraft.pk,
+                "manual_type": ["MEL", "CDL", "BOGUS", "MEL"],
+                "q": "HYD PRESS LOW",
+            },
+        )
+        self.assertEqual(response.context["selected_dispatch_manual_types"], ["MEL", "CDL"])
+        for code in ("MEL", "CDL"):
+            self.assertEqual(response.context[f"{code.lower()}_page_data"]["total"], 1)
+            self.assertContains(response, f'<input type="hidden" name="manual_type" value="{code}">', count=1)
+            self.assertContains(response, f'class="sidebar-tree-link active" data-search-manual-link="{code}"')
 
     def test_message_search_is_exact_without_wildcards_for_mel_rows(self):
         MelDispatchItem.objects.create(

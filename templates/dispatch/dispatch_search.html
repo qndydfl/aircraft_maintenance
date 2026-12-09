@@ -9,11 +9,11 @@ dispatch-search-page manual-search-page
 {% block css %}
 <link rel="stylesheet" href="{% static 'css/manual_search.css' %}?v=20261205-typography1">
 <link rel="stylesheet" href="{% static 'css/dispatch.css' %}?v=20261205-typography1">
-<link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=20261205-c12">
+<link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=20261210-multi">
 {% endblock css %}
 
 {% block js %}
-<script defer src="{% static 'js/manual_search.js' %}?v=12"></script>
+<script defer src="{% static 'js/manual_search.js' %}?v=13"></script>
 {% endblock js %}
 
 {% block navbar_content %}
@@ -56,8 +56,10 @@ dispatch-search-page manual-search-page
         data-search-route="dispatch_search"
         data-loading-title="Searching Dispatch"
         data-loading-message="Finding MEL / FIM / AMM references...">
-        {% if selected_dispatch_manual_type %}
-        <input type="hidden" name="manual_type" value="{{ selected_dispatch_manual_type }}">
+        {% if selected_dispatch_manual_types %}
+        {% for value in selected_dispatch_manual_types %}
+        <input type="hidden" name="manual_type" value="{{ value }}">
+        {% endfor %}
         {% elif search_type == "message" or search_type == "fault" %}
         <input type="hidden" name="search_type" value="{{ search_type }}">
         {% endif %}

@@ -1070,9 +1070,14 @@ class DispatchSearchView(LoginRequiredMixin, TemplateView):
         aircraft_id = self.request.GET.get("aircraft", "").strip()
         query = self.request.GET.get("q", "").strip()
         search_type = self.request.GET.get("search_type", "all").strip().lower()
-        manual_type = self.request.GET.get("manual_type", "").strip().upper()
-        if manual_type not in DISPATCH_MANUAL_SOURCES:
-            manual_type = ""
+        requested_manual_types = (
+            code.strip().upper()
+            for value in self.request.GET.getlist("manual_type")
+            for code in value.split(",")
+        )
+        manual_types = list(dict.fromkeys(
+            code for code in requested_manual_types if code in DISPATCH_MANUAL_SOURCES
+        ))
 
         if search_type in ["keyword", "all", "전체"]:
             search_type = "all"
@@ -1087,7 +1092,7 @@ class DispatchSearchView(LoginRequiredMixin, TemplateView):
         context["query"] = query
         context["manual_pdf_query"] = self.build_manual_pdf_query(query)
         context["search_type"] = search_type
-        context["selected_dispatch_manual_type"] = manual_type
+        context["selected_dispatch_manual_types"] = manual_types
         context["message_mode"] = search_type == "message"
 
         context["saved_dispatch_results"] = []
@@ -1116,8 +1121,8 @@ class DispatchSearchView(LoginRequiredMixin, TemplateView):
         if aircraft_id and not aircraft_qs.exists():
             return context
 
-        if manual_type:
-            self.populate_manual_results(context, aircraft_qs, (manual_type,))
+        if manual_types:
+            self.populate_manual_results(context, aircraft_qs, manual_types)
             return context
 
         search_value, match_mode = parse_search_query(query)

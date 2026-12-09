@@ -6,7 +6,7 @@
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
 />
-<link rel="stylesheet" href="{% static 'css/list.css' %}?v=20261209-bottom-nav" />
+<link rel="stylesheet" href="{% static 'css/list.css' %}?v=20261210-compact-chapters" />
 <link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=1" />
 {% endblock css %} 
 
@@ -14,7 +14,7 @@
 <script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=1"></script>
 <script
     defer
-    src="{% static 'js/manual_chapter_workspace.js' %}?v=20261209-bottom-nav"
+    src="{% static 'js/manual_chapter_workspace.js' %}?v=20261210-sticky-chapter-all"
 ></script>
 {% endblock js %}
 
@@ -175,69 +175,73 @@
 
                 <div class="manual-workspace-chapter-group-items" hidden>
                     {% for chapter in entry.items %}
-                    <a
-                        href="{{ chapter.viewer_url }}"
-                        class="manual-workspace-chapter{% if initial_chapter and chapter.pk == initial_chapter.pk %} is-active{% endif %}"
-                        data-chapter-viewer-link
-                        data-chapter-id="{{ chapter.pk }}"
-                        data-chapter-task="{{ chapter.chapter__task }}"
-                        data-first-match-page="{{ chapter.first_page }}"
-                        data-match-count="{{ chapter.match_count }}"
-                        data-loading="false"
-                    >
-                        <span class="manual-workspace-chapter-main">
-                            <strong>
-                                {{ chapter.chapter__title|default:chapter.chapter__task }}
-                            </strong>
-                        </span>
+                    <div class="manual-workspace-chapter-entry">
+                        <a
+                            href="{{ chapter.viewer_url }}"
+                            class="manual-workspace-chapter{% if initial_chapter and chapter.pk == initial_chapter.pk %} is-active{% endif %}"
+                            data-chapter-viewer-link
+                            data-chapter-id="{{ chapter.pk }}"
+                            data-chapter-task="{{ chapter.chapter__task }}"
+                            data-first-match-page="{{ chapter.first_page }}"
+                            data-match-count="{{ chapter.match_count }}"
+                            data-loading="false"
+                        >
+                            <span class="manual-workspace-chapter-main">
+                                <strong>
+                                    {{ chapter.chapter__title|default:chapter.chapter__task }}
+                                </strong>
+                            </span>
 
-                        <span class="manual-workspace-chapter-tail">
-                            <span
-                                class="manual-workspace-match-count"
-                                title="{{ chapter.match_count }} matching pages"
-                                >{{ chapter.match_count }}</span
-                            >
-                            <span
-                                class="manual-workspace-arrow"
-                                aria-hidden="true"
-                                >›</span
-                            >
-                        </span>
-                    </a>
+                            <span class="manual-workspace-chapter-tail">
+                                <span
+                                    class="manual-workspace-match-count"
+                                    title="{{ chapter.match_count }} matching pages"
+                                    >{{ chapter.match_count }}</span
+                                >
+                                <span
+                                    class="manual-workspace-arrow"
+                                    aria-hidden="true"
+                                    >›</span
+                                >
+                            </span>
+                        </a>
+                    </div>
                     {% endfor %}
                 </div>
             </div>
             {% elif entry.item.pk %}
-            <a
-                href="{{ entry.item.viewer_url }}"
-                class="manual-workspace-chapter{% if initial_chapter and entry.item.pk == initial_chapter.pk %} is-active{% endif %}"
-                data-chapter-viewer-link
-                data-chapter-id="{{ entry.item.pk }}"
-                data-chapter-task="{{ entry.item.chapter__task }}"
-                data-first-match-page="{{ entry.item.first_page }}"
-                data-match-count="{{ entry.item.match_count }}"
-                data-loading="false"
-            >
-                <span class="manual-workspace-chapter-main">
-                    <strong>
-                        {{ entry.item.chapter__task }} {% if entry.item.chapter__subtask %}<span>
-                            / {{ entry.item.chapter__subtask }} </span
-                        >{% endif %}
-                    </strong>
-                    <small
-                        >{{ entry.item.chapter__title|default:"No title" }}
-                    </small
-                    >
-                </span>
-                <span class="manual-workspace-chapter-tail">
-                    <span class="manual-workspace-match-count"
-                        >{{ entry.item.match_count }}</span
-                    >
-                    <span class="manual-workspace-arrow" aria-hidden="true"
-                        >›</span
-                    >
-                </span>
-            </a>
+            <div class="manual-workspace-chapter-entry">
+                <a
+                    href="{{ entry.item.viewer_url }}"
+                    class="manual-workspace-chapter{% if initial_chapter and entry.item.pk == initial_chapter.pk %} is-active{% endif %}"
+                    data-chapter-viewer-link
+                    data-chapter-id="{{ entry.item.pk }}"
+                    data-chapter-task="{{ entry.item.chapter__task }}"
+                    data-first-match-page="{{ entry.item.first_page }}"
+                    data-match-count="{{ entry.item.match_count }}"
+                    data-loading="false"
+                >
+                    <span class="manual-workspace-chapter-main">
+                        <strong>
+                            {{ entry.item.chapter__task }} {% if entry.item.chapter__subtask %}<span>
+                                / {{ entry.item.chapter__subtask }} </span
+                            >{% endif %}
+                        </strong>
+                        <small
+                            >{{ entry.item.chapter__title|default:"No title" }}
+                        </small
+                        >
+                    </span>
+                    <span class="manual-workspace-chapter-tail">
+                        <span class="manual-workspace-match-count"
+                            >{{ entry.item.match_count }}</span
+                        >
+                        <span class="manual-workspace-arrow" aria-hidden="true"
+                            >›</span
+                        >
+                    </span>
+                </a>
+            </div>
             {% endif %} {% empty %}
             <div class="manual-workspace-empty">
                 <i class="bi bi-search" aria-hidden="true"></i>
@@ -278,22 +282,24 @@
                 <div class="manual-workspace-chapter-group-items" hidden>
                     {% for chapter in entry.items %}
 
-                    <a
-                        href="{{ chapter.viewer_url }}"
-                        class="manual-workspace-chapter {% if initial_chapter and chapter.pk == initial_chapter.pk %} is-active {% endif %}"
-                        data-chapter-viewer-link
-                        data-chapter-id="{{ chapter.pk }}"
-                        data-chapter-task="{{ chapter.task }}"
-                        data-loading="false"
-                    >
-                        <span class="manual-workspace-chapter-main">
-                            <strong> {{ chapter.title|default:chapter.task }} </strong>
-                        </span>
+                    <div class="manual-workspace-chapter-entry">
+                        <a
+                            href="{{ chapter.viewer_url }}"
+                            class="manual-workspace-chapter {% if initial_chapter and chapter.pk == initial_chapter.pk %} is-active {% endif %}"
+                            data-chapter-viewer-link
+                            data-chapter-id="{{ chapter.pk }}"
+                            data-chapter-task="{{ chapter.task }}"
+                            data-loading="false"
+                        >
+                            <span class="manual-workspace-chapter-main">
+                                <strong> {{ chapter.title|default:chapter.task }} </strong>
+                            </span>
 
-                        <span class="manual-workspace-open" aria-hidden="true">
-                            ›
-                        </span>
-                    </a>
+                            <span class="manual-workspace-open" aria-hidden="true">
+                                ›
+                            </span>
+                        </a>
+                    </div>
 
                     {% endfor %}
                 </div>
@@ -301,26 +307,28 @@
 
             {% else %} {% with chapter=entry.item %} {% if chapter.pk %}
 
-            <a
-                href="{{ chapter.viewer_url }}"
-                class="manual-workspace-chapter {% if initial_chapter and chapter.pk == initial_chapter.pk %} is-active {% endif %}"
-                data-chapter-viewer-link
-                data-chapter-id="{{ chapter.pk }}"
-                data-chapter-task="{{ chapter.task }}"
-                data-loading="false"
-            >
-                <span class="manual-workspace-chapter-main">
-                    <strong> {{ chapter.task }} </strong>
+            <div class="manual-workspace-chapter-entry">
+                <a
+                    href="{{ chapter.viewer_url }}"
+                    class="manual-workspace-chapter {% if initial_chapter and chapter.pk == initial_chapter.pk %} is-active {% endif %}"
+                    data-chapter-viewer-link
+                    data-chapter-id="{{ chapter.pk }}"
+                    data-chapter-task="{{ chapter.task }}"
+                    data-loading="false"
+                >
+                    <span class="manual-workspace-chapter-main">
+                        <strong> {{ chapter.task }} </strong>
 
-                    {% if chapter.title %}
-                    <small> {{ chapter.title }} </small>
-                    {% endif %}
-                </span>
+                        {% if chapter.title %}
+                        <small> {{ chapter.title }} </small>
+                        {% endif %}
+                    </span>
 
-                <span class="manual-workspace-open" aria-hidden="true">
-                    ›
-                </span>
-            </a>
+                    <span class="manual-workspace-open" aria-hidden="true">
+                        ›
+                    </span>
+                </a>
+            </div>
 
             {% endif %} {% endwith %} {% endif %} {% endfor %} {% endif %}
         </div>

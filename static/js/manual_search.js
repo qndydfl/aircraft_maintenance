@@ -7,9 +7,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const scope = form.querySelector("[data-mobile-search-scope]");
     if (!aircraft || !manual || !scope) return;
 
-    const storedManuals = form.querySelectorAll('input[name="manual_type"]');
-    const initialManual = storedManuals[0]?.value || "";
-    const options = Array.from(manual.options);
+    const storedManuals = form.querySelectorAll('input[type="hidden"][name="manual_type"]');
+    const initialManuals = new Set(Array.from(storedManuals, (field) => field.value));
+    const pickerSummary = manual.querySelector("summary");
+    const summaryText = manual.querySelector("[data-search-manual-summary]");
+    const hint = manual.querySelector("[data-search-manual-hint]");
+    const options = Array.from(manual.querySelectorAll(".search-manual-option"), (label) => ({
+        label,
+        field: label.querySelector('input[type="checkbox"]'),
+        text: label.querySelector("span").textContent.trim(),
+    }));
     const mode = form.querySelector('input[type="hidden"][name="search_type"]');
     const tree = form.dataset.searchRoute
         ? document.querySelector(`[data-search-tree="${form.dataset.searchRoute}"]`)
@@ -36,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    function syncSidebar(closeOtherAircraft) {
+    function syncSidebar(selectedManuals, closeOtherAircraft) {
         if (!tree) return;
 
         const hasMode = mode && !mode.disabled;
@@ -49,49 +56,71 @@ document.addEventListener("DOMContentLoaded", function () {
             } else if (closeOtherAircraft) {
                 branch.open = false;
             }
-            markCurrent(branch.querySelector("[data-search-aircraft-all]"), selected && !manual.value && !hasMode);
+            markCurrent(branch.querySelector("[data-search-aircraft-all]"), selected && !selectedManuals.size && !hasMode);
             branch.querySelectorAll("[data-search-manual-link]").forEach((link) => {
-                markCurrent(link, selected && link.dataset.searchManualLink === manual.value);
+                markCurrent(link, selected && selectedManuals.has(link.dataset.searchManualLink));
             });
         });
-        markCurrent(tree.querySelector("[data-search-all]"), !aircraft.value && !manual.value && !hasMode);
-        markCurrent(tree.querySelector("[data-search-common]"), !aircraft.value && manual.value === "COMMON");
+        markCurrent(tree.querySelector("[data-search-all]"), !aircraft.value && !selectedManuals.size && !hasMode);
+        markCurrent(tree.querySelector("[data-search-common]"), !aircraft.value && selectedManuals.has("COMMON"));
         tree.querySelectorAll("[data-search-mode-link]").forEach((link) => {
             markCurrent(link, Boolean(hasMode && link.dataset.searchModeLink === mode.value));
         });
     }
 
     function updateScope(closeOtherAircraft = false) {
+        const selectedOptions = options.filter(({ field }) => !field.disabled && field.checked);
+        const selectedManuals = new Set(selectedOptions.map(({ field }) => field.value));
         const labels = [];
         if (aircraft.value) labels.push(aircraft.selectedOptions[0].textContent.trim());
-        if (manual.value) labels.push(manual.selectedOptions[0].textContent.trim());
+        if (selectedOptions.length) labels.push(selectedOptions.map(({ text }) => text).join(", "));
         if (mode) {
-            mode.disabled = Boolean(manual.value);
+            mode.disabled = selectedManuals.size > 0;
             if (!mode.disabled) {
                 labels.push(mode.value === "fault" ? "Fault Code" : "Message");
             }
         }
+        summaryText.textContent = selectedOptions.length > 1
+            ? `${selectedOptions.length}개 선택`
+            : selectedOptions[0]?.text || "전체 매뉴얼";
+        manual.classList.toggle("has-selection", selectedManuals.size > 0);
         scope.textContent = labels.join(" · ");
-        syncSidebar(closeOtherAircraft);
+        syncSidebar(selectedManuals, closeOtherAircraft);
     }
 
-    function updateOptions(value, closeOtherAircraft = false) {
-        manual.replaceChildren(...options.filter(
-            (option) => !option.value || option.dataset.aircraft === aircraft.value
-        ));
-        manual.value = Array.from(manual.options).some((option) => option.value === value)
-            ? value : "";
+    function updateOptions(values, closeOtherAircraft = false) {
+        let hasOptions = false;
+        for (const { label, field } of options) {
+            const available = label.dataset.aircraft === aircraft.value;
+            label.hidden = !available;
+            field.disabled = !available;
+            field.checked = available && values.has(field.value);
+            hasOptions ||= available;
+        }
+        hint.textContent = hasOptions
+            ? "여러 매뉴얼을 선택할 수 있습니다."
+            : aircraft.value
+                ? "선택할 수 있는 매뉴얼이 없습니다."
+                : "기종을 선택하면 매뉴얼 목록이 표시됩니다.";
         updateScope(closeOtherAircraft);
     }
 
     aircraft.addEventListener("change", function () {
-        updateOptions("", true);
+        manual.open = false;
+        updateOptions(new Set(), true);
     });
     manual.addEventListener("change", () => updateScope());
+    document.addEventListener("click", (event) => {
+        if (manual.open && !manual.contains(event.target)) manual.open = false;
+    });
+    manual.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !manual.open) return;
+        manual.open = false;
+        pickerSummary.focus();
+    });
     storedManuals.forEach((field) => { field.disabled = true; });
-    manual.disabled = false;
     updateAircraftLabels();
-    updateOptions(initialManual);
+    updateOptions(initialManuals);
     phoneViewport.addEventListener("change", () => {
         updateAircraftLabels();
         updateScope();

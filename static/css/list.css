@@ -756,7 +756,7 @@ body.manual-workspace-resizing {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
-    padding: 0.4rem;
+    padding: 0 0.4rem 0.4rem;
     scrollbar-width: thin;
 }
 
@@ -919,7 +919,6 @@ body.manual-workspace-resizing {
 
 .manual-workspace-chapter-group {
     min-width: 0;
-    margin-bottom: 0.3rem;
 }
 
 .manual-workspace-chapter-group-header {
@@ -1023,6 +1022,17 @@ body.manual-workspace-resizing {
     display: none;
 }
 
+/* Keep the active chapter title at the top until its own outline scrolls past. */
+.manual-workspace-chapter-entry {
+    display: flow-root;
+}
+
+.manual-workspace-chapter-entry > .manual-workspace-chapter.is-active {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
 .manual-workspace-chapter {
     position: relative;
     display: grid;
@@ -1030,7 +1040,6 @@ body.manual-workspace-resizing {
     align-items: center;
     gap: 0.55rem;
     min-height: 3.65rem;
-    margin-bottom: 0.25rem;
     padding: 0.55rem 0.6rem;
     color: #334155;
     text-decoration: none;
@@ -1056,6 +1065,10 @@ body.manual-workspace-resizing {
     background: #ffffff;
     border-color: rgba(13, 110, 253, 0.28);
     box-shadow: 0 0.35rem 0.8rem rgba(15, 23, 42, 0.06);
+}
+
+.manual-workspace-chapter:has(+ .manual-workspace-subchapters:not([hidden])) {
+    margin-bottom: 0.25rem;
 }
 
 .manual-workspace-subchapters {
@@ -1400,37 +1413,30 @@ button.manual-workspace-subchapter:focus-visible {
         min-height: 3.5rem;
     }
 
-    .manual-workspace-subchapter {
-        min-height: 2rem;
-    }
-
-    .manual-workspace-subchapter-title {
-        font-size: var(--font-size-xs);
+    .manual-workspace-result-summary {
+        display: none;
     }
 
     .manual-workspace-chapters {
+        overflow-x: hidden;
+    }
+
+    /* Keep chapter headers in the vertical list; only PDF bookmarks pan sideways. */
+    .manual-workspace-subchapters {
         overflow-x: auto;
-        overscroll-behavior-inline: contain;
-        -webkit-overflow-scrolling: touch;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
         scrollbar-width: thin;
     }
 
-    .manual-workspace-subchapters {
-        width: max-content;
-        min-width: calc(100% - 0.9rem);
-    }
-
-    .manual-workspace-subchapter-node,
-    .manual-workspace-subchapter-children,
     .manual-workspace-subchapter-row {
         width: max-content;
         min-width: 100%;
     }
 
     .manual-workspace-subchapter {
-        width: max-content;
-        min-width: calc(100% - 1.65rem);
-        flex: 0 0 auto;
+        min-height: 2rem;
+        flex: 1 0 auto;
     }
 
     .manual-workspace-subchapter-title {
