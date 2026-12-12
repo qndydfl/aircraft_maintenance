@@ -54,6 +54,7 @@ from .constants import (
     PDF_MANUAL_TYPES,
     ZIP_MANUAL_TYPES,
 )
+from .page_search import narrow_manual_search_candidates
 
 from django.contrib import messages
 from .services import (
@@ -2024,35 +2025,37 @@ class ManualSearchView(LoginRequiredMixin, TemplateView):
             if search_value:
                 text_regex = build_manual_text_regex(search_value, match_mode)
 
-                if match_mode == "contains":
-                    package_pages_qs = package_pages_qs.filter(
-                        text__icontains=search_value
+                prefilter = (
+                    search_value if match_mode == "contains"
+                    else get_manual_search_prefilter(search_value)
+                )
+                page_querysets = (
+                    package_pages_qs, file_pages_qs, common_pages_qs, other_pages_qs
+                )
+                # For a specific aircraft and its selected manuals, filtering
+                # by their IDs avoids the cost of global FTS candidate lookups.
+                use_fts = not (
+                    aircraft_id
+                    and (selected_manual_type_pairs or selected_legacy_manual_types)
+                )
+                if prefilter:
+                    if use_fts:
+                        page_querysets = narrow_manual_search_candidates(
+                            page_querysets, prefilter
+                        )
+                    page_querysets = tuple(
+                        pages.filter(text__icontains=prefilter) for pages in page_querysets
                     )
-                    file_pages_qs = file_pages_qs.filter(text__icontains=search_value)
-                    common_pages_qs = common_pages_qs.filter(
-                        text__icontains=search_value
+                if match_mode != "contains":
+                    page_querysets = tuple(
+                        pages.filter(text__iregex=text_regex) for pages in page_querysets
                     )
-                    other_pages_qs = other_pages_qs.filter(text__icontains=search_value)
-
-                else:
-                    prefilter = get_manual_search_prefilter(search_value)
-
-                    if prefilter:
-                        package_pages_qs = package_pages_qs.filter(
-                            text__icontains=prefilter
-                        )
-                        file_pages_qs = file_pages_qs.filter(text__icontains=prefilter)
-                        common_pages_qs = common_pages_qs.filter(
-                            text__icontains=prefilter
-                        )
-                        other_pages_qs = other_pages_qs.filter(
-                            text__icontains=prefilter
-                        )
-
-                    package_pages_qs = package_pages_qs.filter(text__iregex=text_regex)
-                    file_pages_qs = file_pages_qs.filter(text__iregex=text_regex)
-                    common_pages_qs = common_pages_qs.filter(text__iregex=text_regex)
-                    other_pages_qs = other_pages_qs.filter(text__iregex=text_regex)
+                (
+                    package_pages_qs,
+                    file_pages_qs,
+                    common_pages_qs,
+                    other_pages_qs,
+                ) = page_querysets
 
                 package_pages = summarize_group_content_pages(
                     package_pages_qs,

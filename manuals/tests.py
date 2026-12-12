@@ -6,9 +6,11 @@ from types import SimpleNamespace
 from unittest.mock import patch
 import zipfile
 
-from django.test import TestCase, override_settings
 from django.contrib import admin
 from django.contrib.auth import get_user_model
+from django.db import connection
+from django.test import TestCase, override_settings
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.exceptions import ValidationError
@@ -1593,6 +1595,74 @@ class ManualSearchContentPageTests(TestCase):
         self.assertContains(response, "manual_search.css?v=20261205-typography1")
         self.assertContains(response, "manual_search_select.css?v=20261210-multi")
         self.assertContains(response, "manual_search.js?v=13")
+
+    def test_indexed_search_preserves_results_for_exact_wildcard_and_short_queries(self):
+        cdl = ManualFile.objects.create(
+            aircraft=self.aircraft, manual_type="CDL", file="manuals/a350-cdl.pdf"
+        )
+        ManualFilePDFPage.objects.bulk_create([
+            ManualFilePDFPage(manual_file=cdl, page_number=2, text="NAV GNSS 1 REJECTED BY IRs"),
+            ManualFilePDFPage(manual_file=cdl, page_number=3, text="NAV GNSS 2 ACTIVE"),
+        ])
+        index = f"{ManualFilePDFPage._meta.db_table}_search_fts"
+        index_available = index in connection.introspection.table_names()
+
+        for query in ("nav gnss", "nav gnss * rejected by*", "34-50-06", "IR"):
+            with self.subTest(query=query):
+                params = {"q": query}
+                with override_settings(MANUAL_SEARCH_FTS_ENABLED=False):
+                    baseline = self.client.get(reverse("manual_search"), params)
+                with CaptureQueriesContext(connection) as captured:
+                    indexed = self.client.get(reverse("manual_search"), params)
+
+                with_fts = any(" MATCH " in sql["sql"] for sql in captured)
+                self.assertEqual(with_fts, index_available and query != "IR")
+                self.assertEqual(indexed.context["file_pages"], baseline.context["file_pages"])
+                self.assertEqual(indexed.context["result_match_count"], baseline.context["result_match_count"])
+
+    def test_search_with_aircraft_and_manual_filters_skips_global_fts(self):
+        cdl = ManualFile.objects.create(
+            aircraft=self.aircraft, manual_type="CDL", file="manuals/a350-cdl.pdf"
+        )
+        ManualFilePDFPage.objects.create(
+            manual_file=cdl, page_number=42, text="NAV GNSS 1 REJECTED BY IRs"
+        )
+        params = {
+            "aircraft": self.aircraft.pk,
+            "manual_type": [f"{self.aircraft.pk}:MEL", f"{self.aircraft.pk}:CDL"],
+            "q": "nav gnss * rejected by*",
+        }
+        with CaptureQueriesContext(connection) as captured:
+            response = self.client.get(reverse("manual_search"), params)
+        self.assertFalse(any("_search_fts" in sql["sql"] for sql in captured))
+        self.assertEqual(
+            {
+                group["manual"]: group["first_page"].page_number
+                for group in response.context["result_groups"]
+            },
+            {"MEL": 379, "CDL": 42},
+        )
+
+    def test_search_index_tracks_bulk_insert_update_and_delete(self):
+        index = f"{ManualFilePDFPage._meta.db_table}_search_fts"
+        if index not in connection.introspection.table_names():
+            self.skipTest("SQLite trigram FTS5 is not available.")
+
+        def indexed_ids(word):
+            quoted_index = connection.ops.quote_name(index)
+            with connection.cursor() as cursor:
+                cursor.execute(f"SELECT rowid FROM {quoted_index} WHERE {quoted_index} MATCH %s", [word])
+                return [row[0] for row in cursor.fetchall()]
+
+        (page,) = ManualFilePDFPage.objects.bulk_create([
+            ManualFilePDFPage(manual_file=self.manual, page_number=500, text="ORIGINALCODE")
+        ])
+        self.assertEqual(indexed_ids("ORIGINALCODE"), [page.pk])
+        ManualFilePDFPage.objects.filter(pk=page.pk).update(text="REPLACEMENTCODE")
+        self.assertEqual(indexed_ids("ORIGINALCODE"), [])
+        self.assertEqual(indexed_ids("REPLACEMENTCODE"), [page.pk])
+        self.manual.delete()
+        self.assertEqual(indexed_ids("REPLACEMENTCODE"), [])
 
     def test_manual_search_accepts_multiple_manual_types(self):
         cdl = ManualFile.objects.create(

@@ -21,6 +21,9 @@ ALLOWED_HOSTS = [
 ]
 USE_R2 = os.getenv("USE_R2", "False").lower() == "true"
 REINDEX_INLINE = os.getenv("DJANGO_REINDEX_INLINE", str(DEBUG)).lower() == "true"
+MANUAL_SEARCH_FTS_ENABLED = (
+    os.getenv("DJANGO_MANUAL_SEARCH_FTS_ENABLED", "true").lower() == "true"
+)
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
