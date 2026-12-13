@@ -1,4 +1,4 @@
-const CACHE_NAME = "manual-portal-static-v283";
+const CACHE_NAME = "manual-portal-static-v286";
 
 const STATIC_ASSETS = [
     "/static/manifest.webmanifest",

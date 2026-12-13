@@ -396,7 +396,7 @@ class ManualPackageFileTests(TestCase):
 
             self.assertEqual(response.status_code, 404)
 
-    def test_chapter_workspace_lists_files_by_folder(self):
+    def test_chapter_workspace_does_not_list_package_files(self):
         ManualPackageFile.objects.create(
             package=self.package,
             relative_path="ATA 21/Forms/inspection.xlsx",
@@ -409,12 +409,11 @@ class ManualPackageFileTests(TestCase):
             reverse("manual_chapter_list", args=[self.package.pk])
         )
 
-        self.assertContains(response, "Package files")
-        self.assertContains(response, "ATA 21")
-        self.assertContains(response, "Forms")
-        self.assertContains(response, "inspection.xlsx")
+        self.assertNotContains(response, "Package files")
+        self.assertNotContains(response, 'class="manual-package-files"')
+        self.assertNotContains(response, "inspection.xlsx")
         self.assertContains(response, 'id="app-sidebar"')
-        self.assertContains(response, "manual-workspace-navigation-toggle")
+        self.assertContains(response, "data-mobile-viewer-nav")
 
     def test_package_upload_form_supports_folder_selection(self):
         response = self.client.get(reverse("manual_package_create"))
@@ -1487,10 +1486,10 @@ class ManualFilePDFEndpointTests(TestCase):
         self.assertContains(response, 'data-mobile-viewer-button="viewer" aria-controls="pdf-viewer-panel"')
         self.assertContains(response, 'data-mobile-viewer-menu-toggle')
         self.assertContains(response, 'data-mobile-viewer-menu hidden')
-        self.assertContains(response, "mobile_viewer_nav.css?v=20261213-ios")
+        self.assertContains(response, "mobile_viewer_nav.css?v=")
         self.assertContains(response, 'id="mobile-prev-page"', count=1)
         self.assertContains(response, 'id="mobile-next-page"', count=1)
-        self.assertContains(response, "mobile_viewer_nav.js?v=1")
+        self.assertContains(response, "mobile_viewer_nav.js?v=20261213-menu-dock")
         self.assertNotContains(response, "data-mobile-contents-root")
         self.assertContains(
             response, '<span class="viewer-manual-type">MEL</span>', count=2
@@ -2279,7 +2278,7 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertEqual(len(ata_22_group["items"]), 3)
         self.assertContains(response, 'class="manual-workspace-chapter-group-header"')
         self.assertContains(response, "list.css?v=20261213-chapter-type")
-        self.assertContains(response, "manual_chapter_workspace.js?v=20261213-ipc-sticky")
+        self.assertContains(response, "manual_chapter_workspace.js?v=20261213-menu-dock")
 
     def test_chapter_list_keeps_non_ipc_hyphen_task_direct(self):
         response = self.client.get(
@@ -2407,7 +2406,7 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertTrue(response.context["embedded"])
         self.assertNotContains(response, "data-mobile-viewer-nav")
         self.assertNotContains(response, "data-mobile-viewer-panel")
-        self.assertContains(response, "mobile_viewer_nav.css?v=20261213-ios")
+        self.assertContains(response, "mobile_viewer_nav.css?v=")
         self.assertContains(response, 'id="mobile-prev-page"', count=1)
         self.assertContains(response, 'id="mobile-next-page"', count=1)
         self.assertContains(response, '<span id="mobile-page-current"> 25 </span>')

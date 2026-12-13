@@ -251,12 +251,14 @@ window.addEventListener("message", function (event) {
 
     const data = event.data || {};
 
-    if (
-        data.source !== "manual-chapter-workspace" ||
-        data.type !== "go-to-page"
-    ) {
+    if (data.source !== "manual-chapter-workspace") return;
+
+    if (data.type === "viewer-menu" && typeof data.open === "boolean") {
+        viewerPage.toggleAttribute("data-mobile-viewer-menu-open", data.open);
         return;
     }
+
+    if (data.type !== "go-to-page") return;
 
     let pageNumber = parseInt(data.pageNumber, 10);
     if (mergedChapters.length) {

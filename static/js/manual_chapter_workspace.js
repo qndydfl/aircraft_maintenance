@@ -255,7 +255,16 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    const mobileViewerNav = window.initMobileViewerNav(workspace);
+    function syncViewerMenu(open) {
+        frame?.contentWindow?.postMessage(
+            { source: "manual-chapter-workspace", type: "viewer-menu", open },
+            window.location.origin,
+        );
+    }
+
+    const mobileViewerNav = window.initMobileViewerNav(workspace, {
+        onMenuChange: syncViewerMenu,
+    });
 
     // IPC titles wrap at narrower widths, so stack the section below the actual header.
     const chapterGroupHeaders = workspace.querySelectorAll(
@@ -1025,6 +1034,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (frame) {
         frame.addEventListener("load", function () {
+            syncViewerMenu(workspace.hasAttribute("data-mobile-viewer-menu-open"));
             /*
              * iframe HTML 자체가 로드된 상태.
              *
@@ -1084,6 +1094,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (data.type === "load-error") mergedViewerReady = false;
 
         if (data.type === "viewer-ready") {
+            syncViewerMenu(workspace.hasAttribute("data-mobile-viewer-menu-open"));
             hideFrameLoading();
             return;
         }

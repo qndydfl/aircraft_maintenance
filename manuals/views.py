@@ -982,51 +982,6 @@ class ManualChapterListView(
         context["package"] = self.package
         context["q"] = q
 
-        package_files = list(self.package.package_files.all())
-        package_file_root = {"folders": {}, "files": []}
-
-        for package_file in package_files:
-            node = package_file_root
-
-            for folder_name in filter(None, package_file.folder_path.split("/")):
-                node = node["folders"].setdefault(
-                    folder_name,
-                    {"folders": {}, "files": []},
-                )
-
-            node["files"].append(package_file)
-
-        def serialize_file_tree(node, parent_path=""):
-            folders = []
-
-            for folder_name, child in sorted(
-                node["folders"].items(),
-                key=lambda item: item[0].lower(),
-            ):
-                folder_path = "/".join(
-                    part for part in [parent_path, folder_name] if part
-                )
-                folders.append(
-                    {
-                        "name": folder_name,
-                        "path": folder_path,
-                        "folders": serialize_file_tree(child, folder_path),
-                        "files": sorted(
-                            child["files"],
-                            key=lambda item: item.file_name.lower(),
-                        ),
-                    }
-                )
-
-            return folders
-
-        context["package_file_tree"] = serialize_file_tree(package_file_root)
-        context["package_root_files"] = sorted(
-            package_file_root["files"],
-            key=lambda item: item.file_name.lower(),
-        )
-        context["package_file_count"] = len(package_files)
-
         # =====================================================
         # All Chapters
         # =====================================================

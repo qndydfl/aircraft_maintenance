@@ -1106,7 +1106,7 @@ body.pdf-viewer-embedded .outline-resizer {
     max-width: 32rem;
     height: var(--viewer-page-controls-height);
     margin-inline: auto;
-    padding: 0.1875rem 0.35rem;
+    padding: 0 0.45rem;
 
     align-items: center;
     justify-content: space-between;
@@ -1486,12 +1486,9 @@ body.pdf-viewer-embedded .outline-resizer {
         z-index: 1310;
     }
 
-    .mobile-page-nav {
+    body.pdf-viewer-page .mobile-page-nav {
         display: flex !important;
-        bottom: calc(var(--viewer-bottom-nav-height) + var(--viewer-control-gap));
-        padding: 0 0.45rem;
-        min-height: 2.75rem;
-        height: auto;
+        bottom: var(--viewer-bottom-nav-height);
     }
 
     /* Focus Mode */
@@ -1516,11 +1513,15 @@ body.pdf-viewer-embedded .outline-resizer {
     }
 }
 
-/* Embedded chapter viewer has no global bottom navigation. */
 @media (max-width: 48rem) {
     body.pdf-viewer-embedded .viewer-page {
         /* ZIP workspace reserves the device safe area in its outer navigation. */
         padding-bottom: var(--viewer-page-controls-stack);
+    }
+
+    body.pdf-viewer-embedded .mobile-page-nav {
+        /* The iframe already ends at the top of the ZIP workspace menu. */
+        bottom: 0;
     }
 }
 

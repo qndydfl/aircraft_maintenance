@@ -7,14 +7,14 @@
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
 />
 <link rel="stylesheet" href="{% static 'css/list.css' %}?v=20261213-chapter-type" />
-<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261213-menu-align" />
+<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261213-menu-height" />
 {% endblock css %} 
 
 {% block js %}
-<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=1"></script>
+<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=20261213-menu-dock"></script>
 <script
     defer
-    src="{% static 'js/manual_chapter_workspace.js' %}?v=20261213-ipc-sticky"
+    src="{% static 'js/manual_chapter_workspace.js' %}?v=20261213-menu-dock"
 ></script>
 {% endblock js %}
 
@@ -129,22 +129,6 @@
         ================================================== -->
 
         <div class="manual-workspace-chapters">
-            {% if not q and package_file_count %}
-            <details class="manual-package-files" open>
-                <summary class="manual-package-files-summary">
-                    <span>
-                        <i class="bi bi-folder2-open" aria-hidden="true"></i>
-                        Package files
-                    </span>
-                    <span class="manual-package-files-count">{{ package_file_count }}</span>
-                </summary>
-
-                <div class="manual-package-file-groups">
-                    {% include 'manuals/includes/manual_package_file_tree.html' with folders=package_file_tree files=package_root_files only %}
-                </div>
-            </details>
-            {% endif %}
-
             {% if q %} {% for entry in matching_chapter_groups %} {% if entry.is_group %}
             <div class="manual-workspace-chapter-group" data-chapter-group>
                 <div class="manual-workspace-chapter-group-header">

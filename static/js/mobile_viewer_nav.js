@@ -1,4 +1,4 @@
-window.initMobileViewerNav = function (workspace, { onContents } = {}) {
+window.initMobileViewerNav = function (workspace, { onContents, onMenuChange } = {}) {
     const nav = document.querySelector("[data-mobile-viewer-nav]");
     const mobile = window.matchMedia("(max-width: 48rem)");
     const buttons = Array.from(nav.querySelectorAll("[data-mobile-viewer-button]"));
@@ -9,8 +9,10 @@ window.initMobileViewerNav = function (workspace, { onContents } = {}) {
 
     function setMenu(open) {
         menu.hidden = !open;
+        workspace.toggleAttribute("data-mobile-viewer-menu-open", open);
         menuToggle.setAttribute("aria-expanded", String(open));
         menuToggle.classList.toggle("active", open);
+        onMenuChange?.(open);
     }
 
     function setPane(pane) {
