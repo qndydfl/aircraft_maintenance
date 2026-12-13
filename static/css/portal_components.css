@@ -488,19 +488,39 @@ body.calculator-page .app-container {
    Navbar Refinement
 ========================================================= */
 
-.app-navbar {
-    background: rgba(15, 23, 42, 0.95) !important;
-    border-bottom-color: rgba(255, 255, 255, 0.08);
-    box-shadow: var(--premium-shadow-subtle);
-    backdrop-filter: blur(0.75rem) saturate(150%);
-    -webkit-backdrop-filter: blur(0.75rem) saturate(150%);
+:root {
+    --app-shell-navy: #0f172a;
 }
 
-.app-brand {
-    background: linear-gradient(135deg, #ffffff 0%, #93c5fd 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+.app-navbar {
+    --navbar-text: #f8fafc;
+    --navbar-muted: #cbd5e1;
+    color: var(--navbar-text);
+    background: var(--app-shell-navy);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--chrome-font);
+}
+
+@supports ((backdrop-filter: blur(1rem)) or (-webkit-backdrop-filter: blur(1rem))) {
+    .app-navbar {
+        background: rgba(15, 23, 42, 0.97);
+        backdrop-filter: blur(1rem) saturate(150%);
+        -webkit-backdrop-filter: blur(1rem) saturate(150%);
+    }
+}
+
+.app-navbar .app-brand {
+    color: var(--navbar-text);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    .app-navbar .app-brand {
+        background: linear-gradient(135deg, #fff 0%, #93c5fd 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
 }
 
 /* =========================================================
@@ -738,34 +758,6 @@ body.home-page .airbus-card:hover {
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
-}
-
-/* =========================================================
-   Mobile Bottom Navigation
-========================================================= */
-
-.mobile-bottom-nav {
-    background: rgba(255, 255, 255, 0.88) !important;
-    border-top-color: rgba(226, 232, 240, 0.88);
-    box-shadow: 0 -0.25rem 0.75rem rgba(15, 23, 42, 0.035);
-    backdrop-filter: blur(1rem) saturate(165%);
-    -webkit-backdrop-filter: blur(1rem) saturate(165%);
-}
-
-.mobile-nav-item {
-    color: #3b82f6;
-    font-size: var(--font-size-2xs);
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.mobile-nav-item.active {
-    color: #0f766e !important;
-    font-weight: 800;
-}
-
-.mobile-nav-icon {
-    font-size: var(--font-size-lg);
 }
 
 /* =========================================================

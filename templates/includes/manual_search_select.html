@@ -1,7 +1,7 @@
 <div class="{% if home_layout %}home-search-selects{% else %}search-aircraft-controls{% endif %}">
     <div class="manual-search-primary-aircraft">
-        <label for="{{ aircraft_select_id }}">기종</label>
-        <select id="{{ aircraft_select_id }}" name="aircraft" class="form-select">
+        <label id="{{ aircraft_select_id }}-label" for="{{ aircraft_select_id }}">기종</label>
+        <select id="{{ aircraft_select_id }}" name="aircraft" class="form-select" data-search-aircraft-fallback>
             <option value="">전체 기종</option>
             {% for aircraft in aircrafts %}
             <option value="{{ aircraft.id }}" data-aircraft-name="{{ aircraft.name }}"
@@ -10,35 +10,75 @@
             </option>
             {% endfor %}
         </select>
+        <button type="button" id="{{ aircraft_select_id }}-trigger" class="search-picker-trigger"
+            data-search-aircraft-trigger aria-haspopup="dialog" aria-controls="{{ aircraft_select_id }}-sheet"
+            aria-labelledby="{{ aircraft_select_id }}-label {{ aircraft_select_id }}-value" hidden>
+            <span id="{{ aircraft_select_id }}-value" data-search-aircraft-summary>전체 기종</span>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <dialog class="search-picker-sheet" id="{{ aircraft_select_id }}-sheet"
+            data-search-aircraft-sheet aria-labelledby="{{ aircraft_select_id }}-sheet-title">
+            <div class="search-picker-panel">
+                <header class="search-picker-header">
+                    <h2 id="{{ aircraft_select_id }}-sheet-title">기종 선택</h2>
+                    <button type="button" class="search-picker-done" data-search-picker-close autofocus>닫기</button>
+                </header>
+                <div class="search-picker-body">
+                    <div class="search-picker-list" role="group" aria-label="기종 목록">
+                        <button type="button" class="search-picker-option" data-search-aircraft-choice="" aria-pressed="false">
+                            <span>전체 기종</span><i class="bi bi-check-lg" aria-hidden="true"></i>
+                        </button>
+                        {% for aircraft in aircrafts %}
+                        <button type="button" class="search-picker-option" data-search-aircraft-choice="{{ aircraft.id }}" aria-pressed="false">
+                            <span>{{ aircraft.name }} <small>{{ aircraft.maker }}</small></span>
+                            <i class="bi bi-check-lg" aria-hidden="true"></i>
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </dialog>
     </div>
     <div class="manual-search-primary-type">
         <span class="search-manual-label" id="{{ search_route }}-manual-label">매뉴얼</span>
-        <details id="{{ search_route }}-manual-type" class="search-manual-picker" data-search-manual>
-            <summary class="form-select" aria-labelledby="{{ search_route }}-manual-label {{ search_route }}-manual-summary">
-                <span id="{{ search_route }}-manual-summary" data-search-manual-summary>전체 매뉴얼</span>
-            </summary>
-            <div class="search-manual-options" role="group" aria-labelledby="{{ search_route }}-manual-label">
-                <p class="search-manual-hint" data-search-manual-hint></p>
-                {% if search_route == "manual_search" and sidebar_common_groups %}
-                <label class="search-manual-option" data-aircraft="" hidden>
-                    <input type="checkbox" name="manual_type" value="COMMON" disabled>
-                    <span>공통 매뉴얼</span>
-                </label>
-                {% endif %}
-                {% for tree in sidebar_search_trees %}
-                    {% if tree.route == search_route %}
-                        {% for aircraft in tree.aircrafts %}
-                            {% for manual in aircraft.manuals %}
-                            <label class="search-manual-option" data-aircraft="{{ aircraft.id }}" hidden>
-                                <input type="checkbox" name="manual_type" value="{{ manual.value }}" disabled>
-                                <span>{{ manual.label }}</span>
-                            </label>
-                            {% endfor %}
+        <button type="button" class="search-picker-trigger" data-search-manual-trigger
+            aria-haspopup="dialog" aria-controls="{{ search_route }}-manual-type"
+            aria-labelledby="{{ search_route }}-manual-label {{ search_route }}-manual-summary" hidden>
+            <span id="{{ search_route }}-manual-summary" data-search-manual-summary>전체 매뉴얼</span>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <dialog id="{{ search_route }}-manual-type" class="search-picker-sheet" data-search-manual
+            aria-labelledby="{{ search_route }}-manual-title">
+            <div class="search-picker-panel">
+                <header class="search-picker-header">
+                    <h2 id="{{ search_route }}-manual-title">매뉴얼 선택</h2>
+                    <button type="button" class="search-picker-done" data-search-picker-close autofocus>완료</button>
+                </header>
+                <div class="search-picker-body">
+                    <p class="search-picker-hint" data-search-manual-hint></p>
+                    <div class="search-picker-list" role="group" aria-labelledby="{{ search_route }}-manual-title">
+                        {% if search_route == "manual_search" and sidebar_common_groups %}
+                        <label class="search-picker-option search-manual-option" data-aircraft="" hidden>
+                            <input type="checkbox" name="manual_type" value="COMMON" disabled>
+                            <span>공통 매뉴얼</span>
+                        </label>
+                        {% endif %}
+                        {% for tree in sidebar_search_trees %}
+                            {% if tree.route == search_route %}
+                                {% for aircraft in tree.aircrafts %}
+                                    {% for manual in aircraft.manuals %}
+                                    <label class="search-picker-option search-manual-option" data-aircraft="{{ aircraft.id }}" hidden>
+                                        <input type="checkbox" name="manual_type" value="{{ manual.value }}" disabled>
+                                        <span>{{ manual.label }}</span>
+                                    </label>
+                                    {% endfor %}
+                                {% endfor %}
+                            {% endif %}
                         {% endfor %}
-                    {% endif %}
-                {% endfor %}
+                    </div>
+                </div>
             </div>
-        </details>
+        </dialog>
     </div>
 </div>
 

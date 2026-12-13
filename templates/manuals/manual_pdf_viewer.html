@@ -2,10 +2,10 @@
 {% load static %} 
 {% block body_class %}pdf-viewer-page{% if embedded %} pdf-viewer-embedded{% endif %}{% endblock body_class %}
 {% block css %}
-{% if not embedded %}<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=1" />{% endif %}
+<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261213-menu-align" />
 <link
     rel="stylesheet"
-    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261209-menu-layer"
+    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261213-menu-align"
 />
 {% endblock css %} 
 {% block js %}
@@ -350,9 +350,9 @@
             <div id="multi-page-viewer" class="multi-page-viewer d-none"></div>
         </div>
     </div>
-    <div class="mobile-page-nav d-md-none">
-        <button id="mobile-prev-page" class="btn btn-light mobile-page-btn">
-            ◀ Prev
+    <div class="mobile-page-nav d-md-none" role="group" aria-label="PDF 페이지 이동">
+        <button type="button" id="mobile-prev-page" class="mobile-page-btn">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i> Prev
         </button>
 
         <div class="mobile-page-indicator">
@@ -361,8 +361,8 @@
             <span id="mobile-page-total"> - </span>
         </div>
 
-        <button id="mobile-next-page" class="btn btn-primary mobile-page-btn">
-            Next ▶
+        <button type="button" id="mobile-next-page" class="mobile-page-btn">
+            Next <i class="bi bi-chevron-right" aria-hidden="true"></i>
         </button>
     </div>
 </div>

@@ -37,7 +37,9 @@ class DispatchSearchViewTests(TestCase):
 
     def test_dispatch_search_modes_are_available_from_sidebar(self):
         response = self.client.get(self.url, {"search_type": "fault"})
-        self.assertContains(response, "manual_search_select.css?v=20261210-multi")
+        self.assertContains(response, "manual_search_select.css?v=20261213-classic")
+        self.assertContains(response, 'id="dispatch-search-aircraft-sheet"')
+        self.assertContains(response, '<dialog id="dispatch_search-manual-type"')
         self.assertContains(response, 'id="dispatch_search-manual-type"')
         self.assertContains(response, "data-search-manual")
         self.assertContains(response, 'id="dispatch-search-guide"')

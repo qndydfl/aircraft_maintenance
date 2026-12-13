@@ -257,6 +257,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const mobileViewerNav = window.initMobileViewerNav(workspace);
 
+    // IPC titles wrap at narrower widths, so stack the section below the actual header.
+    const chapterGroupHeaders = workspace.querySelectorAll(
+        "[data-chapter-group] > .manual-workspace-chapter-group-header",
+    );
+    function measureChapterGroupHeader(header) {
+        header.parentElement.style.setProperty(
+            "--chapter-group-header-height",
+            `${header.getBoundingClientRect().height}px`,
+        );
+    }
+
+    if (chapterGroupHeaders.length) {
+        chapterGroupHeaders.forEach(measureChapterGroupHeader);
+        if (typeof ResizeObserver === "function") {
+            const headerObserver = new ResizeObserver((entries) => {
+                entries.forEach(({ target }) => measureChapterGroupHeader(target));
+            });
+            chapterGroupHeaders.forEach((header) => headerObserver.observe(header, { box: "border-box" }));
+        } else {
+            window.addEventListener("resize", () => {
+                chapterGroupHeaders.forEach(measureChapterGroupHeader);
+            });
+        }
+    }
+
     function setChapterGroupExpanded(toggle, expanded) {
         const group = toggle ? toggle.closest("[data-chapter-group]") : null;
         const items = group

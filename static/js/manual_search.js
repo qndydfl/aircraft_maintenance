@@ -3,14 +3,19 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!form) return;
 
     const aircraft = form.querySelector('select[name="aircraft"]');
+    const aircraftSheet = form.querySelector("[data-search-aircraft-sheet]");
+    const aircraftTrigger = form.querySelector("[data-search-aircraft-trigger]");
+    const aircraftSummary = form.querySelector("[data-search-aircraft-summary]");
+    const aircraftChoices = aircraftSheet?.querySelectorAll("[data-search-aircraft-choice]");
     const manual = form.querySelector("[data-search-manual]");
+    const manualTrigger = form.querySelector("[data-search-manual-trigger]");
     const scope = form.querySelector("[data-mobile-search-scope]");
-    if (!aircraft || !manual || !scope) return;
+    if (!aircraft || !aircraftTrigger || !manualTrigger || !scope ||
+        typeof aircraftSheet?.showModal !== "function" || typeof manual?.showModal !== "function") return;
 
     const storedManuals = form.querySelectorAll('input[type="hidden"][name="manual_type"]');
     const initialManuals = new Set(Array.from(storedManuals, (field) => field.value));
-    const pickerSummary = manual.querySelector("summary");
-    const summaryText = manual.querySelector("[data-search-manual-summary]");
+    const summaryText = manualTrigger.querySelector("[data-search-manual-summary]");
     const hint = manual.querySelector("[data-search-manual-hint]");
     const options = Array.from(manual.querySelectorAll(".search-manual-option"), (label) => ({
         label,
@@ -72,7 +77,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const selectedOptions = options.filter(({ field }) => !field.disabled && field.checked);
         const selectedManuals = new Set(selectedOptions.map(({ field }) => field.value));
         const labels = [];
-        if (aircraft.value) labels.push(aircraft.selectedOptions[0].textContent.trim());
+        const aircraftLabel = aircraft.selectedOptions[0]?.textContent.trim() || "전체 기종";
+        aircraftSummary.textContent = aircraftLabel;
+        aircraftTrigger.classList.toggle("has-selection", Boolean(aircraft.value));
+        aircraftChoices.forEach((choice) => {
+            choice.setAttribute("aria-pressed", String(choice.dataset.searchAircraftChoice === aircraft.value));
+        });
+        if (aircraft.value) labels.push(aircraftLabel);
         if (selectedOptions.length) labels.push(selectedOptions.map(({ text }) => text).join(", "));
         if (mode) {
             mode.disabled = selectedManuals.size > 0;
@@ -83,7 +94,7 @@ document.addEventListener("DOMContentLoaded", function () {
         summaryText.textContent = selectedOptions.length > 1
             ? `${selectedOptions.length}개 선택`
             : selectedOptions[0]?.text || "전체 매뉴얼";
-        manual.classList.toggle("has-selection", selectedManuals.size > 0);
+        manualTrigger.classList.toggle("has-selection", selectedManuals.size > 0);
         scope.textContent = labels.join(" · ");
         syncSidebar(selectedManuals, closeOtherAircraft);
     }
@@ -105,19 +116,41 @@ document.addEventListener("DOMContentLoaded", function () {
         updateScope(closeOtherAircraft);
     }
 
-    aircraft.addEventListener("change", function () {
-        manual.open = false;
-        updateOptions(new Set(), true);
+    function connectSheet(trigger, sheet) {
+        let startedOnBackdrop = false;
+
+        trigger.addEventListener("click", () => {
+            if (sheet.open) return;
+            startedOnBackdrop = false;
+            sheet.showModal();
+        });
+        sheet.querySelector("[data-search-picker-close]").addEventListener("click", () => sheet.close());
+        sheet.addEventListener("pointerdown", (event) => {
+            startedOnBackdrop = event.target === sheet;
+        });
+        sheet.addEventListener("click", (event) => {
+            if (startedOnBackdrop && event.target === sheet) sheet.close();
+            startedOnBackdrop = false;
+        });
+        sheet.addEventListener("close", () => trigger.focus({ preventScroll: true }));
+        trigger.hidden = false;
+    }
+
+    connectSheet(aircraftTrigger, aircraftSheet);
+    connectSheet(manualTrigger, manual);
+    aircraftChoices.forEach((choice) => {
+        choice.addEventListener("click", () => {
+            const value = choice.dataset.searchAircraftChoice;
+            if (aircraft.value !== value) {
+                aircraft.value = value;
+                updateOptions(new Set(), true);
+            }
+            aircraftSheet.close();
+        });
     });
     manual.addEventListener("change", () => updateScope());
-    document.addEventListener("click", (event) => {
-        if (manual.open && !manual.contains(event.target)) manual.open = false;
-    });
-    manual.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || !manual.open) return;
-        manual.open = false;
-        pickerSummary.focus();
-    });
+    aircraft.hidden = true;
+    form.querySelector(`label[for="${aircraft.id}"]`).htmlFor = aircraftTrigger.id;
     storedManuals.forEach((field) => { field.disabled = true; });
     updateAircraftLabels();
     updateOptions(initialManuals);

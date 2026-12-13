@@ -10,17 +10,17 @@
             content="width=device-width, initial-scale=1, viewport-fit=cover"
         />
 
-        <meta name="theme-color" content="#111827" />
+        <meta name="theme-color" content="#0f172a" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="Manual Portal" />
         <meta
             name="apple-mobile-web-app-status-bar-style"
-            content="black-translucent"
+            content="default"
         />
 
         <title>{% block title %} Manual Library | Manual Portal {% endblock title %}</title>
 
-        <link rel="manifest" href="{% static 'manifest.webmanifest' %}" />
+        <link rel="manifest" href="{% static 'manifest.webmanifest' %}?v=20261213-navy" />
         <link
             rel="icon"
             type="image/svg+xml"
@@ -41,12 +41,12 @@
         />
 
         <link href="{% static 'css/typography.css' %}?v=3" rel="stylesheet" />
-        <link href="{% static 'css/base.css' %}?v=20261205-typography1" rel="stylesheet" />
+        <link href="{% static 'css/base.css' %}?v=20261213-classic" rel="stylesheet" />
         <link
-            href="{% static 'css/portal_components.css' %}?v=20261205-typography1"
+            href="{% static 'css/portal_components.css' %}?v=20261213-classic"
             rel="stylesheet"
         />
-        <link href="{% static 'css/sidebar_layout.css' %}?v=20261205-typography1" rel="stylesheet" />
+        <link href="{% static 'css/sidebar_layout.css' %}?v=20261213-font" rel="stylesheet" />
 
         <script
             defer
@@ -59,7 +59,7 @@
         {% block css %}{% endblock css %}
 
         <link
-            href="{% static 'css/app_responsive.css' %}?v=3"
+            href="{% static 'css/app_responsive.css' %}?v=20261213-chapter-type"
             rel="stylesheet"
         />
 
@@ -68,7 +68,7 @@
 
     <body class="{% block body_class %}{% endblock body_class %}{% if show_app_sidebar %} has-app-sidebar{% endif %}">
         {% block nav %}
-        <nav class="navbar navbar-dark fixed-top app-navbar">
+        <nav class="navbar fixed-top app-navbar">
             <div class="container-fluid app-navbar-container">
                 {% if show_app_sidebar %}
                 <button

@@ -1808,8 +1808,9 @@ window.addEventListener("resize", rerenderOnResize);
 
         event.preventDefault();
 
-        const layoutRect = manualPdfLayout.getBoundingClientRect();
-        let newWidth = event.clientX - layoutRect.left;
+        // The desktop workspace gives .manual-pdf-layout display: contents.
+        const viewerRect = viewerPage.getBoundingClientRect();
+        let newWidth = event.clientX - viewerRect.left;
 
         const minWidth = window.innerWidth <= 991 ? 170 : 220;
         const maxWidth =

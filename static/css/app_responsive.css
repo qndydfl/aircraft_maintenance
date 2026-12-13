@@ -67,12 +67,18 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
 }
 
 /* 3. 공통 상단바 — 제목, 리비전, 로그인 정보, 페이지 버튼 */
+.app-navbar > .app-navbar-container {
+    /* Center within the content area below the device safe-area padding. */
+    height: 100%;
+}
+
 .app-navbar-page-content {
     --navbar-control-height: 2.25rem;
     --navbar-control-radius: 0.5rem;
     --navbar-control-padding-x: 0.625rem;
 
     width: 100%;
+    height: 100%;
     min-width: 0;
     display: flex;
     align-items: center;
@@ -101,9 +107,6 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
     padding: 0.3rem 0.55rem;
     color: #dbeafe;
     border-left: 1px solid rgba(241, 236, 236, 0.16);
-    /* background: rgba(59, 130, 246, 0.12); */
-    /* border: 1px solid rgba(147, 197, 253, 0.2); */
-    /* border-radius: var(--navbar-control-radius); */
     font-size: var(--font-size-navbar-text);
     line-height: 1;
     white-space: nowrap;
@@ -129,8 +132,6 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
     margin-left: -0.5rem;
     padding: 0.3rem 0.55rem;
     color: #fde68a;
-    /* background: rgba(245, 158, 11, 0.14); */
-    /* border: 1px solid rgba(252, 211, 77, 0.28); */
     border-radius: var(--navbar-control-radius);
     font-size: var(--font-size-navbar-text);
     line-height: 1;
@@ -203,20 +204,27 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
     order: 0;
     flex: 0 1 auto;
     min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+    align-items: center;
+    row-gap: 0.125rem;
 }
 
 .app-navbar-page-content > .app-brand {
+    line-height: 1.15;
     font-size: var(--font-size-base);
 }
 
 .app-navbar-page-content .page-eyebrow {
-    margin: 0 0 0.125rem !important;
+    grid-column: 1 / -1;
+    margin: 0 !important;
     color: #7dd3fc;
     font-size: var(--font-size-navbar-text);
     line-height: 1;
 }
 
 .app-navbar-page-content .page-title {
+    grid-column: 1;
     margin: 0 !important;
     overflow: hidden;
     color: #f8fafc;
@@ -228,25 +236,15 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
 }
 
 .app-navbar-page-content .page-subtitle {
-    margin: 0.125rem 0 0 !important;
+    grid-column: 2;
+    margin: 0 0 0 0.55rem !important;
+    max-width: min(34rem, 42vw);
     overflow: hidden;
-    color: #cbd5e1 !important;
+    color: var(--navbar-muted) !important;
     font-size: var(--font-size-navbar-text);
     line-height: 1.1;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-
-/* Keep the short page description next to the page title in the navbar. */
-.app-navbar-page-content .page-title,
-.app-navbar-page-content .page-subtitle {
-    display: inline-block;
-    vertical-align: baseline;
-}
-
-.app-navbar-page-content .page-subtitle {
-    max-width: min(34rem, 42vw);
-    margin-left: 0.55rem !important;
 }
 
 .app-navbar-page-content .page-actions {
@@ -331,7 +329,8 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
 
     /* Match the 0.5rem side gap of the page content below the navbar. */
     .app-navbar-container {
-        padding-inline: 0.5rem;
+        padding-left: max(0.5rem, var(--safe-area-left));
+        padding-right: max(0.5rem, var(--safe-area-right));
     }
 
     .app-navbar-page-content {
@@ -363,8 +362,8 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     }
 
     .app-navbar-session-logout {
-        width: var(--navbar-control-height);
-        min-width: var(--navbar-control-height);
+        width: var(--touch-min);
+        min-width: var(--touch-min);
         min-height: var(--navbar-control-height) !important;
         padding: 0;
     }
@@ -637,10 +636,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
         font-size: var(--font-size-label);
     }
 
-    body.chapter-page .manual-workspace-subchapter-title {
-        font-size: var(--font-size-label);
-    }
-
+    /* capter 목차 하위 */
     body.chapter-page .manual-workspace-subchapter-page,
     body.chapter-page .manual-workspace-subchapter-empty {
         font-size: var(--font-size-xs);
@@ -667,9 +663,9 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
         padding: 0.45rem 0.65rem;
     }
 
+    /* capter ipc 하위 */
     body.chapter-page .manual-workspace-chapter-main strong,
     body.chapter-page .manual-workspace-chapter-group-label {
-        font-size: var(--font-size-sm);
         line-height: 1.25;
     }
 

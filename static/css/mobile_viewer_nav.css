@@ -1,6 +1,26 @@
 @media (max-width: 48rem) {
+    :root {
+        --viewer-control-gap: 0.375rem;
+        --viewer-page-controls-height: calc(var(--touch-min) + 0.5rem);
+        --viewer-page-controls-stack: calc(var(--viewer-page-controls-height) + 2 * var(--viewer-control-gap));
+        --viewer-bottom-nav-height: calc(var(--bottom-nav-height) + var(--safe-area-bottom));
+    }
+
     .mobile-bottom-nav.mobile-viewer-nav {
+        --viewer-menu-clearance: var(--viewer-page-controls-stack);
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    body:has([data-mobile-viewer-pane="contents"]) .mobile-viewer-nav {
+        --viewer-menu-clearance: 0px;
+    }
+
+    .mobile-viewer-nav:has(.mobile-viewer-menu:not([hidden])) {
+        --viewer-menu-clearance: 0px;
+    }
+
+    body:has(.mobile-viewer-menu:not([hidden])) .mobile-page-nav {
+        display: none !important;
     }
 
     .mobile-viewer-nav .mobile-nav-item:disabled {
@@ -10,12 +30,17 @@
 
     .mobile-viewer-menu:not([hidden]) {
         position: absolute;
-        inset: auto 0.4rem calc(100% + 0.35rem);
+        /* Same clearance for standalone pagination and the ZIP iframe. */
+        inset: auto max(0.5rem, var(--safe-area-right))
+            calc(100% + var(--viewer-control-gap) + var(--viewer-menu-clearance))
+            max(0.5rem, var(--safe-area-left));
+        max-width: 32rem;
+        margin-inline: auto;
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        background: #fff;
-        border: 1px solid #e2e8f0;
-        border-radius: 0.875rem;
+        background: var(--chrome-surface);
+        border: 1px solid var(--chrome-divider);
+        border-radius: 1.25rem;
         box-shadow: 0 -0.4rem 1.5rem rgba(15, 23, 42, 0.14);
     }
 

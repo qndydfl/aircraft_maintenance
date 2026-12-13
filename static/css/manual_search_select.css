@@ -1,19 +1,9 @@
 /* 홈·Manual Search·Dispatch Search 공통 검색 폼 */
 
-/* 1. 선택란과 검색 범위 표시의 글자 굵기 */
-.home-section-search,
-.manual-search-form {
-    --search-select-font-weight: 750;
-    --search-option-font-weight: 700;
-    --search-scope-font-weight: 700;
-}
-
-/* 2. 기종·매뉴얼 선택란 배치 */
 .search-aircraft-controls {
     display: contents;
 }
 
-/* 검색 페이지는 JavaScript가 선택란을 준비한 뒤 두 열로 전환합니다. */
 .home-search-selects,
 .is-search-ready .search-aircraft-controls {
     display: grid;
@@ -22,135 +12,228 @@
     gap: 0.55rem;
 }
 
-.home-search-selects > div,
-.search-aircraft-controls > div {
+:is(.home-search-selects, .search-aircraft-controls) > div {
     min-width: 0;
 }
 
-.home-search-selects :is(.manual-search-primary-aircraft > label, .search-manual-label) {
-    margin-bottom: 0.2rem;
-    color: var(--home-muted);
-    font-size: var(--font-size-label);
-    font-weight: 850;
-}
-
-.is-search-ready .search-aircraft-controls > div,
+:is(.home-search-selects, .is-search-ready .search-aircraft-controls) > div,
 .manual-search-form .manual-search-primary-aircraft {
     display: grid;
-    gap: 0.15rem;
+    gap: 0.25rem;
+}
+
+:is(.home-section-search, .manual-search-form) :is(.manual-search-primary-aircraft > label, .search-manual-label) {
+    color: var(--chrome-muted);
+    font-size: var(--font-size-label);
+    font-weight: 700;
 }
 
 @media (min-width: 48.0625rem) {
     .manual-search-form :is(.manual-search-primary-aircraft > label, .search-manual-label) {
         color: #64748b;
-        font-size: var(--font-size-label);
-        font-weight: 850;
         letter-spacing: 0.04em;
         text-transform: uppercase;
     }
-
-    .manual-search-form :is(.manual-search-primary-aircraft select, .search-manual-picker > summary) {
-        min-width: 0;
-        height: 2rem;
-        padding-block: 0.15rem;
-        border-radius: 0.55rem;
-        font-size: var(--font-size-compact) !important;
-    }
 }
 
-/* 3. 선택란 기본·선택·포커스 상태 */
-:is(.home-section-search, .manual-search-form) .form-select {
-    color: #1e40af;
-    background-color: #eff6ff;
-    border-color: #93b4ea;
-    font-weight: var(--search-select-font-weight);
-}
-
-:is(.home-section-search, .manual-search-form) .form-select:has(option:checked:not([value=""]):not([value="all"])),
-.search-manual-picker.has-selection > summary.form-select {
-    background-color: #dbeafe;
-    border-color: #60a5fa;
-}
-
-:is(.home-section-search, .manual-search-form) .form-select:focus-visible {
-    outline: 0.18rem solid rgba(96, 165, 250, 0.55);
-    outline-offset: 0.12rem;
-}
-
-:is(.home-section-search, .manual-search-form) .form-select option {
-    font-weight: var(--search-option-font-weight);
-}
-
-/* 개별 매뉴얼을 터치하거나 체크해 선택하는 펼침 목록 */
-.search-manual-picker {
-    position: relative;
+.search-picker-trigger {
+    width: 100%;
     min-width: 0;
-}
-
-.search-manual-picker > summary {
-    display: flex;
+    min-height: var(--touch-min);
+    padding: 0.4rem 0.7rem;
     align-items: center;
-    list-style: none;
-    cursor: pointer;
+    justify-content: space-between;
+    gap: 0.4rem;
+    color: #1e40af;
+    background: #eff6ff;
+    border: 1px solid #93b4ea;
+    border-radius: 0.75rem;
+    text-align: left;
+    font-family: var(--chrome-font);
+    font-size: var(--font-size-compact);
+    font-weight: 700;
 }
 
-.search-manual-picker > summary::-webkit-details-marker {
-    display: none;
+.search-picker-trigger:not([hidden]) {
+    display: flex;
 }
 
-.search-manual-picker > summary span {
+.search-picker-trigger > span {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.search-manual-options {
-    position: absolute;
-    z-index: 20;
-    inset: calc(100% + 0.25rem) 0 auto auto;
-    width: max(100%, min(14rem, calc(100vw - 2rem)));
-    max-height: min(16rem, 40vh);
+.search-picker-trigger > i {
+    flex: 0 0 auto;
+    color: var(--chrome-accent);
+    font-size: var(--font-size-xs);
+}
+
+.search-picker-trigger.has-selection {
+    background: #dbeafe;
+    border-color: #60a5fa;
+}
+
+[data-search-aircraft-fallback][hidden],
+.search-picker-sheet:not([open]) {
+    display: none;
+}
+
+/* Keep the native dialog in the top layer, outside navbar and search z-indexes. */
+.search-picker-sheet {
+    position: fixed;
+    inset: auto max(0.5rem, var(--safe-area-right)) 0 max(0.5rem, var(--safe-area-left));
+    width: auto;
+    max-width: 32rem;
+    max-height: 80vh;
+    max-height: 80dvh;
+    margin: 0 auto;
+    padding: 0;
+    color: var(--chrome-ink);
+    background: var(--chrome-page);
+    border: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    box-shadow: 0 -0.75rem 2.5rem rgba(19, 23, 31, 0.16);
+    overflow: hidden;
+    font-family: var(--chrome-font);
+}
+
+.search-picker-sheet[open] {
+    display: flex;
+    animation: search-picker-enter 200ms ease-out both;
+}
+
+.search-picker-sheet::backdrop {
+    background: rgba(15, 23, 42, 0.42);
+}
+
+html:has(.search-picker-sheet[open]) {
+    overflow: hidden;
+}
+
+@keyframes search-picker-enter {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .search-picker-sheet[open] {
+        animation: none;
+    }
+}
+
+.search-picker-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    padding-bottom: var(--safe-area-bottom);
+}
+
+.search-picker-header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem 0.4rem;
+}
+
+.search-picker-header h2 {
+    margin: 0;
+    color: var(--chrome-ink);
+    font-size: var(--font-size-lg);
+    font-weight: 750;
+}
+
+.search-picker-done {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    padding: 0.3rem 0.75rem;
+    color: var(--chrome-accent);
+    background: var(--chrome-accent-soft);
+    border: 0;
+    border-radius: 999px;
+    font-size: var(--font-size-compact);
+    font-weight: 750;
+}
+
+.search-picker-body {
+    min-height: 0;
+    padding: 0 1rem 1rem;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 0.3rem;
-    background: #fff;
-    border: 1px solid #93b4ea;
-    border-radius: 0.65rem;
-    box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.15);
 }
 
-.search-manual-hint {
-    margin: 0;
-    padding: 0.35rem 0.5rem;
+.search-picker-list:has(.search-picker-option:not([hidden])) {
+    overflow: hidden;
+    background: var(--chrome-surface);
+    border: 1px solid var(--chrome-divider);
+    border-radius: 0.9rem;
+}
+
+.search-picker-hint {
+    margin: 0 0 0.65rem;
     color: #475569;
-    font-size: var(--font-size-compact);
+    font-size: var(--font-size-sm);
 }
 
-.search-manual-option:not([hidden]) {
+.search-picker-option:not([hidden]) {
     display: flex;
+    width: 100%;
     align-items: center;
-    gap: 0.55rem;
-    min-height: 2.5rem;
-    padding: 0.3rem 0.5rem;
-    border-radius: 0.4rem;
-    font-size: var(--font-size-control);
-    font-weight: var(--search-option-font-weight);
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: var(--touch-min);
+    padding: 0.4rem 0.75rem;
+    color: var(--chrome-ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--chrome-divider);
+    text-align: left;
+    font-size: var(--font-size-base);
+    font-weight: 650;
     cursor: pointer;
 }
 
-.search-manual-option:focus-within,
-.search-manual-option:has(:checked) {
+.search-picker-option small {
+    margin-inline-start: 0.25rem;
+    color: var(--chrome-muted);
+    font-weight: 500;
+}
+
+.search-picker-option:not([hidden]):not(:has(~ .search-picker-option:not([hidden]))) {
+    border-bottom: 0;
+}
+
+.search-picker-option[aria-pressed="false"] > i {
+    visibility: hidden;
+}
+
+.search-picker-option[aria-pressed="true"],
+.search-picker-option:has(:checked) {
     color: #1e40af;
     background: #dbeafe;
 }
 
 .search-manual-option input {
-    width: 1rem;
-    height: 1rem;
+    order: 1;
+    flex: 0 0 auto;
+    width: 1.2rem;
+    height: 1.2rem;
     accent-color: #1e40af;
 }
 
-/* 4. 검색어 입력과 Search 버튼 */
+.search-picker-trigger:focus-visible,
+.search-picker-sheet button:focus-visible,
+.search-picker-option:focus-within {
+    outline: 2px solid var(--chrome-accent);
+    outline-offset: -2px;
+}
+
+/* 검색어 입력과 Search 버튼 */
 :is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input) {
     width: 100%;
     min-width: 0;
@@ -160,10 +243,9 @@
     color: #0f172a;
     background: #f8fbff;
     border: 2px solid #93b4ea;
-    border-radius: 0.65rem;
-    box-shadow: inset 0 1px 2px rgba(30, 64, 175, 0.08);
+    border-radius: 0.75rem;
     font-size: var(--font-size-base);
-    font-weight: 650;
+    font-weight: 550;
     transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -191,7 +273,8 @@
 .search-query-row > button {
     grid-column: auto;
     height: 2.8rem;
-    min-height: 2.8rem;
+    min-height: var(--touch-min);
+    border-radius: 0.75rem;
     font-size: var(--font-size-sm) !important;
 }
 
@@ -208,13 +291,13 @@
     outline: none;
 }
 
-/* 5. 현재 검색 범위 */
+/* 현재 검색 범위 */
 :is(.home-section-search, .manual-search-form) [data-mobile-search-scope] {
     color: #475569;
-    font-weight: var(--search-scope-font-weight);
+    font-weight: 650;
 }
 
-/* 6. 모바일 — 선택란과 검색어 줄 배치 */
+/* 모바일 — 선택란과 검색어 줄 배치 */
 @media (max-width: 48rem) {
     .home-search-selects {
         gap: 0.4rem;
@@ -228,21 +311,6 @@
         grid-column: auto;
     }
 
-    :is(.home-search-selects, .search-aircraft-controls) :is(.manual-search-primary-aircraft > label, .search-manual-label) {
-        margin-bottom: 0.2rem;
-        font-size: var(--font-size-xs);
-        line-height: 1.2;
-    }
-
-    :is(.home-search-selects, .search-aircraft-controls) :is(.manual-search-primary-aircraft select, .search-manual-picker > summary) {
-        width: 100%;
-        min-width: 0;
-        height: 2.375rem;
-        min-height: 2.375rem;
-        padding: 0.35rem 1.75rem 0.35rem 0.5rem;
-        font-size: var(--font-size-control) !important;
-        line-height: 1.2;
-    }
 
     /* 검색어 라벨은 첫 줄, 입력창과 버튼은 둘째 줄에 둡니다. */
     .search-query-row {
@@ -264,20 +332,17 @@
 
     .search-query-row .search-query-field input,
     .search-query-row > button {
-        height: 2.375rem !important;
-        min-height: 2.375rem !important;
-        font-size: var(--font-size-control) !important;
+        height: var(--touch-min) !important;
+        min-height: var(--touch-min) !important;
+    }
+
+    .search-query-row .search-query-field input {
+        font-size: var(--font-size-base) !important;
     }
 
     .search-query-row > button {
-        padding-inline: 0.55rem;
+        padding-inline: 0.7rem;
     }
 
-    .search-manual-hint {
-        font-size: var(--font-size-control);
-    }
 
-    .search-manual-option:has(> input[type="checkbox"]) {
-        font-size: var(--font-size-xs);
-    }
 }
