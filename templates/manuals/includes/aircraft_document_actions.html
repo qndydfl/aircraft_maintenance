@@ -1,0 +1,33 @@
+<details class="aircraft-doc-more" name="aircraft-document-actions">
+    <summary aria-label="{{ item.title }} 추가 작업">
+        <i class="bi bi-three-dots" aria-hidden="true"></i>
+    </summary>
+    <div class="aircraft-doc-action-menu">
+        {% if item.download_url %}
+        <a href="{{ item.download_url }}" download>
+            <i class="bi bi-download" aria-hidden="true"></i> Download
+        </a>
+        {% endif %}
+        {% if user.is_superuser %}
+            {% if item.upload_url %}
+            <a href="{{ item.upload_url }}">
+                <i class="bi bi-upload" aria-hidden="true"></i> {{ item.upload_label }}
+            </a>
+            {% endif %}
+            {% if item.edit_url %}
+            <a href="{{ item.edit_url }}"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</a>
+            {% endif %}
+            {% if item.reindex_url %}
+            <form method="post" action="{{ item.reindex_url }}"
+                data-loading-title="Re-indexing PDF"
+                data-loading-message="{{ item.index_loading_message|default:'Rebuilding PDF search index...' }}">
+                {% csrf_token %}
+                <button type="submit"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> {{ item.reindex_label }}</button>
+            </form>
+            {% endif %}
+            {% if item.delete_url %}
+            <a class="aircraft-doc-action-danger" href="{{ item.delete_url }}"><i class="bi bi-trash" aria-hidden="true"></i> Delete</a>
+            {% endif %}
+        {% endif %}
+    </div>
+</details>

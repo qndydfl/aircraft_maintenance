@@ -1,0 +1,405 @@
+body:is(.aircraft-manual-detail-page, .common-manual-detail-page, .other-manual-detail-page) {
+    background: #d8e3ef;
+}
+
+.aircraft-documents {
+    --document-divider: #e1e7ef;
+    --document-muted: #526176;
+    --document-icon-size: 2.25rem;
+    --document-icon-gap: 0.65rem;
+    --document-font-meta: clamp(var(--font-size-xs), 0.7rem + 0.16vw, var(--font-size-label));
+    --document-font-icon: clamp(var(--font-size-md), 0.97rem + 0.4vw, var(--font-size-lg));
+    --document-font-emblem: clamp(var(--font-size-lg), 1.1rem + 0.4vw, var(--font-size-xl));
+    width: min(100%, 76rem);
+    margin-inline: auto;
+    color: var(--chrome-ink);
+    font-family: var(--chrome-font);
+    font-size: var(--font-size-body);
+}
+
+.aircraft-documents-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.85rem;
+    margin-bottom: 1rem;
+    padding: clamp(0.75rem, 2vw, 1.15rem);
+    background: linear-gradient(120deg, #fff, #eaf3ff);
+    border: 1px solid var(--document-divider);
+    border-radius: 1.15rem;
+    box-shadow: 0 0.2rem 0.75rem rgba(46, 67, 95, 0.08);
+}
+
+.aircraft-documents-emblem {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: clamp(2.5rem, 6vw, 3.25rem);
+    aspect-ratio: 1;
+    color: var(--chrome-accent);
+    background: #e1eeff;
+    border-radius: 0.85rem;
+    font-size: var(--document-font-emblem);
+}
+
+.aircraft-documents-heading {
+    flex: 1 1 8rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.aircraft-documents-eyebrow {
+    margin: 0 0 0.25rem;
+    color: var(--document-muted);
+    font-size: var(--font-size-body);
+    font-weight: 700;
+}
+
+.aircraft-documents-header h1 {
+    margin: 0;
+    font-size: var(--font-size-page-title);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.aircraft-documents-count {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    padding: 0.25rem 0.65rem;
+    color: var(--document-muted);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--document-divider);
+    border-radius: 999px;
+    font-size: var(--font-size-control);
+    font-weight: 750;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .aircraft-documents-emblem,
+    .aircraft-documents-heading,
+    .aircraft-documents-count {
+        animation: aircraft-documents-reveal 300ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    }
+
+    .aircraft-documents-heading { animation-delay: 45ms; }
+    .aircraft-documents-count { animation-delay: 90ms; }
+
+    @keyframes aircraft-documents-reveal {
+        from { opacity: 0; transform: translateY(0.375rem); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
+
+.aircraft-doc-uploads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+}
+
+.aircraft-doc-uploads a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: var(--touch-min);
+    padding: 0.35rem 0.75rem;
+    color: var(--chrome-accent);
+    background: var(--chrome-surface);
+    border: 1px solid var(--document-divider);
+    border-radius: 999px;
+    font-size: var(--font-size-control);
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.aircraft-doc-uploads a:hover { background: var(--chrome-accent-soft); }
+
+.aircraft-doc-table,
+.aircraft-documents-empty {
+    background: var(--chrome-surface);
+    border: 1px solid var(--document-divider);
+    border-radius: 1.15rem;
+    box-shadow: 0 0.25rem 0.85rem rgba(46, 67, 95, 0.08);
+}
+
+.aircraft-doc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.55fr) minmax(0, 0.75fr)
+        calc(2 * var(--touch-min) + 0.35rem);
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.85rem;
+}
+
+.aircraft-doc-table--admin .aircraft-doc-grid {
+    grid-template-columns: minmax(0, 1.4fr) 4rem minmax(0, 0.55fr) minmax(0, 0.75fr)
+        minmax(0, 0.9fr) calc(2 * var(--touch-min) + 0.35rem);
+}
+
+.aircraft-doc-grid > * {
+    min-width: 0;
+}
+
+.aircraft-doc-columns {
+    color: #ffffff;
+    background: #00030a;
+    border-radius: 1.15rem 1.15rem 0 0;
+    font-size: var(--font-size-base);
+    font-weight: 750;
+}
+
+.aircraft-doc-row {
+    position: relative;
+    min-height: 4.25rem;
+    color: #050505;
+    font-size: var(--font-size-compact);
+    font-weight: 650;
+}
+
+.aircraft-doc-row + .aircraft-doc-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: calc(0.85rem + var(--document-icon-size) + var(--document-icon-gap)) 0.85rem;
+    border-top: 1px solid var(--document-divider);
+    pointer-events: none;
+}
+
+.aircraft-doc-row:last-child { border-radius: 0 0 1.15rem 1.15rem; }
+
+@media (hover: hover) {
+    .aircraft-doc-row:has(.aircraft-doc-open):hover { background: #f7faff; }
+}
+
+.aircraft-doc-name {
+    display: flex;
+    align-items: center;
+    gap: var(--document-icon-gap);
+}
+
+.aircraft-doc-icon {
+    flex: 0 0 var(--document-icon-size);
+    display: grid;
+    place-items: center;
+    height: var(--document-icon-size);
+    border-radius: 0.72rem;
+    font-size: var(--document-font-icon);
+}
+
+.aircraft-doc-icon--zip, .aircraft-doc-tag--zip { color: #194884; background: #e8f2ff; }
+.aircraft-doc-icon--pdf, .aircraft-doc-tag--pdf { color: #9b2538; background: #fcebee; }
+.aircraft-doc-icon--folder, .aircraft-doc-tag--folder { color: #74480a; background: #fff2d8; }
+.aircraft-doc-icon--file, .aircraft-doc-tag--file { color: #435366; background: #edf2f7; }
+
+.aircraft-doc-identity {
+    min-width: 0;
+}
+
+.aircraft-doc-identity strong {
+    font-size: var(--font-size-card-title);
+    overflow-wrap: anywhere;
+}
+
+.aircraft-doc-identity small {
+    display: block;
+    overflow: hidden;
+    color: var(--document-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.aircraft-documents :is(.aircraft-doc-identity, .aircraft-doc-status) > small {
+    font-size: var(--document-font-meta);
+}
+
+.aircraft-doc-tag {
+    display: inline-block;
+    padding: 0.2rem 0.45rem;
+    border-radius: 999px;
+    font-size: var(--document-font-meta);
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.aircraft-doc-status-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--document-muted);
+    font-size: var(--font-size-control);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.aircraft-doc-status-label--ready { color: #14633a; }
+.aircraft-doc-status-label--pending { color: #74480a; }
+.aircraft-doc-status-label--failed { color: #9b2538; }
+
+:is(.aircraft-doc-status-label--ready, .aircraft-doc-status-label--pending, .aircraft-doc-status-label--failed)::before {
+    content: "";
+    flex: 0 0 0.375rem;
+    height: 0.375rem;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.aircraft-doc-status small {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--document-muted);
+}
+
+.aircraft-doc-revision,
+.aircraft-doc-date {
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.aircraft-doc-mobile-meta {
+    display: none;
+    color: var(--document-muted);
+    font-size: var(--font-size-control);
+    overflow-wrap: anywhere;
+}
+
+.aircraft-doc-actions {
+    display: flex;
+    justify-content: end;
+    gap: 0.35rem;
+}
+
+.aircraft-doc-open,
+.aircraft-doc-more > summary {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 0.7rem;
+    color: var(--chrome-accent);
+    text-decoration: none;
+    font-weight: 750;
+}
+
+/* Keep one accessible Open link while making the entire document row a target. */
+.aircraft-doc-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.aircraft-doc-open:focus-visible::after {
+    outline: 2px solid var(--chrome-accent);
+    outline-offset: -2px;
+}
+
+.aircraft-doc-more { position: relative; z-index: 1; }
+.aircraft-doc-more[open] { z-index: 5; }
+.aircraft-doc-more > summary { list-style: none; cursor: pointer; }
+.aircraft-doc-more > summary::-webkit-details-marker { display: none; }
+
+.aircraft-doc-open:hover,
+.aircraft-doc-more > summary:hover,
+.aircraft-doc-more[open] > summary {
+    color: #003f87;
+    background: #daeaff;
+}
+
+.aircraft-doc-action-menu {
+    position: absolute;
+    z-index: 5;
+    inset: calc(100% + 0.25rem) 0 auto auto;
+    width: 10rem;
+    padding: 0.25rem;
+    background: var(--chrome-surface);
+    border: 1px solid var(--document-divider);
+    border-radius: 0.85rem;
+    box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.13);
+}
+
+.aircraft-doc-action-menu form { margin: 0; }
+
+.aircraft-doc-action-menu :is(a, button) {
+    width: 100%;
+    min-height: var(--touch-min);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.375rem 0.5rem;
+    color: var(--chrome-ink);
+    background: transparent;
+    border: 0;
+    border-radius: 0.55rem;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+}
+
+.aircraft-doc-action-menu :is(a, button):hover { background: var(--chrome-accent-soft); }
+.aircraft-doc-action-menu .aircraft-doc-action-danger { color: #9b2538; }
+
+.aircraft-documents-empty {
+    padding: 2rem 1rem;
+    color: var(--document-muted);
+    text-align: center;
+}
+
+.aircraft-documents-empty i { font-size: var(--document-font-emblem); }
+.aircraft-documents-empty h2 { margin: 0.5rem 0; color: var(--chrome-ink); font-size: var(--font-size-card-title); }
+.aircraft-documents-empty p { margin: 0; }
+
+/* Use the stacked summary on phones and tablets where a full table is cramped. */
+@media (max-width: 62rem) {
+    .aircraft-doc-uploads,
+    .aircraft-doc-columns,
+    .aircraft-doc-desktop {
+        display: none;
+    }
+
+    .aircraft-doc-uploads--with-parent {
+        display: flex;
+    }
+
+    .aircraft-doc-uploads--with-parent > :not(.aircraft-doc-parent) {
+        display: none;
+    }
+
+    .aircraft-doc-row {
+        grid-template:
+            "name actions" auto
+            "meta actions" auto
+            / minmax(0, 1fr) auto;
+        gap: 0.25rem 0.4rem;
+        padding: 0.65rem;
+    }
+
+    .aircraft-doc-table--admin .aircraft-doc-row {
+        grid-template:
+            "name format actions" auto
+            "meta meta actions" auto
+            / minmax(0, 1fr) auto auto;
+    }
+
+    .aircraft-doc-row + .aircraft-doc-row::before {
+        inset-inline-start: calc(0.65rem + var(--document-icon-size) + var(--document-icon-gap));
+    }
+
+    .aircraft-doc-columns + .aircraft-doc-row { border-radius: 1.15rem 1.15rem 0 0; }
+    .aircraft-doc-columns + .aircraft-doc-row:last-child { border-radius: 1.15rem; }
+    .aircraft-doc-name { grid-area: name; }
+    .aircraft-doc-format { grid-area: format; }
+    .aircraft-doc-actions { grid-area: actions; gap: 0.15rem; }
+
+    .aircraft-doc-mobile-meta {
+        grid-area: meta;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.45rem;
+        padding-inline-start: calc(var(--document-icon-size) + var(--document-icon-gap));
+    }
+
+    .aircraft-doc-mobile-meta small { display: none; }
+}

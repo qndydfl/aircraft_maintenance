@@ -926,108 +926,35 @@ body.manual-workspace-resizing {
 
 .manual-workspace-chapter-group-header {
     width: 100%;
-    min-height: 2.8rem;
-    display: grid;
-    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.65rem;
-    background: rgba(226, 232, 240, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.24);
-    border-radius: 0.6rem;
+    text-align: left;
 }
 
-.manual-workspace-chapter-group-header:hover {
-    background: #e0ecff;
-    border-color: rgba(37, 99, 235, 0.3);
-}
-
-/* IPC headings stay above the active section, within their own expanded group. */
+/* Keep the ATA group above the selected section and its PDF outline. */
 .manual-workspace-chapter-group:has(> .manual-workspace-chapter-group-items:not([hidden]) .manual-workspace-chapter.is-active)
     > .manual-workspace-chapter-group-header {
     position: sticky;
     top: 0;
     z-index: 2;
-    background: #e2e8f0;
 }
 
-.manual-workspace-chapter-group-toggle {
-    width: 1.5rem;
-    height: 1.5rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    color: #475569;
-    background: transparent;
-    border: 0;
-    border-radius: 999rem;
+/* Match the sidebar while keeping scrolled rows from showing through. */
+.manual-workspace-chapter-group:has(> .manual-workspace-chapter-group-items:not([hidden]) .manual-workspace-chapter.is-active)
+    > .manual-workspace-chapter-group-header:not(:hover, :focus-visible) {
+    background: var(--chrome-page);
 }
 
-.manual-workspace-chapter-group-toggle:hover,
-.manual-workspace-chapter-group-toggle:focus-visible {
-    color: #1d4ed8;
-    background: rgba(37, 99, 235, 0.12);
-}
-
-.manual-workspace-chapter-group-parent {
-    grid-column: 2 / 4;
-    min-width: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.4rem;
-    color: #1e293b;
-    text-decoration: none;
-}
-
-.manual-workspace-chapter-group-parent-static {
-    width: 100%;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    text-align: left;
-}
-
-.manual-workspace-chapter-group-parent:hover,
-.manual-workspace-chapter-group-parent:focus-visible,
-.manual-workspace-chapter-group-parent.is-active {
-    color: #1d4ed8;
-}
-
-.manual-workspace-chapter-group-parent strong.manual-workspace-chapter-group-label {
-    min-width: 0;
-    display: block;
-    font-size: var(--font-size-sm);
-    font-weight: 900;
-    line-height: 1.3;
+.manual-workspace-chapter-main strong.manual-workspace-chapter-group-label {
+    white-space: normal;
     overflow-wrap: anywhere;
-    overflow: visible !important;
-    text-overflow: clip !important;
-    white-space: normal !important;
 }
 
-.manual-workspace-chapter-group-toggle[aria-expanded="true"]
-    > .manual-workspace-arrow {
+.manual-workspace-chapter-group-header[aria-expanded="true"] .manual-workspace-arrow {
     transform: rotate(90deg);
-}
-
-.manual-workspace-chapter-group-count {
-    min-width: 1.8rem;
-    padding: 0.2rem 0.4rem;
-    color: #475569;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(148, 163, 184, 0.28);
-    border-radius: 999rem;
-    font-size: var(--font-size-2xs);
-    font-weight: 900;
-    text-align: center;
 }
 
 .manual-workspace-chapter-group-items {
     margin-left: 0.75rem;
     padding: 0.3rem 0 0.1rem 0.45rem;
-    border-left: 1px solid rgba(100, 116, 139, 0.3);
 }
 
 .manual-workspace-chapter-group-items[hidden] {
@@ -1066,7 +993,7 @@ body.manual-workspace-resizing {
         box-shadow 140ms ease;
 }
 
-.manual-workspace-chapter:hover {
+.manual-workspace-chapter:is(:hover, :focus-visible) {
     color: #0f172a;
     background: #ffffff;
     border-color: rgba(148, 163, 184, 0.28);
@@ -1248,12 +1175,6 @@ button.manual-workspace-subchapter:focus-visible {
     color: #64748b;
     font-size: var(--font-size-2xs);
     line-height: 1.35;
-}
-
-.manual-workspace-open {
-    color: #94a3b8;
-    font-size: var(--font-size-md);
-    font-weight: 900;
 }
 
 .manual-workspace-chapter-tail {

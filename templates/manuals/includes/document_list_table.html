@@ -1,0 +1,70 @@
+{% if manual_items %}
+<div class="aircraft-doc-table{% if user.is_superuser %} aircraft-doc-table--admin{% endif %}" role="table" aria-labelledby="aircraft-documents-title">
+    <div class="aircraft-doc-grid aircraft-doc-columns" role="row">
+        <span role="columnheader">매뉴얼</span>
+        {% if user.is_superuser %}<span role="columnheader">형식</span>{% endif %}
+        <span role="columnheader">Rev.</span>
+        <span role="columnheader">개정일</span>
+        {% if user.is_superuser %}<span role="columnheader">상태</span>{% endif %}
+        <span role="columnheader">작업</span>
+    </div>
+    {% for item in manual_items %}
+    <div class="aircraft-doc-grid aircraft-doc-row" role="row">
+        <div class="aircraft-doc-name" role="rowheader">
+            <span class="aircraft-doc-icon aircraft-doc-icon--{{ item.format_class }}" aria-hidden="true">
+                <i class="bi {% if item.format_class == "folder" %}bi-folder2-open{% elif item.format_class == "zip" %}bi-file-earmark-zip{% else %}bi-file-earmark-text{% endif %}"></i>
+            </span>
+            <div class="aircraft-doc-identity">
+                <strong>{{ item.title }}</strong>
+                {% if item.name and item.name != item.title %}
+                <small>{{ item.name }}</small>
+                {% endif %}
+                {% if item.description %}
+                <small title="{{ item.description }}">{{ item.description }}</small>
+                {% endif %}
+            </div>
+        </div>
+        {% if user.is_superuser %}
+        <div class="aircraft-doc-format" role="cell">
+            <span class="aircraft-doc-tag aircraft-doc-tag--{{ item.format_class }}">{{ item.format_label }}</span>
+        </div>
+        {% endif %}
+        <div class="aircraft-doc-revision aircraft-doc-desktop" role="cell">{{ item.revision_no|default:"—" }}</div>
+        <div class="aircraft-doc-date aircraft-doc-desktop" role="cell">{{ item.revision_date|default:"—" }}</div>
+        {% if user.is_superuser %}
+        <div class="aircraft-doc-status aircraft-doc-desktop" role="cell">
+            {% include "manuals/includes/aircraft_document_status.html" %}
+            {% if item.uploaded_at %}
+            <small>등록 {{ item.uploaded_at|date:"Y-m-d" }}</small>
+            {% endif %}
+        </div>
+        {% endif %}
+        <div class="aircraft-doc-mobile-meta" role="cell">
+            {% if item.revision_no %}<span>Rev. {{ item.revision_no }}</span>{% endif %}
+            {% if item.revision_date %}<span>{{ item.revision_date }}</span>{% endif %}
+            {% if user.is_superuser %}{% include "manuals/includes/aircraft_document_status.html" %}{% endif %}
+        </div>
+        <div class="aircraft-doc-actions" role="cell">
+            {% if item.open_url %}
+            <a class="aircraft-doc-open" href="{{ item.open_url }}"
+                {% if item.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+                aria-label="Open {{ item.title }}{% if item.format_class == "folder" %} Folder{% endif %}">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </a>
+            {% endif %}
+            {% if item.download_url or item.edit_url or item.delete_url or item.upload_url %}
+            {% include "manuals/includes/aircraft_document_actions.html" %}
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="aircraft-documents-empty">
+    <i class="bi bi-journal-text" aria-hidden="true"></i>
+    <h2>{{ document_empty_title }}</h2>
+    {% if user.is_superuser and document_empty_hint %}
+    <p>{{ document_empty_hint }}</p>
+    {% endif %}
+</div>
+{% endif %}

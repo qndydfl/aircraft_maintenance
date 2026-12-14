@@ -1,0 +1,31 @@
+{% for entry in entries %}
+    {% if entry.is_group %}
+    <div class="manual-workspace-chapter-group" data-chapter-group>
+        <button type="button" class="manual-workspace-chapter manual-workspace-chapter-group-header"
+            data-chapter-group-toggle aria-expanded="false" aria-controls="chapter-group-{{ forloop.counter }}">
+            <span class="manual-workspace-chapter-main">
+                <strong class="manual-workspace-chapter-group-label">{{ entry.label }}</strong>
+            </span>
+            <span class="manual-workspace-chapter-tail">
+                <span class="manual-workspace-match-count manual-workspace-chapter-group-count">{{ entry.count }}</span>
+                <span class="manual-workspace-arrow" aria-hidden="true">›</span>
+            </span>
+        </button>
+        <div id="chapter-group-{{ forloop.counter }}" class="manual-workspace-chapter-group-items" hidden>
+            {% for chapter in entry.items %}
+                {% include "manuals/includes/zip_chapter_row.html" %}
+            {% endfor %}
+        </div>
+    </div>
+    {% elif entry.item.pk %}
+        {% include "manuals/includes/zip_chapter_row.html" with chapter=entry.item %}
+    {% endif %}
+{% empty %}
+    {% if q %}
+    <div class="manual-workspace-empty">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <strong>No PDF matches</strong>
+        <span>No indexed PDF page contains "{{ q }}".</span>
+    </div>
+    {% endif %}
+{% endfor %}

@@ -1,258 +1,54 @@
-{% extends 'base.html' %} 
-{% load static %} 
+{% extends 'base.html' %}
+{% load static %}
+
 {% block title %}{{ page_title }} | Manual Portal{% endblock title %}
-{% block body_class %} detail-page other-manual-detail-page {% endblock body_class %} 
+{% block body_class %}detail-page other-manual-detail-page{% endblock body_class %}
 {% block css %}
-<link href="{% static 'css/manual_detail.css' %}?v=20261205-typography1" rel="stylesheet" />
-{% endblock css %} 
+<link href="{% static 'css/aircraft_manual_detail.css' %}?v=7" rel="stylesheet" />
+{% endblock css %}
 
 {% block navbar_content %}
 <div class="app-navbar-page-content">
-    
     <div class="app-navbar-title">
         <h2 class="page-title mb-2">{{ page_title }}</h2>
     </div>
-
-    <div class="page-actions">
-        {% if user.is_superuser %}
-        <a
-            href="{% url 'other_manual_folder_create' %}?category={{ category.pk }}&path={{ current_folder_path|urlencode }}"
-            class="btn btn-outline-primary app-action-btn desktop-only-btn"
-        >
-            New Folder
-        </a>
-
-        <a
-            href="{% url 'other_manual_file_create' %}?category={{ category.pk }}&path={{ current_folder_path|urlencode }}"
-            class="btn btn-outline-success app-action-btn desktop-only-btn"
-        >
-            Add File
-        </a>
-
-        <a
-            href="{% url 'other_manual_folder_upload' %}?category={{ category.pk }}&path={{ current_folder_path|urlencode }}"
-            class="btn btn-primary app-action-btn desktop-only-btn"
-        >
-            Upload ZIP / Folder
-        </a>
-
-        {% if not current_folder_path %}<a
-            href="{% url 'other_manual_category_update' category.pk %}"
-            class="btn btn-outline-warning app-action-btn desktop-only-btn"
-        >
-            Edit Folder
-        </a>
-
-        <a
-            href="{% url 'other_manual_category_delete' category.pk %}"
-            class="btn btn-outline-danger app-action-btn desktop-only-btn"
-        >
-            Delete Folder
-        </a>
-        {% endif %}
-        {% endif %}
-    </div>
     {% include 'includes/navbar_ending.html' %}
 </div>
-{% endblock navbar_content %} 
+{% endblock navbar_content %}
 
 {% block inner_content %}
+<section class="aircraft-documents" aria-labelledby="aircraft-documents-title">
+    {% include "manuals/includes/document_list_header.html" with document_title=page_title document_icon="bi-folder2-open" document_count_label="항목" %}
 
-<div class="row g-3 g-md-4 justify-content-center other-manual-content-grid">
-    {% for folder in folder_entries %}
-    <div class="col-6 col-sm-6 col-lg-3">
-        <div class="card portal-card portal-detail-card other-manual-folder-card h-100 shadow-sm">
-            <div class="card-body">
-                <div class="portal-detail-card-header">
-                    <div>
-                        <p class="portal-detail-eyebrow mb-1">OTHER FOLDER</p>
-                        <h5 class="portal-detail-title mb-0">{{ folder.name }}</h5>
-                    </div>
-                    <span class="other-manual-folder-card-icon"><i class="bi bi-folder-fill"></i></span>
-                </div>
-
-                {% if folder.uploaded_at %}
-                <p class="text-muted small manual-uploaded">
-                    Uploaded: {{ folder.uploaded_at|date:"Y-m-d H:i" }}
-                </p>
-                {% endif %}
-                
-                <div class="manual-badge-wrap mb-3">
-                    <span class="badge bg-success manual-badge">
-                        {{ folder.file_count }} FILES
-                    </span>
-                    <span class="badge bg-primary manual-badge">
-                        {{ folder.folder_count }} FOLDERS
-                    </span>
-                </div>                
-
-                <div class="portal-detail-button-group">
-                    <a href="{{ folder.open_url }}"
-                        class="btn btn-primary app-card-btn w-100"
-                    >
-                        Open
-                    </a>
-                    {% if user.is_superuser %}
-                    <a href="{% url 'other_manual_folder_delete' category.pk %}?path={{ folder.path|urlencode }}" class="btn btn-outline-danger app-card-btn w-100">
-                        Delete
-                    </a>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-    </div>
-    {% endfor %}
-
-    {% for file in display_files %}
-
-    <div class="col-6 col-sm-6 col-lg-3">
-        <div class="card portal-card portal-detail-card h-100 shadow-sm">
-            <div class="card-body">
-                <div class="portal-detail-card-header">
-                    <div>
-                        <div class="other-manual-file-type-row">
-                            <p class="portal-detail-eyebrow mb-1">OTHER FILE</p>
-                            <span class="portal-detail-pill ready-pill other-file-ready-mobile">
-                                READY
-                            </span>
-                        </div>
-
-                        <h5 class="portal-detail-title mb-0">
-                            {{ file.title }}
-                        </h5>
-                    </div>
-
-                    <span class="portal-detail-pill ready-pill other-file-ready-desktop">
-                        READY
-                    </span>
-                </div>
-
-                {% if file.display_revision_no or file.display_revision_date_text %}
-                <p class="revision-info">
-                    {% if file.display_revision_no %} Rev {{ file.display_revision_no }} {% endif %} {% if file.display_revision_date_text %} · {{ file.display_revision_date_text }} {% endif %}
-                </p>
-                {% endif %}
-
-                <p class="text-muted small manual-uploaded">
-                    Uploaded: {{ file.uploaded_at|date:"Y-m-d H:i" }}
-                </p>
-
-                {% if file.is_pdf %}
-                <p class="small mb-3">
-                    {% if file.is_indexed_pdf %}
-                    <span class="badge bg-success manual-badge"> INDEXED </span>
-                    {{ file.indexed_page_count }} page(s) {% else %}
-                    <span class="badge bg-warning text-dark manual-badge">
-                        NOT INDEXED
-                    </span>
-                    {% endif %}
-                </p>
-                {% endif %} {% if file.description %}
-                <p class="portal-detail-note">{{ file.description }}</p>
-                {% endif %}
-
-                <div class="portal-detail-button-group">
-                    <div
-                        class="portal-detail-button-grid manual-primary-actions"
-                    >
-                        {% if file.is_pdf %}
-                        <a
-                            href="{% url 'other_manual_file_pdf_viewer' file.pk %}?back={{ request.get_full_path|urlencode }}"
-                            class="btn btn-primary app-card-btn mobile-show-btn"
-                        >
-                            Open
-                        </a>
-                        {% else %}
-                        <a
-                            href="{{ file.file.url }}"
-                            target="_blank"
-                            class="btn btn-primary app-card-btn mobile-show-btn"
-                        >
-                            Open
-                        </a>
-                        {% endif %}
-
-                        <a
-                            href="{{ file.file.url }}"
-                            download
-                            class="btn btn-success app-card-btn mobile-show-btn mobile-download-btn"
-                        >
-                            Download
-                        </a>
-                    </div>
-
-                    {% if user.is_superuser %}
-                    <div
-                        class="portal-detail-button-grid desktop-only-btn-group"
-                    >
-                        <a
-                            href="{% url 'other_manual_file_update' file.pk %}"
-                            class="btn btn-warning app-card-btn"
-                        >
-                            Edit
-                        </a>
-
-                        <a
-                            href="{% url 'other_manual_file_delete' file.pk %}"
-                            class="btn btn-danger app-card-btn"
-                        >
-                            Delete
-                        </a>
-                    </div>
-
-                    {% if file.is_pdf %}
-                    <form
-                        method="post"
-                        action="{% url 'other_manual_file_reindex' file.pk %}"
-                        class="desktop-only-btn-group"
-                        data-loading-title="Re-indexing OTHER File"
-                        data-loading-message="Converting file, running OCR when needed, and rebuilding search index..."
-                    >
-                        {% csrf_token %}
-
-                        <button
-                            type="submit"
-                            class="btn btn-outline-info w-100 app-card-btn"
-                        >
-                            Re-index PDF
-                        </button>
-                    </form>
-                    {% endif %} {% endif %}
-                </div>
-            </div>
-        </div>
-    </div>
-
-    {% endfor %}
-
-    {% if not has_items %}
-    <div class="col-12">
-        <div
-            class="card portal-card portal-detail-card portal-detail-empty-card shadow-sm"
-        >
-            <div class="card-body text-center">
-                <p class="portal-detail-note mb-3">
-                    이 폴더에 등록된 파일이 없습니다.
-                </p>
-
-                {% if user.is_superuser %}
-                <a
-                    href="{% url 'other_manual_folder_create' %}?category={{ category.pk }}&path={{ current_folder_path|urlencode }}"
-                    class="btn btn-outline-primary app-card-btn me-2"
-                >
-                    New Folder
-                </a>
-                <a
-                    href="{% url 'other_manual_file_create' %}?category={{ category.pk }}&path={{ current_folder_path|urlencode }}"
-                    class="btn btn-success app-card-btn"
-                >
-                    Add File
-                </a>
-                {% endif %}
-            </div>
-        </div>
-    </div>
+    {% if current_folder_path or user.is_superuser %}
+    <nav class="aircraft-doc-uploads{% if current_folder_path %} aircraft-doc-uploads--with-parent{% endif %}" aria-label="폴더 탐색 및 관리">
+        {% if current_folder_path %}
+        <a class="aircraft-doc-parent" href="{{ back_url }}">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i> 상위 폴더
+        </a>
+        {% endif %}
+        {% if user.is_superuser %}
+        <a href="{% url 'other_manual_folder_create' %}?category={{ category.pk }}&amp;path={{ current_folder_path|urlencode }}">
+            <i class="bi bi-folder-plus" aria-hidden="true"></i> New Folder
+        </a>
+        <a href="{% url 'other_manual_file_create' %}?category={{ category.pk }}&amp;path={{ current_folder_path|urlencode }}">
+            <i class="bi bi-file-earmark-plus" aria-hidden="true"></i> Add File
+        </a>
+        <a href="{% url 'other_manual_folder_upload' %}?category={{ category.pk }}&amp;path={{ current_folder_path|urlencode }}">
+            <i class="bi bi-upload" aria-hidden="true"></i> Upload ZIP / Folder
+        </a>
+        {% if not current_folder_path %}
+        <a href="{% url 'other_manual_category_update' category.pk %}">
+            <i class="bi bi-pencil-square" aria-hidden="true"></i> Edit Folder
+        </a>
+        <a href="{% url 'other_manual_category_delete' category.pk %}">
+            <i class="bi bi-trash" aria-hidden="true"></i> Delete Folder
+        </a>
+        {% endif %}
+        {% endif %}
+    </nav>
     {% endif %}
-</div>
 
+    {% include "manuals/includes/document_list_table.html" with document_empty_title="이 폴더에 등록된 파일이 없습니다." document_empty_hint="Add File 또는 Upload ZIP / Folder로 파일을 등록해 주세요." %}
+</section>
 {% endblock inner_content %}

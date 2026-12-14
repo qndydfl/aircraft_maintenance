@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
+from urllib.parse import urlencode
 import zipfile
 
 from django.contrib import admin
@@ -649,6 +650,55 @@ class ManualTypeAdminTests(TestCase):
         )
 
 
+class ManualLibraryMetadataVisibilityTests(TestCase):
+    def test_only_admins_see_common_and_other_format_and_status(self):
+        user = get_user_model().objects.create_user(username="library-reader")
+        self.client.force_login(user)
+        aircraft = Aircraft.objects.create(maker="BOEING", name="B777")
+        common = CommonManualCategory.objects.create(name="Common guidance", code="GUIDANCE")
+        common_file = CommonManualFile.objects.create(
+            category=common, title="Common checklist", file="common/checklist.pdf",
+        )
+        CommonManualPDFPage.objects.create(common_file=common_file, page_number=1, text="Checklist")
+        other = OtherManualCategory.objects.get(aircraft=aircraft, manual_type="OTHER")
+        other_file = OtherManualFile.objects.create(
+            category=other, title="Other supplement", file="other/supplement.pdf",
+        )
+        library_url = reverse("manual_home")
+        common_url = reverse("common_manual_category_detail", args=[common.pk])
+        other_url = reverse("other_manual_category_detail", args=[other.pk])
+
+        for is_admin in (False, True):
+            with self.subTest(is_admin=is_admin):
+                user.is_superuser = is_admin
+                user.save(update_fields=["is_superuser"])
+                check = self.assertContains if is_admin else self.assertNotContains
+                library = self.client.get(library_url)
+                check(library, '<span class="aircraft-type-pill"> PDF </span>')
+                check(library, '<span class="aircraft-type-pill">OTHER</span>')
+                self.assertContains(library, f'href="{common_url}"')
+                self.assertContains(library, f'href="{other_url}"')
+                common_detail = self.client.get(common_url)
+                check(common_detail, "검색 가능")
+                self.assertContains(common_detail, '<h1 id="aircraft-documents-title">Common guidance</h1>', html=True)
+                other_detail = self.client.get(other_url)
+                check(other_detail, "미인덱싱")
+                self.assertContains(other_detail, '<h1 id="aircraft-documents-title">Other Manuals</h1>', html=True)
+                for response, detail_url, name, file in (
+                    (common_detail, common_url, "common_manual_file_pdf_viewer", common_file),
+                    (other_detail, other_url, "other_manual_file_pdf_viewer", other_file),
+                ):
+                    self.assertContains(response, "aircraft-doc-table")
+                    self.assertContains(response, f'aria-label="Open {file.title}"')
+                    viewer_url = reverse(name, args=[file.pk]) + "?" + urlencode({"back": detail_url})
+                    self.assertContains(response, f'href="{viewer_url}"')
+                    self.assertContains(response, f'href="{file.file.url}" download')
+                    self.assertContains(response, "Download")
+                    self.assertNotContains(response, "<span>Open</span>")
+                    check(response, '<span role="columnheader">형식</span>')
+                    check(response, '<span role="columnheader">상태</span>')
+
+
 class OtherManualFolderUploadTests(TestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_user(
@@ -811,6 +861,12 @@ class OtherManualFolderUploadTests(TestCase):
     def test_root_uses_common_title_and_opened_folder_uses_folder_title(self):
         self.category.name = "Uploaded Package Title"
         self.category.save(update_fields=["name"])
+        spreadsheet = OtherManualFile.objects.create(
+            category=self.category,
+            title="Inspection worksheet",
+            file="other/inspection.xlsx",
+            folder_path="Engineering/Forms",
+        )
         OtherManualFolder.objects.create(
             category=self.category,
             path="Engineering",
@@ -826,7 +882,8 @@ class OtherManualFolderUploadTests(TestCase):
 
         self.assertEqual(root_response.status_code, 200)
         self.assertEqual(root_response.context["page_title"], "Other Manuals")
-        self.assertContains(root_response, "Engineering")
+        self.assertContains(root_response, 'aria-label="Open Engineering Folder"')
+        self.assertContains(root_response, "aircraft-doc-table")
 
         folder_response = self.client.get(
             reverse("other_manual_folder_browse", args=[self.category.pk]),
@@ -835,6 +892,8 @@ class OtherManualFolderUploadTests(TestCase):
 
         self.assertEqual(folder_response.status_code, 200)
         self.assertEqual(folder_response.context["page_title"], "Engineering")
+        self.assertContains(folder_response, 'aria-label="Open Forms Folder"')
+        self.assertContains(folder_response, "상위 폴더")
         self.assertContains(
             folder_response,
             '<h2 class="page-title mb-2">Engineering</h2>',
@@ -848,6 +907,14 @@ class OtherManualFolderUploadTests(TestCase):
 
         self.assertEqual(nested_response.status_code, 200)
         self.assertEqual(nested_response.context["page_title"], "Forms")
+        self.assertContains(
+            nested_response,
+            f'<a class="aircraft-doc-open" href="{spreadsheet.file.url}" target="_blank" rel="noopener" '
+            'aria-label="Open Inspection worksheet"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>',
+            html=True,
+        )
+        parent_url = reverse("other_manual_folder_browse", args=[self.category.pk]) + "?path=Engineering"
+        self.assertContains(nested_response, f'class="aircraft-doc-parent" href="{parent_url}"')
         self.assertContains(
             nested_response,
             '<h2 class="page-title mb-2">Forms</h2>',
@@ -996,7 +1063,7 @@ class OtherManualFolderUploadTests(TestCase):
                     )
                 )
                 self.assertContains(detail_response, "Maintenance")
-                self.assertContains(detail_response, "OTHER FOLDER")
+                self.assertContains(detail_response, "aircraft-doc-tag--folder")
                 self.assertContains(detail_response, "Open")
 
                 maintenance_response = self.client.get(
@@ -1118,6 +1185,68 @@ class AircraftManualAccessTests(TestCase):
         self.assertIn("CDL", manual_types)
         self.assertNotIn("WDM", manual_types)
         self.assertNotContains(response, "등록된 매뉴얼이 없습니다.")
+
+    def test_aircraft_document_list_shows_formats_status_and_preserves_permissions(self):
+        aircraft = Aircraft.objects.create(name="B777", maker="BOEING")
+        package = ManualPackage.objects.create(
+            aircraft=aircraft, manual_type="AMM",
+            zip_file="manual_packages/b777.zip", revision_no="05",
+            revision_date_text="2026-12-10",
+        )
+        ReindexJob.objects.create(
+            target_type=ReindexJob.TARGET_MANUAL_PACKAGE, target_id=package.pk,
+            status=ReindexJob.STATUS_QUEUED,
+        )
+        manual = ManualFile.objects.create(
+            aircraft=aircraft, manual_type="MEL", file="manuals/b777-mel.pdf",
+        )
+        ManualFilePDFPage.objects.create(manual_file=manual, page_number=1, text="MEL")
+        folder = OtherManualCategory.objects.get(aircraft=aircraft, manual_type="OTHER")
+        OtherManualFile.objects.create(
+            category=folder, title="Supplement", file="manuals/supplement.txt",
+        )
+        url = reverse("aircraft_manual_detail", args=[aircraft.pk])
+        self.client.force_login(self.user)
+        response = self.client.get(url)
+        self.assertContains(response, 'class="aircraft-doc-table"')
+        self.assertContains(response, 'class="aircraft-documents-emblem"')
+        self.assertContains(response, 'aria-label="Open AMM"')
+        self.assertNotContains(response, '<span>Open</span>')
+        self.assertContains(response, "2026-12-10")
+        self.assertNotContains(response, '<span role="columnheader">형식</span>')
+        self.assertNotContains(response, '<span role="columnheader">상태</span>')
+        self.assertNotContains(response, 'class="aircraft-doc-format"')
+        self.assertNotContains(response, "검색 준비 중")
+        self.assertNotContains(response, "검색 가능")
+        self.assertNotContains(response, "1개 파일")
+        self.assertContains(response, reverse("manual_package_open", args=[package.pk]))
+        self.assertContains(response, reverse("manual_file_pdf_viewer", args=[manual.pk]))
+        self.assertContains(response, reverse("other_manual_category_detail", args=[folder.pk]))
+        self.assertContains(response, "Download")
+        self.assertNotContains(response, reverse("manual_package_reindex", args=[package.pk]))
+        self.assertNotContains(response, f'{reverse("manual_file_create")}?aircraft={aircraft.pk}')
+
+        self.assertContains(response, 'class="aircraft-doc-grid aircraft-doc-row"', count=3)
+        self.assertNotContains(response, 'class="aircraft-doc-filters"')
+        self.assertContains(
+            self.client.get(url, {"format": "pdf"}),
+            'class="aircraft-doc-grid aircraft-doc-row"',
+            count=3,
+        )
+
+        self.user.is_superuser = True
+        self.user.save(update_fields=["is_superuser"])
+        response = self.client.get(url)
+        self.assertContains(response, '<span role="columnheader">형식</span>')
+        self.assertContains(response, '<span role="columnheader">상태</span>')
+        self.assertContains(response, 'class="aircraft-doc-format"', count=3)
+        self.assertContains(response, "검색 준비 중")
+        self.assertContains(response, "검색 가능")
+        self.assertContains(response, "1개 파일")
+        self.assertContains(response, f'{reverse("manual_file_create")}?aircraft={aircraft.pk}')
+        self.assertContains(response, reverse("manual_package_reindex", args=[package.pk]))
+        self.assertContains(response, reverse("manual_file_delete", args=[manual.pk]))
+        self.assertContains(response, "csrfmiddlewaretoken")
 
     def test_wdm_and_ssm_are_valid_zip_package_types(self):
         aircraft = Aircraft.objects.create(name="B777", maker="BOEING")
@@ -2127,6 +2256,9 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.context["chapter_bookmarks"])
         self.assertContains(response, 'class="manual-workspace-chapter-entry"')
+        self.assertTemplateUsed(response, "manuals/includes/zip_chapter_row.html")
+        self.assertContains(response, '<strong>21-25</strong>', html=True)
+        self.assertContains(response, '<small title="Air Conditioning">Air Conditioning</small>', html=True)
 
     def test_chapter_list_keeps_zero_section_inside_ipc_group(self):
         self.package.manual_type = "IPC"
@@ -2276,8 +2408,12 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertIsNone(ata_22_group["parent"])
         self.assertEqual(ata_22_group["items"][0], representative)
         self.assertEqual(len(ata_22_group["items"]), 3)
-        self.assertContains(response, 'class="manual-workspace-chapter-group-header"')
-        self.assertContains(response, "list.css?v=20261213-chapter-type")
+        self.assertContains(response, 'class="manual-workspace-chapter manual-workspace-chapter-group-header"')
+        self.assertTemplateUsed(response, "manuals/includes/zip_chapter_row.html")
+        self.assertContains(response, '<strong>22-31___116</strong>', html=True)
+        self.assertContains(response, '<small title="Fuel">Fuel</small>', html=True)
+        self.assertContains(response, 'data-chapter-group-toggle', count=2)
+        self.assertContains(response, "list.css?v=20261214-chapter-colors")
         self.assertContains(response, "manual_chapter_workspace.js?v=20261213-menu-dock")
 
     def test_chapter_list_keeps_non_ipc_hyphen_task_direct(self):
@@ -2331,7 +2467,10 @@ class ManualPackageViewerMatchCountTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'class="manual-workspace-chapter-group-header"')
+        self.assertContains(response, 'class="manual-workspace-chapter manual-workspace-chapter-group-header"')
+        self.assertTemplateUsed(response, "manuals/includes/zip_chapter_row.html")
+        self.assertContains(response, '<strong>21-31___116</strong>', html=True)
+        self.assertContains(response, 'data-first-match-page="8"')
         self.assertContains(
             response,
             reverse("manual_chapter_pdf_viewer", kwargs={"pk": zero_section.pk}),

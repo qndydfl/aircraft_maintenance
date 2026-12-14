@@ -1,4 +1,4 @@
-const CACHE_NAME = "manual-portal-static-v286";
+const CACHE_NAME = "manual-portal-static-v295";
 
 const STATIC_ASSETS = [
     "/static/manifest.webmanifest",
@@ -9,6 +9,7 @@ const STATIC_ASSETS = [
     "/static/icons/maintenance-aircraft.svg",
     "/static/css/typography.css",
     "/static/css/base.css",
+    "/static/css/aircraft_manual_detail.css",
     "/static/css/calculator.css",
     "/static/css/delete.css",
     "/static/css/dispatch.css",

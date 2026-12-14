@@ -366,6 +366,51 @@ def get_aircraft_manual_items(aircraft):
     )
 
 
+def document_search_status(item, job):
+    if job and job.status in (ReindexJob.STATUS_QUEUED, ReindexJob.STATUS_PROCESSING):
+        item.update(index_label="검색 준비 중", index_class="pending")
+    elif job and job.status == ReindexJob.STATUS_FAILED:
+        item.update(index_label="인덱싱 실패", index_class="failed")
+    elif item.get("page_count"):
+        item.update(index_label="검색 가능", index_class="ready")
+    else:
+        item.update(index_label="미인덱싱", index_class="pending")
+
+
+def document_library_file_item(request, file, kind):
+    uses_viewer = kind == "common" or file.is_pdf
+    download_url = file.file.url if file.file else ""
+    if uses_viewer:
+        open_url = reverse(f"{kind}_manual_file_pdf_viewer", args=[file.pk])
+        open_url += "?" + urlencode({"back": request.get_full_path()})
+    else:
+        open_url = download_url
+
+    extension = file.file.name.rsplit("/", 1)[-1].rpartition(".")[2].upper() if file.file else ""
+    item = {
+        "title": file.title,
+        "description": file.description,
+        "format_label": extension or "파일",
+        "format_class": "pdf" if extension == "PDF" else "file",
+        "revision_no": file.display_revision_no,
+        "revision_date": file.display_revision_date_text,
+        "uploaded_at": file.uploaded_at,
+        "open_url": open_url,
+        "open_in_new_tab": not uses_viewer,
+        "download_url": download_url,
+    }
+    if request.user.is_superuser:
+        item["edit_url"] = reverse(f"{kind}_manual_file_update", args=[file.pk])
+        item["delete_url"] = reverse(f"{kind}_manual_file_delete", args=[file.pk])
+        if uses_viewer:
+            item["reindex_url"] = reverse(f"{kind}_manual_file_reindex", args=[file.pk])
+            item["reindex_label"] = "Re-index" if kind == "common" else "Re-index PDF"
+            item["index_loading_message"] = "Converting file, running OCR when needed, and rebuilding search index..."
+            item["page_count"] = file.indexed_total
+            document_search_status(item, file.latest_reindex_job)
+    return item
+
+
 class PortalHomeView(LoginRequiredMixin, TemplateView):
     """
     로그인 후 처음 표시되는 Manual Portal 메인 Dashboard.
@@ -526,7 +571,10 @@ class AircraftManualDetailView(LoginRequiredMixin, DetailView):
         )
 
         return Aircraft.objects.order_by("name").prefetch_related(
-            "manuals",
+            Prefetch(
+                "manuals",
+                queryset=ManualFile.objects.annotate(indexed_total=Count("pdf_pages")),
+            ),
             Prefetch("manual_packages", queryset=package_queryset),
             "other_categories",
             "other_categories__files",
@@ -537,10 +585,69 @@ class AircraftManualDetailView(LoginRequiredMixin, DetailView):
         context.update(get_manual_library_context())
         manual_items = get_aircraft_manual_items(self.object)
         context["manual_items"] = manual_items
+        context["document_eyebrow"] = f"{self.object.maker.title()} / {self.object.name}"
         context["manual_type_summary"] = " / ".join(
             item["type"] for item in manual_items
         )
+        for item in manual_items:
+            self.add_document_list_fields(item)
         return context
+
+    def add_document_list_fields(self, item):
+        item["title"] = item["type"]
+        if item["upload_mode"] == ManualType.UPLOAD_FOLDER:
+            folder = item["folder"]
+            item.update(
+                format_label="폴더",
+                format_class="folder",
+                open_url=reverse("other_manual_category_detail", args=[folder.pk]),
+            )
+            if self.request.user.is_superuser:
+                item["upload_url"] = reverse("other_manual_folder_upload") + "?" + urlencode({"category": folder.pk})
+                item["upload_label"] = f"Upload {item['type']}"
+            return
+
+        package = item["package"]
+        document = package or item["file"]
+        if not document:
+            return
+
+        item["revision_no"] = document.display_revision_no
+        item["revision_date"] = document.display_revision_date_text
+        item["uploaded_at"] = document.uploaded_at
+        item["description"] = getattr(document, "description", "")
+        if package:
+            item.update(
+                format_label="ZIP",
+                format_class="zip",
+                page_count=package.page_count(),
+                chapter_count=package.chapter_count(),
+                open_url=reverse("manual_package_open", args=[package.pk]),
+                download_url=package.zip_file.url if package.zip_file else "",
+            )
+        else:
+            is_pdf = item["upload_mode"] == ManualType.UPLOAD_PDF
+            item.update(
+                format_label="PDF" if is_pdf else "파일",
+                format_class="pdf",
+                page_count=document.indexed_total,
+                download_url=document.file.url if document.file else "",
+            )
+            if is_pdf:
+                back = urlencode({"back": self.request.get_full_path()})
+                item["open_url"] = reverse("manual_file_pdf_viewer", args=[document.pk]) + "?" + back
+            else:
+                item["open_url"] = item["download_url"]
+                item["open_in_new_tab"] = True
+
+        if self.request.user.is_superuser:
+            prefix = "manual_package" if package else "manual_file"
+            item["edit_url"] = reverse(f"{prefix}_update", args=[document.pk])
+            item["reindex_url"] = reverse(f"{prefix}_reindex", args=[document.pk])
+            item["delete_url"] = reverse(f"{prefix}_delete", args=[document.pk])
+            item["reindex_label"] = f"Re-index {item['format_label']}"
+        if item["format_label"] in ("PDF", "ZIP"):
+            document_search_status(item, document.latest_reindex_job)
 
 
 class DateCalculatorView(LoginRequiredMixin, TemplateView):
@@ -3157,11 +3264,18 @@ class CommonManualCategoryDetailView(LoginRequiredMixin, DetailView):
         context = super().get_context_data(**kwargs)
         back_url = self.request.GET.get("back", "").strip()
 
-        context["files"] = attach_latest_reindex_jobs(
-            CommonManualFile.objects.filter(category=self.object).order_by("title"),
-            lambda file: file,
-            ReindexJob.TARGET_COMMON_FILE,
-        )
+        files = CommonManualFile.objects.filter(category=self.object).order_by("title")
+        if self.request.user.is_superuser:
+            files = attach_latest_reindex_jobs(
+                files.annotate(indexed_total=Count("pdf_pages")),
+                lambda file: file,
+                ReindexJob.TARGET_COMMON_FILE,
+            )
+        context["files"] = files
+        context["manual_items"] = [
+            document_library_file_item(self.request, file, "common") for file in files
+        ]
+        context["document_eyebrow"] = "Common Manuals"
         context["back_url"] = back_url or reverse_lazy("home")
 
         return context
@@ -3611,11 +3725,13 @@ class OtherManualCategoryDetailView(LoginRequiredMixin, DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        files = attach_latest_reindex_jobs(
-            OtherManualFile.objects.filter(category=self.object).order_by("title"),
-            lambda file: file,
-            ReindexJob.TARGET_OTHER_FILE,
-        )
+        files = OtherManualFile.objects.filter(category=self.object).order_by("title")
+        if self.request.user.is_superuser:
+            files = attach_latest_reindex_jobs(
+                files.annotate(indexed_total=Count("pages")),
+                lambda file: file,
+                ReindexJob.TARGET_OTHER_FILE,
+            )
         current_path = self.get_folder_path()
         prefix = f"{current_path}/" if current_path else ""
         direct_files = []
@@ -3695,6 +3811,27 @@ class OtherManualCategoryDetailView(LoginRequiredMixin, DetailView):
         context["page_title"] = current_folder_name or (
             f"{self.object.manual_type.title()} Manuals"
         )
+        context["document_eyebrow"] = f"{self.object.aircraft.maker.title()} / {self.object.aircraft.name}"
+        folder_items = []
+        for entry in folder_entries:
+            item = {
+                **entry,
+                "title": entry["name"],
+                "format_label": "폴더",
+                "format_class": "folder",
+                "folder_file_count": entry["file_count"],
+                "child_folder_count": entry["folder_count"],
+            }
+            if self.request.user.is_superuser:
+                item["delete_url"] = (
+                    reverse("other_manual_folder_delete", args=[self.object.pk])
+                    + "?" + urlencode({"path": entry["path"]})
+                )
+            folder_items.append(item)
+        context["manual_items"] = folder_items + [
+            document_library_file_item(self.request, file, "other")
+            for file in context["display_files"]
+        ]
 
         if current_path:
             parent_path = current_path.rsplit("/", 1)[0] if "/" in current_path else ""

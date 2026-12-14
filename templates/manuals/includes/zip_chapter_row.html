@@ -1,0 +1,20 @@
+{% firstof chapter.task chapter.chapter__task as task %}
+{% firstof chapter.title chapter.chapter__title as title %}
+<div class="manual-workspace-chapter-entry">
+    <a href="{{ chapter.viewer_url }}"
+        class="manual-workspace-chapter{% if initial_chapter and chapter.pk == initial_chapter.pk %} is-active{% endif %}"
+        data-chapter-viewer-link data-chapter-id="{{ chapter.pk }}" data-chapter-task="{{ task }}"
+        {% if q %}data-first-match-page="{{ chapter.first_page }}" data-match-count="{{ chapter.match_count }}"{% endif %}
+        data-loading="false">
+        <span class="manual-workspace-chapter-main">
+            <strong>{{ task }}{% if q and chapter.chapter__subtask %}<span> / {{ chapter.chapter__subtask }}</span>{% endif %}</strong>
+            {% if title %}<small title="{{ title }}">{{ title }}</small>{% endif %}
+        </span>
+        <span class="manual-workspace-chapter-tail">
+            {% if q %}
+            <span class="manual-workspace-match-count" title="{{ chapter.match_count }} matching pages">{{ chapter.match_count }}</span>
+            {% endif %}
+            <span class="manual-workspace-arrow" aria-hidden="true">›</span>
+        </span>
+    </a>
+</div>

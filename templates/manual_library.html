@@ -235,7 +235,7 @@
                             </h5>
                         </div>
 
-                        <span class="aircraft-type-pill"> PDF </span>
+                        {% if user.is_superuser %}<span class="aircraft-type-pill"> PDF </span>{% endif %}
                     </div>
 
                     <div class="manual-badge-wrap">
@@ -297,7 +297,7 @@
                             <p class="aircraft-maker mb-1">{{ aircraft.maker }}</p>
                             <h5 class="aircraft-title mb-0">{{ aircraft.name }}</h5>
                         </div>
-                        <span class="aircraft-type-pill">OTHER</span>
+                        {% if user.is_superuser %}<span class="aircraft-type-pill">OTHER</span>{% endif %}
                     </div>
 
                     <div class="manual-badge-wrap">
@@ -308,7 +308,7 @@
                         <span class="badge bg-primary manual-badge">
                             {{ category.other_folder_count }} FOLDERS
                         </span>
-                        {% else %}
+                        {% elif user.is_superuser %}
                         <span class="badge bg-secondary manual-badge">
                             EMPTY
                         </span>

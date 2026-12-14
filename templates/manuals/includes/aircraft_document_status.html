@@ -1,0 +1,9 @@
+{% if item.format_class == "folder" %}
+    <span class="aircraft-doc-status-label">{{ item.folder_file_count }}개 파일</span>
+    {% if item.child_folder_count %}<small>{{ item.child_folder_count }}개 폴더</small>{% endif %}
+{% elif item.index_label %}
+    <span class="aircraft-doc-status-label aircraft-doc-status-label--{{ item.index_class }}">{{ item.index_label }}</span>
+    {% if item.chapter_count or item.page_count %}
+    <small>{% if item.chapter_count %}{{ item.chapter_count }}개 챕터{% endif %}{% if item.chapter_count and item.page_count %} · {% endif %}{% if item.page_count %}{{ item.page_count }}페이지{% endif %}</small>
+    {% endif %}
+{% endif %}
