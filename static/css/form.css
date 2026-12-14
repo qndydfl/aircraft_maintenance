@@ -61,6 +61,10 @@
     color: #0f172a;
 }
 
+.portal-form-section .form-label {
+    font-size: clamp(var(--font-size-label), 0.82rem + 0.25vw, var(--font-size-sm));
+}
+
 /* Guide Box */
 
 .portal-form-guide,

@@ -32,7 +32,7 @@
     }
 
     body:not(.pdf-viewer-page) .page-eyebrow,
-    body:not(.pdf-viewer-page, .login-page) .form-label,
+    body:not(.pdf-viewer-page, .login-page) .form-label:not(.portal-form-section *),
     body:not(.pdf-viewer-page) .badge,
     body:not(.pdf-viewer-page) .manual-badge,
     body:not(.pdf-viewer-page) .portal-list-badge,
