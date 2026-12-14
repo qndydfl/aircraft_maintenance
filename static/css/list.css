@@ -285,7 +285,6 @@ body.chapter-page .app-container > :last-child {
 /* =========================================================
    Table List
 ========================================================= */
-
 .portal-list-table {
     width: 100%;
     margin: 0;
@@ -301,19 +300,38 @@ body.chapter-page .app-container > :last-child {
 
     border-bottom: 1px solid rgba(203, 213, 225, 0.86);
 
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-compact);
     font-weight: 900;
     white-space: nowrap;
 }
 
 .portal-list-table tbody td {
     padding: 0.75rem;
-
     color: #334155;
-
     border-bottom: 1px solid rgba(226, 232, 240, 0.86);
-
     vertical-align: middle;
+}
+
+.table {
+    table-layout: fixed;
+}
+
+.portal-list-table tbody td, th {
+    /* overflow: hidden; */
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.portal-list-table tbody td .badge,
+.portal-list-table tbody td a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 5rem;
+    width: auto;
+    min-height: 2rem;
+    height: auto;
+    border-radius: 1rem;
 }
 
 .portal-list-table tbody tr:last-child td {
