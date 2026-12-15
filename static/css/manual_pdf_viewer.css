@@ -1673,7 +1673,7 @@ body.pdf-viewer-embedded .viewer-title-area {
 
     /* Release the mobile toolbar space once its search is accessible below. */
     .viewer-page:has(> .mobile-viewer-results > [data-viewer-result-controls]) > .viewer-commandbar,
-    .viewer-page[data-mobile-compact-viewer][data-mobile-pdf-search-ready] > .viewer-commandbar {
+    .viewer-page[data-mobile-pdf-search-ready] > .viewer-commandbar {
         display: none;
     }
 
@@ -1726,10 +1726,6 @@ body.pdf-viewer-embedded .viewer-title-area {
         min-width: 0;
         flex-shrink: 0;
         font-size: var(--viewer-dock-text-size);
-    }
-
-    [data-mobile-pdf-search-ready] .viewer-commandbar #viewer-mobile-search {
-        display: none !important;
     }
 
     .mobile-pdf-search-panel:not([hidden]) {

@@ -704,7 +704,7 @@ class ManualLibraryMetadataVisibilityTests(TestCase):
         ):
             with self.subTest(viewer=name):
                 viewer = self.client.get(reverse(name, args=[file.pk]))
-                self.assertContains(viewer, "data-mobile-compact-viewer", count=1)
+                self.assertContains(viewer, "manual_pdf_viewer.css?v=20261215-mobile-fullscreen")
                 self.assertContains(viewer, "data-mobile-viewer-search-toggle")
                 self.assertContains(viewer, 'id="mobile-page-current"')
 
@@ -1627,8 +1627,7 @@ class ManualFilePDFEndpointTests(TestCase):
         self.assertContains(response, 'data-mobile-viewer-menu-toggle')
         self.assertContains(response, 'data-mobile-viewer-menu hidden')
         self.assertContains(response, "mobile_viewer_nav.css?v=20261215-search-tray")
-        self.assertContains(response, "manual_pdf_viewer.css?v=20261215-library-fullscreen")
-        self.assertNotContains(response, "data-mobile-compact-viewer")
+        self.assertContains(response, "manual_pdf_viewer.css?v=20261215-mobile-fullscreen")
         self.assertContains(response, 'data-mobile-viewer-search-toggle')
         self.assertContains(response, 'aria-controls="mobile-pdf-search-panel"')
         self.assertContains(response, 'id="viewer-search-input"', count=1)
@@ -2579,6 +2578,18 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertContains(response, '<span id="mobile-page-current"> 25 </span>')
         self.assertEqual(response.headers["X-Frame-Options"], "SAMEORIGIN")
         self.assertIn("embedded=1", response.context["package_chapters_json"])
+
+    def test_direct_zip_chapter_has_shared_mobile_search_and_page_controls(self):
+        response = self.client.get(
+            reverse("manual_chapter_pdf_viewer", args=[self.content_chapter.pk]),
+            {"embedded": 1},
+        )
+
+        self.assertContains(response, "manual_pdf_viewer.css?v=20261215-mobile-fullscreen")
+        self.assertContains(response, 'id="viewer-search-input"', count=1)
+        self.assertContains(response, 'id="mobile-pdf-search-panel"')
+        self.assertContains(response, 'id="mobile-prev-page"', count=1)
+        self.assertContains(response, 'id="mobile-next-page"', count=1)
 
 
 class CommonManualCategoryFormTests(TestCase):
