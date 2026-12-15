@@ -86,8 +86,9 @@ body.aircraft-manage-page .manage-file-count-badge {
 }
 
 @media (max-width: 48rem) {
-    body.aircraft-manage-page .app-main > .app-container {
-        width: 100% !important;
+    /* Fill the content area with or without the shared sidebar wrapper. */
+    body.aircraft-manage-page :is(.app-main, .app-sidebar-content) > .app-container {
+        width: 100%;
         max-width: none;
         margin-inline: auto;
         padding-right: max(0.875rem, env(safe-area-inset-right)) !important;
@@ -95,15 +96,10 @@ body.aircraft-manage-page .manage-file-count-badge {
     }
 
     body.aircraft-manage-page .manage-tabs-wrap,
-    body.aircraft-manage-page .manage-tabs {
+    body.aircraft-manage-page .manage-tabs,
+    body.aircraft-manage-page .app-container > .portal-card {
         width: 100%;
-    }
-
-    body.aircraft-manage-page .manage-tabs-wrap,
-    body.aircraft-manage-page .app-main > .app-container > .portal-card {
-        max-width: 40rem;
-        margin-right: auto;
-        margin-left: auto;
+        max-width: none;
     }
 
     body.aircraft-manage-page .manage-tabs {

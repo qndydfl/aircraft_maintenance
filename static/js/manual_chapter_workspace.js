@@ -266,6 +266,16 @@ document.addEventListener("DOMContentLoaded", function () {
         onMenuChange: syncViewerMenu,
     });
 
+    function syncViewerSearch() {
+        let controller = null;
+        try {
+            controller = frame?.contentWindow?.mobilePdfSearch || null;
+        } catch {
+            // An external or failed frame cannot expose in-document search.
+        }
+        mobileViewerNav.setSearchController(controller);
+    }
+
     // IPC titles wrap at narrower widths, so stack the section below the actual header.
     const chapterGroupHeaders = workspace.querySelectorAll(
         "[data-chapter-group] > .manual-workspace-chapter-group-header",
@@ -622,6 +632,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const url = new URL(targetLink.href, window.location.href);
             url.searchParams.set("page", pageNumber);
             showFrameLoading();
+            mobileViewerNav.setSearchController(null);
             frame.src = url.href;
             activePageNumber = pageNumber;
             setActiveChapter(chapterId);
@@ -1021,6 +1032,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (mergedViewerReady) {
                 goToOutlinePage(chapterId, activePageNumber || 1);
             } else {
+                mobileViewerNav.setSearchController(null);
                 frame.src = viewerUrl;
             }
 
@@ -1035,6 +1047,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (frame) {
         frame.addEventListener("load", function () {
             syncViewerMenu(workspace.hasAttribute("data-mobile-viewer-menu-open"));
+            syncViewerSearch();
             /*
              * iframe HTML 자체가 로드된 상태.
              *
@@ -1078,7 +1091,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        if (frame && event.source !== frame.contentWindow) {
+        if (!frame || event.source !== frame.contentWindow) {
             return;
         }
 
@@ -1095,6 +1108,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (data.type === "viewer-ready") {
             syncViewerMenu(workspace.hasAttribute("data-mobile-viewer-menu-open"));
+            syncViewerSearch();
             hideFrameLoading();
             return;
         }

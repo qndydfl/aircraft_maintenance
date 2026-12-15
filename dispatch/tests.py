@@ -677,6 +677,8 @@ class DispatchSearchViewTests(TestCase):
         )
 
         self.assertEqual(viewer_response.context["match_count"], 1)
+        self.assertContains(viewer_response, "data-viewer-result-controls", count=1)
+        self.assertContains(viewer_response, "data-mobile-viewer-results", count=1)
         self.assertEqual(response.context["ipc_results"], [])
         self.assertEqual(response.context["cdl_results"], [])
 

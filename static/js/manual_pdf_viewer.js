@@ -7,6 +7,20 @@ const matchItems = Array.isArray(config.matchItems) ? config.matchItems : [];
 
 const embedded = Boolean(config.embedded);
 
+// A ZIP viewer's iframe can be narrower than its tablet even in landscape.
+const viewerDeviceWindow = embedded && window.frameElement?.id === "chapter-viewer-frame"
+    ? window.parent
+    : window;
+const viewerTabletQuery = viewerDeviceWindow.matchMedia(
+    "(min-width: 40rem) and (max-width: 80rem) and (min-height: 32rem) and (pointer: coarse)",
+);
+function syncTabletToolbar() {
+    document.documentElement.classList.toggle("viewer-tablet-toolbar", viewerTabletQuery.matches);
+}
+syncTabletToolbar();
+window.addEventListener("resize", syncTabletToolbar);
+window.addEventListener("pageshow", syncTabletToolbar);
+
 const chapterId = config.chapterId || null;
 const mergedChapters = config.mergedChapters || [];
 
@@ -238,6 +252,9 @@ function postWorkspaceMessage(type, extraData) {
     window.parent.postMessage(payload, window.location.origin);
 }
 
+const mobilePdfSearch = window.initMobilePdfSearch(viewerPage);
+window.initMobilePdfResults(viewerPage);
+if (embedded) window.mobilePdfSearch = mobilePdfSearch;
 postWorkspaceMessage("viewer-ready");
 
 window.addEventListener("message", function (event) {
@@ -1924,6 +1941,7 @@ toggleOutlineBtn.addEventListener("click", function () {
 if (!embedded) {
     mobileViewerNav = window.initMobileViewerNav(viewerPage, {
         onContents: () => syncOutlineToPage(currentPage),
+        searchController: mobilePdfSearch,
     });
 }
 
@@ -2120,7 +2138,7 @@ function renderAllMatches() {
     });
 }
 
-async function searchPdfPages(query) {
+async function searchPdfPages(query, range) {
     const parsed = parseViewerSearchQuery(query);
 
     if (!parsed.value || !pdfDoc) {
@@ -2129,7 +2147,9 @@ async function searchPdfPages(query) {
 
     const results = [];
 
-    for (let pageNumber = 1; pageNumber <= pdfDoc.numPages; pageNumber++) {
+    const start = range?.start ?? 1;
+    const end = Math.min(range?.end ?? pdfDoc.numPages, pdfDoc.numPages);
+    for (let pageNumber = start; pageNumber <= end; pageNumber++) {
         const page = await getPdfPage(pageNumber);
         const textContent = await getTextContentForPage(pageNumber, page);
 
@@ -2394,7 +2414,10 @@ async function runViewerSearch() {
 
     viewerSearchCount.textContent = "Searching...";
 
-    viewerSearchMatches = await searchPdfPages(query);
+    const chapterRange = embedded && viewerPage.hasAttribute("data-mobile-pdf-search-open")
+        ? mergedChapterAt(currentPage)
+        : undefined;
+    viewerSearchMatches = await searchPdfPages(query, chapterRange);
     viewerSearchIndex = 0;
     renderViewerSearchResults();
 

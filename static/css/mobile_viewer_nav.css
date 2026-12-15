@@ -4,13 +4,80 @@
         --viewer-page-controls-height: calc(var(--touch-min) + 2px);
         --viewer-page-controls-stack: calc(var(--viewer-page-controls-height) + var(--viewer-control-gap));
         --viewer-bottom-nav-height: calc(var(--bottom-nav-height) + var(--safe-area-bottom));
+        --viewer-dock-surface: #fafafc;
+        --viewer-dock-divider: rgba(60, 60, 67, 0.14);
+        --viewer-dock-label: #4b4b53;
+        --viewer-dock-selection: #e5f0ff;
+        --viewer-dock-text-size: var(--font-size-xs);
+        --viewer-dock-font: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     .mobile-bottom-nav.mobile-viewer-nav {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        background: var(--viewer-dock-surface);
+        border-top-color: var(--viewer-dock-divider);
+        font-family: var(--viewer-dock-font);
     }
 
-    .viewer-page[data-mobile-viewer-menu-open] .mobile-page-nav {
+    .mobile-viewer-nav:has(> [data-mobile-viewer-search-toggle]) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @supports ((backdrop-filter: blur(1rem)) or (-webkit-backdrop-filter: blur(1rem))) {
+        :root {
+            --viewer-dock-surface: rgba(250, 250, 252, 0.88);
+        }
+
+        .mobile-bottom-nav.mobile-viewer-nav,
+        .mobile-viewer-menu:not([hidden]),
+        .mobile-page-nav {
+            -webkit-backdrop-filter: blur(1rem) saturate(150%);
+            backdrop-filter: blur(1rem) saturate(150%);
+        }
+    }
+
+    @media (min-width: 40rem) and (min-height: 32rem) and (pointer: coarse) {
+        :root {
+            --viewer-dock-text-size: 0.8125rem;
+        }
+    }
+
+    /* The viewer iframe can be narrower than its tablet's parent page. */
+    :root.viewer-tablet-toolbar {
+        --viewer-dock-text-size: 0.8125rem;
+    }
+
+    .mobile-viewer-nav .mobile-nav-item {
+        color: var(--viewer-dock-label);
+    }
+
+    .mobile-viewer-nav .mobile-nav-item .mobile-nav-icon {
+        color: inherit;
+        background: var(--viewer-dock-icon-surface, transparent);
+        border: 0;
+        font-size: var(--font-size-lg);
+        font-weight: 400;
+    }
+
+    .mobile-viewer-nav .mobile-nav-text {
+        font-size: var(--viewer-dock-text-size);
+        font-weight: var(--viewer-dock-text-weight, 600);
+    }
+
+    .mobile-viewer-nav .mobile-nav-item:is(:hover, :focus-visible),
+    .mobile-viewer-menu .mobile-nav-item.active {
+        color: var(--chrome-accent);
+    }
+
+    /* The open menu is highlighted in place of the underlying pane. */
+    .mobile-viewer-nav > [aria-expanded="true"],
+    .mobile-viewer-nav:not(:has(> [aria-expanded="true"])) > [aria-pressed="true"] {
+        --viewer-dock-icon-surface: var(--viewer-dock-selection);
+        --viewer-dock-text-weight: 700;
+        color: var(--chrome-accent);
+    }
+
+    .viewer-page:is([data-mobile-viewer-menu-open], [data-mobile-pdf-search-open]) .mobile-page-nav {
         display: none !important;
     }
 
@@ -30,10 +97,10 @@
         margin-inline: auto;
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        background: var(--chrome-surface);
-        border: 1px solid var(--chrome-divider);
+        background: var(--viewer-dock-surface);
+        border: 1px solid var(--viewer-dock-divider);
         border-radius: 1.25rem;
-        box-shadow: 0 -0.4rem 1.5rem rgba(15, 23, 42, 0.14);
+        box-shadow: 0 -0.25rem 1rem rgba(15, 23, 42, 0.1);
     }
 
     .mobile-viewer-menu .mobile-nav-item {

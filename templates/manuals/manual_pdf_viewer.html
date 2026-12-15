@@ -2,10 +2,10 @@
 {% load static %} 
 {% block body_class %}pdf-viewer-page{% if embedded %} pdf-viewer-embedded{% endif %}{% endblock body_class %}
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261213-menu-height" />
+<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261215-search-tray" />
 <link
     rel="stylesheet"
-    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261213-page-dock"
+    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261215-library-fullscreen"
 />
 {% endblock css %} 
 {% block js %}
@@ -64,17 +64,17 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
 ></script>
 
-{% if not embedded %}<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=20261213-menu-dock"></script>{% endif %}
+<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=20261215-result-dock"></script>
 <script
     defer
-    src="{% static 'js/manual_pdf_viewer.js' %}?v=20261213-menu-dock"
+    src="{% static 'js/manual_pdf_viewer.js' %}?v=20261215-result-dock"
 ></script>
 {% endblock js %} 
 {% block nav %} {% endblock nav %} 
 
 {% block mobile_bottom_nav %}
     {% if not embedded %}
-        {% include "manuals/includes/mobile_viewer_nav.html" with contents_id="outline-panel" viewer_id="pdf-viewer-panel" viewer_ready=True %}
+        {% include "manuals/includes/mobile_viewer_nav.html" with contents_id="outline-panel" viewer_id="pdf-viewer-panel" viewer_ready=True search_panel_id="mobile-pdf-search-panel" %}
     {% endif %}
 {% endblock mobile_bottom_nav %}
 
@@ -82,6 +82,7 @@
 <div
     class="viewer-page{% if viewer_type != 'chapter' and not embedded %} viewer-workspace{% endif %}{% if from_search_page %} viewer-from-search-page{% endif %}{% if query %} viewer-has-query{% endif %}"
     {% if not embedded %}data-mobile-viewer-pane="viewer"{% endif %}
+    {% if viewer_type == "common" or viewer_type == "other" %}data-mobile-compact-viewer{% endif %}
 >
     <div class="viewer-commandbar">
         <div class="viewer-commandbar-left">
@@ -191,46 +192,14 @@
             <div
                 id="viewer-mobile-search"
                 class="viewer-toolbar-right viewer-search-panel d-flex"
+                {% if from_search_page and query %}data-viewer-result-controls{% endif %}
             >
                 <div class="viewer-search-row">
                     {% if not from_search_page %}
-                    <input
-                        id="viewer-search-input"
-                        type="text"
-                        value="{{ query }}"
-                        class="form-control viewer-search-input"
-                        aria-label="검색어 입력"
-                        placeholder="검색어 입력"
-                    />
-                    <button
-                        id="viewer-search-btn"
-                        type="button"
-                        class="btn btn-primary viewer-tool-btn"
-                    >
-                        Find
-                    </button>
-                    <button
-                        id="viewer-search-prev"
-                        type="button"
-                        class="btn btn-outline-secondary viewer-tool-btn"
-                    >
-                        ◀
-                    </button>
-                    <span
-                        id="viewer-search-count"
-                        class="badge bg-primary viewer-match-badge"
-                        >0 / 0</span
-                    >
-                    <button
-                        id="viewer-search-next"
-                        type="button"
-                        class="btn btn-outline-secondary viewer-tool-btn"
-                    >
-                        ▶
-                    </button>
-                    {% endif %} 
+                        {% include "manuals/includes/pdf_viewer_search_controls.html" %}
+                    {% endif %}
                     {% if query %}
-                    <span class="badge bg-warning text-dark viewer-query-badge">
+                    <span class="badge bg-warning text-dark viewer-query-badge" title="{{ query }}">
                         {{ query }}
                     </span>
                     {% if match_count %} 
@@ -350,6 +319,21 @@
             <div id="multi-page-viewer" class="multi-page-viewer d-none"></div>
         </div>
     </div>
+    <div id="mobile-pdf-search-panel" class="mobile-pdf-search-panel" role="search" aria-label="현재 PDF 검색" hidden>
+        {% if from_search_page %}
+        <div class="viewer-search-panel">
+            <div class="viewer-search-row">
+                {% include "manuals/includes/pdf_viewer_search_controls.html" %}
+            </div>
+        </div>
+        {% endif %}
+        <button type="button" class="mobile-pdf-search-close" data-mobile-pdf-search-close aria-label="검색 닫기">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+    {% if from_search_page and query %}
+    <div class="mobile-viewer-results" data-mobile-viewer-results role="region" aria-label="PDF 검색 결과"></div>
+    {% endif %}
     <div class="mobile-page-nav d-md-none" role="group" aria-label="PDF 페이지 이동">
         <button type="button" id="mobile-prev-page" class="mobile-page-btn">
             <i class="bi bi-chevron-left" aria-hidden="true"></i> Prev

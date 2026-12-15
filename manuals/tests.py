@@ -698,6 +698,16 @@ class ManualLibraryMetadataVisibilityTests(TestCase):
                     check(response, '<span role="columnheader">형식</span>')
                     check(response, '<span role="columnheader">상태</span>')
 
+        for name, file in (
+            ("common_manual_file_pdf_viewer", common_file),
+            ("other_manual_file_pdf_viewer", other_file),
+        ):
+            with self.subTest(viewer=name):
+                viewer = self.client.get(reverse(name, args=[file.pk]))
+                self.assertContains(viewer, "data-mobile-compact-viewer", count=1)
+                self.assertContains(viewer, "data-mobile-viewer-search-toggle")
+                self.assertContains(viewer, 'id="mobile-page-current"')
+
 
 class OtherManualFolderUploadTests(TestCase):
     def setUp(self):
@@ -1398,6 +1408,7 @@ class AircraftManageTabTests(TestCase):
         response = self.client.get(reverse("aircraft_manage"))
 
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "list.css?v=20261215-manage-width")
         self.assertEqual(response.context["active_tab"], "aircraft")
         self.assertContains(response, self.aircraft.name)
         page_content = response.content.decode().split(
@@ -1516,9 +1527,9 @@ class CalculatorClockLayoutTests(TestCase):
         self.assertContains(calculator_response, "calculator-user")
         self.assertContains(calculator_response, "app-navbar-session-logout")
         calculator_html = calculator_response.content.decode()
-        self.assertContains(calculator_response, "typography.css?v=4")
+        self.assertContains(calculator_response, "typography.css?v=5")
         self.assertLess(
-            calculator_html.index("typography.css?v=4"),
+            calculator_html.index("typography.css?v=5"),
             calculator_html.index("base.css?v="),
         )
         self.assertLess(
@@ -1615,10 +1626,16 @@ class ManualFilePDFEndpointTests(TestCase):
         self.assertContains(response, 'data-mobile-viewer-button="viewer" aria-controls="pdf-viewer-panel"')
         self.assertContains(response, 'data-mobile-viewer-menu-toggle')
         self.assertContains(response, 'data-mobile-viewer-menu hidden')
-        self.assertContains(response, "mobile_viewer_nav.css?v=")
+        self.assertContains(response, "mobile_viewer_nav.css?v=20261215-search-tray")
+        self.assertContains(response, "manual_pdf_viewer.css?v=20261215-library-fullscreen")
+        self.assertNotContains(response, "data-mobile-compact-viewer")
+        self.assertContains(response, 'data-mobile-viewer-search-toggle')
+        self.assertContains(response, 'aria-controls="mobile-pdf-search-panel"')
+        self.assertContains(response, 'id="viewer-search-input"', count=1)
+        self.assertNotContains(response, "data-mobile-viewer-results")
         self.assertContains(response, 'id="mobile-prev-page"', count=1)
         self.assertContains(response, 'id="mobile-next-page"', count=1)
-        self.assertContains(response, "mobile_viewer_nav.js?v=20261213-menu-dock")
+        self.assertContains(response, "mobile_viewer_nav.js?v=20261215-result-dock")
         self.assertNotContains(response, "data-mobile-contents-root")
         self.assertContains(
             response, '<span class="viewer-manual-type">MEL</span>', count=2
@@ -2110,6 +2127,8 @@ class ManualSearchContentPageTests(TestCase):
 
         self.assertEqual(response.context["match_count"], 1)
         self.assertEqual(response.context["matching_pages_json"], "[379]")
+        self.assertContains(response, "data-viewer-result-controls", count=1)
+        self.assertContains(response, "data-mobile-viewer-results", count=1)
 
     def test_manual_viewer_contains_search_uses_result_page_count(self):
         response = self.client.get(
@@ -2204,6 +2223,10 @@ class ManualPackageViewerMatchCountTests(TestCase):
         groups = search_response.context["result_groups"]
         self.assertEqual(groups[0]["match_count"], 1)
         self.assertEqual(viewer_response.context["match_count"], 1)
+        self.assertContains(viewer_response, 'id="viewer-search-input"', count=1)
+        self.assertContains(viewer_response, 'id="mobile-pdf-search-panel"')
+        self.assertContains(viewer_response, 'id="server-match-count"')
+        self.assertContains(viewer_response, "data-mobile-viewer-results")
         self.assertContains(
             viewer_response,
             "manual_pdf_viewer.css?v=",
@@ -2221,11 +2244,13 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertEqual(response.context["initial_viewer_url"], "")
         self.assertIsNone(response.context["initial_chapter"])
         self.assertEqual(len(response.context["matching_chapters"]), 1)
-        self.assertContains(response, "app_responsive.css?v=20261215-tablet-density")
+        self.assertContains(response, "app_responsive.css?v=20261215-tablet-toolbar")
         self.assertContains(response, 'data-mobile-viewer-pane="contents"')
         self.assertContains(response, 'aria-controls="workspace-contents"')
         self.assertContains(response, 'aria-pressed="false" disabled')
         self.assertContains(response, 'class="mobile-bottom-nav mobile-viewer-nav"')
+        self.assertContains(response, "mobile_viewer_nav.css?v=20261215-search-tray")
+        self.assertContains(response, 'data-mobile-viewer-search-toggle')
         menu = response.content.decode().split('data-mobile-viewer-menu hidden>', 1)[1].split("</nav>", 1)[0]
         for name in ("home", "manual_home", "manual_search", "dispatch_search", "calculator"):
             self.assertIn(f'href="{reverse(name)}"', menu)
@@ -2414,7 +2439,7 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertContains(response, '<small title="Fuel">Fuel</small>', html=True)
         self.assertContains(response, 'data-chapter-group-toggle', count=2)
         self.assertContains(response, "list.css?v=20261214-chapter-colors")
-        self.assertContains(response, "manual_chapter_workspace.js?v=20261213-menu-dock")
+        self.assertContains(response, "manual_chapter_workspace.js?v=20261215-search-tray")
 
     def test_chapter_list_keeps_non_ipc_hyphen_task_direct(self):
         response = self.client.get(
@@ -2545,6 +2570,9 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertTrue(response.context["embedded"])
         self.assertNotContains(response, "data-mobile-viewer-nav")
         self.assertNotContains(response, "data-mobile-viewer-panel")
+        self.assertNotContains(response, "data-mobile-viewer-search-toggle")
+        self.assertContains(response, 'id="mobile-pdf-search-panel"')
+        self.assertContains(response, 'id="viewer-search-input"', count=1)
         self.assertContains(response, "mobile_viewer_nav.css?v=")
         self.assertContains(response, 'id="mobile-prev-page"', count=1)
         self.assertContains(response, 'id="mobile-next-page"', count=1)

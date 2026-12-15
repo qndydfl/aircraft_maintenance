@@ -838,7 +838,6 @@ body.dispatch-search-page .dispatch-search-form .form-label {
 /* 13. 터치 태블릿 — 기존 배치와 하단 도크 위치는 유지하고, 읽기와 터치만 보정합니다. */
 @media (min-width: 40rem) and (max-width: 80rem) and (min-height: 32rem) and (pointer: coarse) {
     html {
-        /* 공통 글자 토큰이 커져도 rem 기반 레이아웃과 도크 높이는 그대로 유지합니다. */
         font-size: 100%;
     }
 
@@ -861,39 +860,34 @@ body.dispatch-search-page .dispatch-search-form .form-label {
         min-height: var(--touch-min);
     }
 
+    body.chapter-page .manual-workspace-sidebar-header {
+        min-height: var(--viewer-tablet-row-height);
+        padding-block: 0.25rem;
+    }
+
+    body.chapter-page .manual-workspace-eyebrow {
+        font-size: var(--viewer-tablet-text-size);
+    }
+
+    body.chapter-page :is(.manual-workspace-revision, .manual-workspace-chapter-count) {
+        font-size: var(--font-size-label);
+    }
+
     body.chapter-page :is(.manual-workspace-chapter, .manual-workspace-subchapter),
     body.pdf-viewer-page .outline-row {
         min-height: var(--touch-min);
     }
 
-    body.chapter-page .manual-workspace-search-input,
-    body.pdf-viewer-page .viewer-search-input {
+    body.chapter-page .manual-workspace-search-input {
         height: var(--touch-min);
         min-height: var(--touch-min);
-        font-size: var(--font-size-input);
-    }
-
-    body.chapter-page .manual-workspace-search-input {
         padding-inline-end: calc(var(--touch-min) + 0.2rem);
+        font-size: var(--font-size-input);
     }
 
     body.chapter-page :is(.manual-workspace-search-btn, .manual-workspace-input-clear) {
         width: var(--touch-min);
         height: var(--touch-min);
         min-height: var(--touch-min);
-    }
-
-    body.pdf-viewer-page .viewer-commandbar {
-        height: auto;
-        min-height: calc(var(--touch-min) + 0.5rem);
-    }
-
-    body.pdf-viewer-page .viewer-commandbar :is(.viewer-tool-btn, .viewer-action-btn, .viewer-page-control) {
-        min-height: var(--touch-min);
-        font-size: var(--font-size-control);
-    }
-
-    body.pdf-viewer-page :is(.viewer-page-input, .viewer-page-total, .viewer-query-badge, .viewer-match-badge) {
-        font-size: var(--font-size-label);
     }
 }

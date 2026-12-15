@@ -1112,14 +1112,16 @@ body.pdf-viewer-embedded .outline-resizer {
     justify-content: space-between;
     gap: 0.4rem;
 
-    background: var(--chrome-surface);
-    border: 1px solid var(--chrome-divider);
+    background: var(--viewer-dock-surface);
+    border: 1px solid var(--viewer-dock-divider);
     border-radius: 1.25rem;
-    box-shadow: 0 0.2rem 0.75rem rgba(19, 23, 31, 0.08);
+    box-shadow: 0 0.25rem 1rem rgba(15, 23, 42, 0.1);
+    font-family: var(--viewer-dock-font);
 }
 
 .mobile-page-btn {
-    min-width: 4.75rem;
+    flex: none;
+    width: 4.75rem;
     min-height: var(--touch-min);
     display: inline-flex;
     align-items: center;
@@ -1130,17 +1132,17 @@ body.pdf-viewer-embedded .outline-resizer {
 
     border-radius: 999rem;
     border: 0;
-    color: #212529;
-    background: #f8f9fa;
+    color: var(--viewer-dock-label);
+    background: rgba(60, 60, 67, 0.05);
 
-    font-size: var(--font-size-sm);
-    font-weight: 700;
+    font-size: var(--viewer-dock-text-size);
+    font-weight: 600;
     white-space: nowrap;
 }
 
 #mobile-next-page {
-    color: #fff;
-    background: #0d6efd;
+    color: var(--chrome-accent);
+    background: var(--viewer-dock-selection);
 }
 
 .mobile-page-btn:focus-visible {
@@ -1151,9 +1153,9 @@ body.pdf-viewer-embedded .outline-resizer {
 .mobile-page-indicator {
     min-width: 4.5rem;
 
-    color: #0f172a;
+    color: var(--viewer-dock-label);
 
-    font-size: var(--font-size-label);
+    font-size: var(--viewer-dock-text-size);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     text-align: center;
@@ -1200,7 +1202,8 @@ body.pdf-viewer-embedded .outline-resizer {
 
         padding-top: var(--safe-area-top);
         padding-bottom: calc(
-            var(--viewer-page-controls-stack) + var(--viewer-bottom-nav-height)
+            var(--viewer-page-controls-stack) + var(--viewer-bottom-nav-height) +
+                var(--viewer-result-space, 0px)
         );
     }
 
@@ -1516,7 +1519,7 @@ body.pdf-viewer-embedded .outline-resizer {
 @media (max-width: 48rem) {
     body.pdf-viewer-embedded .viewer-page {
         /* ZIP workspace reserves the device safe area in its outer navigation. */
-        padding-bottom: var(--viewer-page-controls-stack);
+        padding-bottom: calc(var(--viewer-page-controls-stack) + var(--viewer-result-space, 0px));
     }
 
     body.pdf-viewer-embedded .mobile-page-nav {
@@ -1547,7 +1550,6 @@ body.pdf-viewer-embedded .viewer-title-area {
 
     .mobile-page-indicator {
         min-width: 4.25rem;
-        font-size: var(--font-size-label);
     }
 }
 
@@ -1585,16 +1587,14 @@ body.pdf-viewer-embedded .viewer-title-area {
     }
 
     .mobile-page-btn {
-        min-width: 4.25rem;
+        width: 4.25rem;
         padding: 0.25rem 0.45rem;
         min-height: 2rem;
         height: auto;
-        font-weight: 800;
     }
 
     .mobile-page-indicator {
         min-width: 4rem;
-        font-size: var(--font-size-label);
     }
 }
 
@@ -1604,5 +1604,202 @@ body.pdf-viewer-embedded .viewer-title-area {
         display: block;
         min-width: 10rem;
         max-width: 18rem;
+    }
+}
+
+/* Match the ZIP workspace header, even when the tablet PDF frame is narrow. */
+.viewer-tablet-toolbar .viewer-commandbar {
+    height: auto;
+    min-height: var(--viewer-tablet-row-height);
+    padding-block: 0;
+}
+
+.viewer-tablet-toolbar .viewer-commandbar #viewer-mobile-search {
+    min-height: var(--viewer-tablet-row-height);
+    align-items: center;
+}
+
+.viewer-tablet-toolbar .viewer-commandbar :is(.viewer-tool-btn, .viewer-action-btn, .viewer-page-control) {
+    min-height: var(--touch-min);
+    font-size: 0.9375rem;
+}
+
+.viewer-tablet-toolbar .viewer-search-input {
+    height: var(--touch-min);
+    min-height: var(--touch-min);
+    font-size: var(--viewer-tablet-text-size);
+}
+
+.viewer-tablet-toolbar .viewer-search-input::placeholder {
+    font-size: var(--viewer-tablet-text-size) !important;
+}
+
+.viewer-tablet-toolbar :is(.viewer-page-input, .viewer-page-total, .viewer-query-badge, .viewer-match-badge) {
+    font-size: 0.875rem;
+}
+
+/* The viewer owns this row even when the ZIP workspace owns the menu below it. */
+@media (max-width: 48rem) {
+    .viewer-tablet-toolbar .mobile-page-nav {
+        left: max(0.875rem, var(--safe-area-left));
+        right: max(0.875rem, var(--safe-area-right));
+        max-width: none;
+    }
+
+    .viewer-tablet-toolbar .mobile-page-btn {
+        /* Equal widths keep the page indicator centered with either label. */
+        flex: none;
+        width: clamp(5.5rem, 18vw, 9rem);
+        min-height: var(--touch-min);
+    }
+}
+
+.mobile-pdf-search-panel[hidden] {
+    display: none;
+}
+
+.mobile-viewer-results {
+    display: none;
+}
+
+@media (max-width: 48rem) {
+    .viewer-page {
+        --viewer-result-dock: var(--viewer-bottom-nav-height);
+    }
+
+    body.pdf-viewer-embedded .viewer-page {
+        --viewer-result-dock: 0px;
+    }
+
+    /* Release the mobile toolbar space once its search is accessible below. */
+    .viewer-page:has(> .mobile-viewer-results > [data-viewer-result-controls]) > .viewer-commandbar,
+    .viewer-page[data-mobile-compact-viewer][data-mobile-pdf-search-ready] > .viewer-commandbar {
+        display: none;
+    }
+
+    .viewer-page:has(> .mobile-viewer-results > [data-viewer-result-controls]):not(
+        [data-mobile-viewer-pane="contents"],
+        [data-mobile-viewer-menu-open],
+        [data-mobile-pdf-search-open],
+        .viewer-focus-mode
+    ) {
+        --viewer-result-space: var(--viewer-page-controls-stack);
+    }
+
+    .viewer-page:not([data-mobile-viewer-pane="contents"], [data-mobile-viewer-menu-open], [data-mobile-pdf-search-open], .viewer-focus-mode)
+        > .mobile-viewer-results:has(> [data-viewer-result-controls]) {
+        position: fixed;
+        z-index: 1300;
+        inset: auto max(0.5rem, var(--safe-area-right))
+            calc(var(--viewer-result-dock) + var(--viewer-page-controls-stack))
+            max(0.5rem, var(--safe-area-left));
+        max-width: 38rem;
+        height: var(--viewer-page-controls-height);
+        margin-inline: auto;
+        display: flex;
+        align-items: center;
+        padding-inline: 0.5rem;
+        background: var(--viewer-dock-surface);
+        border: 1px solid var(--viewer-dock-divider);
+        border-radius: 1.25rem;
+        -webkit-backdrop-filter: blur(1rem) saturate(150%);
+        backdrop-filter: blur(1rem) saturate(150%);
+        font-family: var(--viewer-dock-font);
+    }
+
+    .mobile-viewer-results :is(.viewer-search-panel, .viewer-search-row) {
+        min-width: 0;
+        width: 100%;
+        min-height: 0;
+    }
+
+    .mobile-viewer-results .viewer-query-badge {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: none;
+        font-size: var(--viewer-dock-text-size);
+        text-align: start;
+    }
+
+    .mobile-viewer-results :is(.viewer-match-badge, .viewer-tool-btn) {
+        min-height: 2.25rem;
+        min-width: 0;
+        flex-shrink: 0;
+        font-size: var(--viewer-dock-text-size);
+    }
+
+    [data-mobile-pdf-search-ready] .viewer-commandbar #viewer-mobile-search {
+        display: none !important;
+    }
+
+    .mobile-pdf-search-panel:not([hidden]) {
+        --pdf-search-dock: var(--viewer-bottom-nav-height);
+        position: fixed;
+        z-index: 1301;
+        inset: auto max(0.5rem, var(--safe-area-right))
+            max(var(--pdf-search-dock), var(--pdf-search-keyboard, 0px))
+            max(0.5rem, var(--safe-area-left));
+        max-width: 38rem;
+        margin-inline: auto;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.35rem;
+        padding: 0.4rem;
+        color: var(--viewer-dock-label);
+        background: var(--viewer-dock-surface);
+        border: 1px solid var(--viewer-dock-divider);
+        border-radius: 1.25rem;
+        box-shadow: 0 -0.25rem 1rem rgba(15, 23, 42, 0.1);
+        -webkit-backdrop-filter: blur(1rem) saturate(150%);
+        backdrop-filter: blur(1rem) saturate(150%);
+        font-family: var(--viewer-dock-font);
+    }
+
+    body.pdf-viewer-embedded .mobile-pdf-search-panel {
+        --pdf-search-dock: 0px;
+    }
+
+    .mobile-pdf-search-panel[data-keyboard-visible]:not([hidden]) {
+        bottom: calc(var(--pdf-search-keyboard, 0px) + 0.375rem);
+        max-height: calc(var(--pdf-search-visible-height, 100dvh) - 0.75rem);
+        overflow-y: auto;
+    }
+
+    .mobile-pdf-search-panel .viewer-search-panel {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 0;
+        justify-content: flex-start;
+    }
+
+    .mobile-pdf-search-panel .viewer-search-row {
+        min-width: 0;
+        width: 100%;
+        min-height: 0;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .mobile-pdf-search-panel .viewer-search-input {
+        flex: 1 1 45%;
+        min-width: 0;
+        height: var(--touch-min);
+        font-size: max(1rem, var(--font-size-input));
+    }
+
+    .mobile-pdf-search-panel :is(.viewer-tool-btn, .mobile-pdf-search-close) {
+        min-height: var(--touch-min);
+        min-width: var(--touch-min);
+        font-size: var(--viewer-dock-text-size);
+    }
+
+    .mobile-pdf-search-close {
+        flex: none;
+        display: grid;
+        place-items: center;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        border-radius: 50%;
     }
 }

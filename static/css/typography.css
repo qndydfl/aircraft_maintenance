@@ -32,6 +32,10 @@
     /* 기본 입력창·선택란·여러 줄 입력창은 화면 너비와 무관하게 유지합니다. */
     --font-size-input: var(--font-size-base);
 
+    /* ZIP 목차 제목과 PDF 검색 도구의 태블릿 공통 높이·글자 크기 */
+    --viewer-tablet-row-height: 3.375rem;
+    --viewer-tablet-text-size: 1.0625rem;
+
     /* 로그인 화면 — 화면 너비에 따라 최소·최대 크기 사이에서 조절합니다. */
     --font-size-login-title: clamp(var(--font-size-xl), 1.35rem + 0.6vw, var(--font-size-2xl));
     --font-size-login-label: clamp(var(--font-size-label), 0.78rem + 0.15vw, var(--font-size-sm)); /* 입력 라벨과 문의 안내 */
