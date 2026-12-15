@@ -347,6 +347,37 @@ body.pdf-viewer-embedded .outline-resizer {
     display: none;
 }
 
+.viewer-progress-message {
+    display: flex;
+    justify-content: center;
+    margin-block: 0.75rem;
+    font-size: var(--font-size-sm);
+}
+
+.viewer-progress-message[data-search-busy]::before,
+.viewer-search-feedback[data-search-busy]::before {
+    content: "";
+    flex: none;
+    width: 0.85em;
+    height: 0.85em;
+    margin-inline-end: 0.5em;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: viewer-progress-spin 0.8s linear infinite;
+}
+
+@keyframes viewer-progress-spin {
+    to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .viewer-progress-message[data-search-busy]::before,
+    .viewer-search-feedback[data-search-busy]::before {
+        animation: none;
+    }
+}
+
 .viewer-search-input {
     flex: 0 0 auto;
     width: clamp(10rem, 18vw, 14rem);
@@ -1771,7 +1802,8 @@ body.pdf-viewer-embedded .viewer-title-area {
     }
 
     .mobile-pdf-search-panel .viewer-search-feedback:not(:empty) {
-        display: block;
+        display: flex;
+        align-items: center;
         flex: 0 0 100%;
         padding-inline: 0.35rem;
         font-size: var(--viewer-dock-text-size);

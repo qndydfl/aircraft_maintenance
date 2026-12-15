@@ -704,7 +704,7 @@ class ManualLibraryMetadataVisibilityTests(TestCase):
         ):
             with self.subTest(viewer=name):
                 viewer = self.client.get(reverse(name, args=[file.pk]))
-                self.assertContains(viewer, "manual_pdf_viewer.css?v=20261215-shared-search-tray")
+                self.assertContains(viewer, "manual_pdf_viewer.css?v=20261215-loading-status")
                 self.assertContains(viewer, "data-mobile-viewer-search-toggle")
                 self.assertContains(viewer, 'id="mobile-page-current"')
 
@@ -1627,7 +1627,10 @@ class ManualFilePDFEndpointTests(TestCase):
         self.assertContains(response, 'data-mobile-viewer-menu-toggle')
         self.assertContains(response, 'data-mobile-viewer-menu hidden')
         self.assertContains(response, "mobile_viewer_nav.css?v=20261215-chapter-search")
-        self.assertContains(response, "manual_pdf_viewer.css?v=20261215-shared-search-tray")
+        self.assertContains(response, "manual_pdf_viewer.css?v=20261215-loading-status")
+        self.assertContains(response, 'id="viewer-loading" class="viewer-loading" role="status"')
+        self.assertContains(response, "PDF를 불러오는 중…")
+        self.assertContains(response, 'data-viewer-search-feedback role="status"')
         self.assertContains(response, 'class="viewer-search-entry"')
         self.assertContains(response, "data-viewer-search-matches", count=1)
         self.assertContains(response, 'data-mobile-viewer-search-toggle')
@@ -2590,7 +2593,7 @@ class ManualPackageViewerMatchCountTests(TestCase):
             {"embedded": 1},
         )
 
-        self.assertContains(response, "manual_pdf_viewer.css?v=20261215-shared-search-tray")
+        self.assertContains(response, "manual_pdf_viewer.css?v=20261215-loading-status")
         self.assertContains(response, 'id="viewer-search-input"', count=1)
         self.assertContains(response, 'id="mobile-pdf-search-panel"')
         self.assertContains(response, 'id="mobile-prev-page"', count=1)

@@ -172,12 +172,11 @@
             <div
                 class="chapter-viewer-loading{% if not initial_viewer_url %} is-hidden{% endif %}"
                 data-chapter-viewer-loading
+                role="status"
             >
-                <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden"> Loading... </span>
-                </div>
+                <div class="spinner-border text-primary" aria-hidden="true"></div>
 
-                <strong> Loading PDF Viewer... </strong>
+                <strong> PDF 뷰어를 불러오는 중… </strong>
             </div>
 
             <iframe

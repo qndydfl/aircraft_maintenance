@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261215-chapter-search" />
 <link
     rel="stylesheet"
-    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261215-shared-search-tray"
+    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261215-loading-status"
 />
 {% endblock css %} 
 {% block js %}
@@ -67,7 +67,7 @@
 <script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=20261215-search-ready"></script>
 <script
     defer
-    src="{% static 'js/manual_pdf_viewer.js' %}?v=20261215-search-ready"
+    src="{% static 'js/manual_pdf_viewer.js' %}?v=20261215-loading-status"
 ></script>
 {% endblock js %} 
 {% block nav %} {% endblock nav %} 
@@ -305,12 +305,12 @@
 
         <div id="pdf-viewer-panel" class="pdf-viewer-scroll"{% if not embedded %} data-mobile-viewer-panel="viewer"{% endif %}>
             <div id="single-page-viewer" class="pdf-viewer-wrap">
-                <div id="viewer-loading" class="viewer-loading">
+                <div id="viewer-loading" class="viewer-loading" role="status">
                     <div
                         class="spinner-border text-primary"
-                        role="status"
+                        aria-hidden="true"
                     ></div>
-                    <div class="viewer-loading-title">Loading PDF...</div>
+                    <div class="viewer-loading-title">PDF를 불러오는 중…</div>
                 </div>
                 <canvas id="pdf-canvas"></canvas>
                 <div id="text-layer"></div>

@@ -451,7 +451,7 @@ function showViewerLoading(message) {
         title.textContent = message;
     }
 
-    viewerLoading.classList.remove("d-none");
+    viewerLoading.classList.remove("d-none", "viewer-loading-error");
 }
 
 function hideViewerLoading() {
@@ -601,7 +601,7 @@ viewerMatchLinks.forEach(function (link) {
                         : null,
                 });
 
-                showViewerLoading("Loading next match...");
+                showViewerLoading("검색 결과 페이지를 불러오는 중…");
 
                 window.location.replace(nextUrl.href);
 
@@ -634,7 +634,7 @@ viewerMatchLinks.forEach(function (link) {
 
         postWorkspaceMessage("navigation-start");
 
-        showViewerLoading("Loading next match...");
+        showViewerLoading("검색 결과 페이지를 불러오는 중…");
 
         window.location.replace(targetUrl.href);
     });
@@ -1090,7 +1090,7 @@ function renderPage(pageNumber) {
     clearTextLayer();
 
     if (showRenderLoading) {
-        showViewerLoading("Rendering page...");
+        showViewerLoading("페이지를 표시하는 중…");
     }
 
     getPdfPage(pageNumber)
@@ -2011,7 +2011,7 @@ function loadPdfDocument(sourceUrl, triedFallback) {
                 fallbackPdfUrl &&
                 fallbackPdfUrl !== sourceUrl
             ) {
-                showViewerLoading("Retrying PDF...");
+                showViewerLoading("PDF를 다시 불러오는 중…");
                 loadPdfDocument(fallbackPdfUrl, true);
                 return;
             }
@@ -2149,8 +2149,21 @@ function renderAllMatches() {
         return;
     }
 
-    matchingPages.forEach(function (pageNumber) {
-        renderMatchPage(pageNumber);
+    const status = document.createElement("p");
+    status.className = "viewer-progress-message";
+    status.setAttribute("role", "status");
+    status.setAttribute("data-search-busy", "");
+    status.textContent = "검색 결과 페이지를 불러오는 중…";
+    multiPageViewer.append(status);
+
+    Promise.allSettled(matchingPages.map(renderMatchPage)).then(function (results) {
+        if (!status.isConnected) return;
+        if (results.some((result) => result.status === "rejected")) {
+            status.removeAttribute("data-search-busy");
+            status.textContent = "일부 검색 결과 페이지를 불러오지 못했습니다.";
+        } else {
+            status.remove();
+        }
     });
 }
 
@@ -2424,7 +2437,12 @@ function updateViewerSearchCount() {
 
 function showViewerSearchUnavailable() {
     viewerSearchCount.textContent = "—";
-    viewerSearchFeedback.textContent = "PDF를 불러오지 못해 검색할 수 없습니다.";
+    setViewerSearchFeedback("PDF를 불러오지 못해 검색할 수 없습니다.");
+}
+
+function setViewerSearchFeedback(message = "", busy = false) {
+    viewerSearchFeedback.textContent = message;
+    viewerSearchFeedback.toggleAttribute("data-search-busy", busy);
 }
 
 async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRange) {
@@ -2435,8 +2453,8 @@ async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRa
     parsedSearch = parseViewerSearchQuery(query);
 
     viewerSearchControls.removeAttribute("data-has-matches");
-    viewerSearchFeedback.textContent = "";
-    viewerSearchCount.textContent = "Searching...";
+    setViewerSearchFeedback();
+    viewerSearchCount.textContent = "검색 중…";
 
     if (chapterRange === undefined) {
         const chapter = embedded && viewerPage.hasAttribute("data-mobile-pdf-search-open")
@@ -2449,10 +2467,11 @@ async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRa
             showViewerSearchUnavailable();
         } else {
             pendingViewerSearch = { query, range: chapterRange };
-            viewerSearchFeedback.textContent = "PDF가 준비되면 검색합니다.";
+            setViewerSearchFeedback("PDF를 불러오는 중… 준비되면 검색합니다.", true);
         }
         return;
     }
+    if (query) setViewerSearchFeedback("PDF에서 검색 중…", true);
     let matches;
     try {
         matches = await searchPdfPages(query, chapterRange);
@@ -2461,10 +2480,11 @@ async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRa
         console.warn("PDF search failed", error);
         viewerSearchMatches = [];
         viewerSearchCount.textContent = "—";
-        viewerSearchFeedback.textContent = "검색을 완료하지 못했습니다.";
+        setViewerSearchFeedback("검색을 완료하지 못했습니다.");
         return;
     }
     if (request !== viewerSearchRequest) return;
+    setViewerSearchFeedback();
     viewerSearchMatches = matches;
     viewerSearchIndex = 0;
     renderViewerSearchResults();
@@ -2472,7 +2492,7 @@ async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRa
     viewerSearchControls.toggleAttribute("data-has-matches", matches.length > 0);
 
     if (!matches.length) {
-        if (query) viewerSearchFeedback.textContent = "일치하는 검색 결과가 없습니다.";
+        if (query) setViewerSearchFeedback("일치하는 검색 결과가 없습니다.");
         return;
     }
 
