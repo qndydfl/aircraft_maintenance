@@ -183,6 +183,8 @@ const viewerSearchBtn = document.getElementById("viewer-search-btn");
 const viewerSearchPrevBtn = document.getElementById("viewer-search-prev");
 const viewerSearchNextBtn = document.getElementById("viewer-search-next");
 const viewerSearchCount = document.getElementById("viewer-search-count");
+const viewerSearchControls = document.querySelector("[data-viewer-search-matches]");
+const viewerSearchFeedback = document.querySelector("[data-viewer-search-feedback]");
 const viewerBackLink = document.getElementById("viewer-back-link");
 const viewerMatchLinks = document.querySelectorAll("[data-viewer-match-link]");
 const serverMatchCount = document.getElementById("server-match-count");
@@ -204,6 +206,9 @@ let viewerSearchMatches = searchQuery
         })
     : [];
 let viewerSearchIndex = -1;
+let viewerSearchRequest = 0;
+let pendingViewerSearch = null;
+let viewerPdfLoadFailed = false;
 const viewerSearchResults = document.getElementById("viewer-search-results");
 let serverMatchIndex = Number.isFinite(initialServerMatchIndex)
     ? initialServerMatchIndex
@@ -252,8 +257,8 @@ function postWorkspaceMessage(type, extraData) {
     window.parent.postMessage(payload, window.location.origin);
 }
 
-const mobilePdfSearch = window.initMobilePdfSearch(viewerPage);
-window.initMobilePdfResults(viewerPage);
+const mobilePdfSearch = window.initMobilePdfSearch?.(viewerPage) || null;
+window.initMobilePdfResults?.(viewerPage);
 if (embedded) window.mobilePdfSearch = mobilePdfSearch;
 postWorkspaceMessage("viewer-ready");
 
@@ -1992,6 +1997,11 @@ function loadPdfDocument(sourceUrl, triedFallback) {
             }
 
             loadOutline();
+            if (pendingViewerSearch) {
+                const pending = pendingViewerSearch;
+                pendingViewerSearch = null;
+                runViewerSearch(pending.query, pending.range);
+            }
         })
         .catch(function (error) {
             console.error("PDF Load Error:", error);
@@ -2009,6 +2019,11 @@ function loadPdfDocument(sourceUrl, triedFallback) {
             outlineContainer.innerHTML =
                 '<div class="outline-empty">PDF를 불러오지 못했습니다.</div>';
 
+            viewerPdfLoadFailed = true;
+            if (pendingViewerSearch) {
+                pendingViewerSearch = null;
+                showViewerSearchUnavailable();
+            }
             showViewerError("PDF를 불러오지 못했습니다.");
             postWorkspaceMessage("load-error", {
                 message: "PDF를 불러오지 못했습니다.",
@@ -2017,6 +2032,7 @@ function loadPdfDocument(sourceUrl, triedFallback) {
 }
 
 if (!pdfUrl) {
+    viewerPdfLoadFailed = true;
     outlineContainer.innerHTML =
         '<div class="outline-empty">PDF를 불러올 수 없습니다.</div>';
     showViewerError("PDF를 불러올 수 없습니다.");
@@ -2406,27 +2422,60 @@ function updateViewerSearchCount() {
         viewerSearchIndex + 1 + " / " + viewerSearchMatches.length;
 }
 
-async function runViewerSearch() {
-    const query = viewerSearchInput.value.trim();
+function showViewerSearchUnavailable() {
+    viewerSearchCount.textContent = "—";
+    viewerSearchFeedback.textContent = "PDF를 불러오지 못해 검색할 수 없습니다.";
+}
+
+async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRange) {
+    const request = ++viewerSearchRequest;
+    pendingViewerSearch = null;
 
     viewerSearchQuery = query;
     parsedSearch = parseViewerSearchQuery(query);
 
+    viewerSearchControls.removeAttribute("data-has-matches");
+    viewerSearchFeedback.textContent = "";
     viewerSearchCount.textContent = "Searching...";
 
-    const chapterRange = embedded && viewerPage.hasAttribute("data-mobile-pdf-search-open")
-        ? mergedChapterAt(currentPage)
-        : undefined;
-    viewerSearchMatches = await searchPdfPages(query, chapterRange);
+    if (chapterRange === undefined) {
+        const chapter = embedded && viewerPage.hasAttribute("data-mobile-pdf-search-open")
+            ? mergedChapterAt(currentPage)
+            : null;
+        chapterRange = chapter ? { start: chapter.start, end: chapter.start + chapter.count - 1 } : null;
+    }
+    if (query && !pdfDoc) {
+        if (viewerPdfLoadFailed) {
+            showViewerSearchUnavailable();
+        } else {
+            pendingViewerSearch = { query, range: chapterRange };
+            viewerSearchFeedback.textContent = "PDF가 준비되면 검색합니다.";
+        }
+        return;
+    }
+    let matches;
+    try {
+        matches = await searchPdfPages(query, chapterRange);
+    } catch (error) {
+        if (request !== viewerSearchRequest) return;
+        console.warn("PDF search failed", error);
+        viewerSearchMatches = [];
+        viewerSearchCount.textContent = "—";
+        viewerSearchFeedback.textContent = "검색을 완료하지 못했습니다.";
+        return;
+    }
+    if (request !== viewerSearchRequest) return;
+    viewerSearchMatches = matches;
     viewerSearchIndex = 0;
     renderViewerSearchResults();
+    updateViewerSearchCount();
+    viewerSearchControls.toggleAttribute("data-has-matches", matches.length > 0);
 
-    if (!viewerSearchMatches.length) {
-        updateViewerSearchCount();
+    if (!matches.length) {
+        if (query) viewerSearchFeedback.textContent = "일치하는 검색 결과가 없습니다.";
         return;
     }
 
-    updateViewerSearchCount();
     goToPage(viewerSearchMatches[viewerSearchIndex]);
 }
 
@@ -2456,7 +2505,7 @@ if (viewerSearchBtn) {
 
 if (viewerSearchInput) {
     viewerSearchInput.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") {
+        if (event.key === "Enter" && !event.isComposing) {
             runViewerSearch();
         }
     });

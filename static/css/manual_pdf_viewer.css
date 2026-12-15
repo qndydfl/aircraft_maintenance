@@ -336,6 +336,17 @@ body.pdf-viewer-embedded .outline-resizer {
     scrollbar-width: none;
 }
 
+.viewer-search-entry,
+.viewer-search-matches {
+    display: flex;
+    align-items: center;
+    gap: inherit;
+}
+
+.viewer-search-feedback {
+    display: none;
+}
+
 .viewer-search-input {
     flex: 0 0 auto;
     width: clamp(10rem, 18vw, 14rem);
@@ -1654,10 +1665,6 @@ body.pdf-viewer-embedded .viewer-title-area {
     }
 }
 
-.mobile-pdf-search-panel[hidden] {
-    display: none;
-}
-
 .mobile-viewer-results {
     display: none;
 }
@@ -1728,39 +1735,6 @@ body.pdf-viewer-embedded .viewer-title-area {
         font-size: var(--viewer-dock-text-size);
     }
 
-    .mobile-pdf-search-panel:not([hidden]) {
-        --pdf-search-dock: var(--viewer-bottom-nav-height);
-        position: fixed;
-        z-index: 1301;
-        inset: auto max(0.5rem, var(--safe-area-right))
-            max(var(--pdf-search-dock), var(--pdf-search-keyboard, 0px))
-            max(0.5rem, var(--safe-area-left));
-        max-width: 38rem;
-        margin-inline: auto;
-        display: flex;
-        align-items: flex-start;
-        gap: 0.35rem;
-        padding: 0.4rem;
-        color: var(--viewer-dock-label);
-        background: var(--viewer-dock-surface);
-        border: 1px solid var(--viewer-dock-divider);
-        border-radius: 1.25rem;
-        box-shadow: 0 -0.25rem 1rem rgba(15, 23, 42, 0.1);
-        -webkit-backdrop-filter: blur(1rem) saturate(150%);
-        backdrop-filter: blur(1rem) saturate(150%);
-        font-family: var(--viewer-dock-font);
-    }
-
-    body.pdf-viewer-embedded .mobile-pdf-search-panel {
-        --pdf-search-dock: 0px;
-    }
-
-    .mobile-pdf-search-panel[data-keyboard-visible]:not([hidden]) {
-        bottom: calc(var(--pdf-search-keyboard, 0px) + 0.375rem);
-        max-height: calc(var(--pdf-search-visible-height, 100dvh) - 0.75rem);
-        overflow-y: auto;
-    }
-
     .mobile-pdf-search-panel .viewer-search-panel {
         flex: 1 1 0;
         min-width: 0;
@@ -1777,25 +1751,36 @@ body.pdf-viewer-embedded .viewer-title-area {
     }
 
     .mobile-pdf-search-panel .viewer-search-input {
-        flex: 1 1 45%;
+        flex: 1 1 0;
         min-width: 0;
         height: var(--touch-min);
         font-size: max(1rem, var(--font-size-input));
     }
 
-    .mobile-pdf-search-panel :is(.viewer-tool-btn, .mobile-pdf-search-close) {
+    .mobile-pdf-search-panel :is(.viewer-search-entry, .viewer-search-matches) {
+        flex: 0 0 100%;
+        min-width: 0;
+    }
+
+    .mobile-pdf-search-panel .viewer-search-matches {
+        justify-content: center;
+    }
+
+    .mobile-pdf-search-panel .viewer-search-matches:not([data-has-matches]) {
+        display: none;
+    }
+
+    .mobile-pdf-search-panel .viewer-search-feedback:not(:empty) {
+        display: block;
+        flex: 0 0 100%;
+        padding-inline: 0.35rem;
+        font-size: var(--viewer-dock-text-size);
+    }
+
+    .mobile-pdf-search-panel .viewer-tool-btn {
         min-height: var(--touch-min);
         min-width: var(--touch-min);
         font-size: var(--viewer-dock-text-size);
     }
 
-    .mobile-pdf-search-close {
-        flex: none;
-        display: grid;
-        place-items: center;
-        color: inherit;
-        background: transparent;
-        border: 0;
-        border-radius: 50%;
-    }
 }

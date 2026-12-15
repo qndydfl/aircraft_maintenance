@@ -262,9 +262,12 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
+    const contentsSearchController = window.initMobileWorkspaceSearch?.(workspace);
     const mobileViewerNav = window.initMobileViewerNav(workspace, {
         onMenuChange: syncViewerMenu,
+        contentsSearchController,
     });
+    if (contentsSearchController) workspace.setAttribute("data-mobile-workspace-search-ready", "");
 
     function syncViewerSearch() {
         let controller = null;
@@ -1103,6 +1106,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (data.type === "page-change") {
             mergedViewerReady = Boolean(data.merged);
+            syncViewerSearch();
         }
         if (data.type === "load-error") mergedViewerReady = false;
 
@@ -1179,6 +1183,9 @@ document.addEventListener("DOMContentLoaded", function () {
         ================================================= */
 
     if (frame) {
+        // A preloaded iframe can be ready before the workspace registers its listeners.
+        syncViewerSearch();
+        window.addEventListener("pageshow", syncViewerSearch);
         const initialChapterId = getChapterId(frame.getAttribute("src"));
 
         if (initialChapterId) {

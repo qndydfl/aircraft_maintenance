@@ -6,15 +6,15 @@
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
 />
-<link rel="stylesheet" href="{% static 'css/list.css' %}?v=20261214-chapter-colors" />
-<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261215-search-tray" />
+<link rel="stylesheet" href="{% static 'css/list.css' %}?v=20261215-chapter-search" />
+<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261215-chapter-search" />
 {% endblock css %} 
 
 {% block js %}
-<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=20261215-result-dock"></script>
+<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=20261215-search-ready"></script>
 <script
     defer
-    src="{% static 'js/manual_chapter_workspace.js' %}?v=20261215-search-tray"
+    src="{% static 'js/manual_chapter_workspace.js' %}?v=20261215-search-ready"
 ></script>
 {% endblock js %}
 
@@ -23,7 +23,7 @@
 {% block nav %}{% endblock nav %}
 
 {% block mobile_bottom_nav %}
-    {% include "manuals/includes/mobile_viewer_nav.html" with contents_id="workspace-contents" viewer_id="workspace-viewer" viewer_ready=initial_viewer_url %}
+    {% include "manuals/includes/mobile_viewer_nav.html" with contents_id="workspace-contents" viewer_id="workspace-viewer" viewer_ready=initial_viewer_url search_panel_id="mobile-workspace-search-panel" %}
 {% endblock mobile_bottom_nav %}
 
 {% block inner_content %}
@@ -79,8 +79,8 @@
                         name="q"
                         value="{{ q }}"
                         class="form-control manual-workspace-search-input"
-                        placeholder="모든 chapter에서 검색"
-                        aria-label="Search PDF contents"
+                        placeholder="모든 챕터에서 검색"
+                        aria-label="모든 챕터에서 검색"
                         enterkeyhint="search"
                         autocomplete="off"
                     />
@@ -223,6 +223,12 @@
             </div>
         </div>
     </section>
+    <div id="mobile-workspace-search-panel" class="mobile-viewer-search-tray mobile-workspace-search-panel"
+        role="search" aria-label="모든 챕터에서 검색" hidden>
+        <button type="button" class="mobile-viewer-search-close" data-mobile-viewer-search-close aria-label="검색 닫기">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
 </section>
 
 {% endblock inner_content %}

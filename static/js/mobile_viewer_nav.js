@@ -1,4 +1,4 @@
-window.initMobileViewerNav = function (workspace, { onContents, onMenuChange, searchController } = {}) {
+window.initMobileViewerNav = function (workspace, { onContents, onMenuChange, searchController, contentsSearchController } = {}) {
     const nav = document.querySelector("[data-mobile-viewer-nav]");
     const mobile = window.matchMedia("(max-width: 48rem)");
     const buttons = Array.from(nav.querySelectorAll("[data-mobile-viewer-button]"));
@@ -8,20 +8,39 @@ window.initMobileViewerNav = function (workspace, { onContents, onMenuChange, se
     const menu = nav.querySelector("[data-mobile-viewer-menu]");
     const searchToggle = nav.querySelector("[data-mobile-viewer-search-toggle]");
 
+    function currentSearchController() {
+        return workspace.dataset.mobileViewerPane === "contents" && contentsSearchController
+            ? contentsSearchController
+            : searchController;
+    }
+
+    function syncSearchButton() {
+        if (!searchToggle) return;
+        const controller = currentSearchController();
+        searchToggle.disabled = !controller;
+        searchToggle.setAttribute("aria-label", controller?.panel.getAttribute("aria-label") || "검색");
+        if (controller?.panel.ownerDocument === document) {
+            searchToggle.setAttribute("aria-controls", controller.panel.id);
+        } else {
+            searchToggle.removeAttribute("aria-controls");
+        }
+    }
+
     function setSearch(open, restoreFocus = false) {
-        if (!searchToggle || !searchController) return;
+        const controller = currentSearchController();
+        if (!searchToggle || !controller) return;
         const wasOpen = searchToggle.getAttribute("aria-expanded") === "true";
         if (wasOpen === open) return;
-        const opened = searchController.setOpen(open, () => setSearch(false, true));
+        const opened = controller.setOpen(open, () => setSearch(false, true));
         searchToggle.setAttribute("aria-expanded", String(open && opened));
         if (!open && restoreFocus) searchToggle.focus({ preventScroll: true });
     }
 
     function setSearchController(controller) {
         if (!searchToggle || controller === searchController) return;
-        setSearch(false);
+        if (currentSearchController() === searchController) setSearch(false);
         searchController = controller;
-        searchToggle.disabled = !controller;
+        syncSearchButton();
     }
 
     function setMenu(open) {
@@ -34,8 +53,9 @@ window.initMobileViewerNav = function (workspace, { onContents, onMenuChange, se
     }
 
     function setPane(pane) {
-        if (pane !== "viewer") setSearch(false);
+        if (workspace.dataset.mobileViewerPane !== pane) setSearch(false);
         workspace.dataset.mobileViewerPane = pane;
+        syncSearchButton();
 
         buttons.forEach(function (button) {
             const active = button.dataset.mobileViewerButton === pane;
@@ -63,15 +83,14 @@ window.initMobileViewerNav = function (workspace, { onContents, onMenuChange, se
 
     menuToggle.addEventListener("click", () => setMenu(menu.hidden));
     if (searchToggle) {
-        searchToggle.disabled = !searchController;
         searchToggle.addEventListener("click", function () {
-            if (!searchController || !mobile.matches) return;
+            if (!currentSearchController() || !mobile.matches) return;
             if (searchToggle.getAttribute("aria-expanded") === "true") {
                 setSearch(false);
                 return;
             }
             setMenu(false);
-            setPane("viewer");
+            if (!contentsSearchController) setPane("viewer");
             setSearch(true);
         });
     }
@@ -133,15 +152,30 @@ window.initMobilePdfResults = function (viewer) {
 
 window.initMobilePdfSearch = function (viewer) {
     const input = viewer.querySelector("#viewer-search-input");
-    const controls = input?.closest(".viewer-search-panel");
-    const tray = viewer.querySelector("#mobile-pdf-search-panel");
+    return initViewerSearchTray(
+        viewer, input, input?.closest(".viewer-search-panel"),
+        viewer.querySelector("#mobile-pdf-search-panel"),
+        "data-mobile-pdf-search-ready", "data-mobile-pdf-search-open",
+    );
+};
+
+window.initMobileWorkspaceSearch = function (workspace) {
+    const input = workspace.querySelector(".manual-workspace-search-input");
+    return initViewerSearchTray(
+        workspace, input, input?.closest("form"),
+        workspace.querySelector("#mobile-workspace-search-panel"),
+        null, "data-mobile-workspace-search-open",
+    );
+};
+
+function initViewerSearchTray(viewer, input, controls, tray, readyAttr, openAttr) {
     if (!input || !controls || !tray) return null;
 
-    const origin = document.createComment("PDF search controls");
+    const origin = document.createComment("Viewer search controls");
     const movesFromToolbar = !tray.contains(controls);
     if (movesFromToolbar) {
         controls.before(origin);
-        viewer.setAttribute("data-mobile-pdf-search-ready", "");
+        if (readyAttr) viewer.setAttribute(readyAttr, "");
     }
     const mobile = window.matchMedia("(max-width: 48rem)");
     const chapterFrame = window.frameElement?.id === "chapter-viewer-frame" ? window.frameElement : null;
@@ -173,8 +207,8 @@ window.initMobilePdfSearch = function (viewer) {
         const keyboardOpen = size.height - visibleHeight >= 48 || restingViewport.height - size.height >= 64;
 
         tray.toggleAttribute("data-keyboard-visible", keyboardOpen);
-        tray.style.setProperty("--pdf-search-keyboard", `${overlap}px`);
-        tray.style.setProperty("--pdf-search-visible-height", `${Math.max(0,
+        tray.style.setProperty("--viewer-search-keyboard", `${overlap}px`);
+        tray.style.setProperty("--viewer-search-visible-height", `${Math.max(0,
             Math.min(frameBottom, visibleBottom) - Math.max(frameTop, visibleTop),
         )}px`);
     }
@@ -200,7 +234,7 @@ window.initMobilePdfSearch = function (viewer) {
         }
     }
 
-    tray.querySelector("[data-mobile-pdf-search-close]").addEventListener("click", () => requestClose?.());
+    tray.querySelector("[data-mobile-viewer-search-close]").addEventListener("click", () => requestClose?.());
     tray.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
         event.preventDefault();
@@ -219,13 +253,14 @@ window.initMobilePdfSearch = function (viewer) {
     });
 
     return {
+        panel: tray,
         setOpen(open, onClose) {
             if (open && !mobile.matches) return false;
             if (open) {
                 requestClose = onClose;
                 if (movesFromToolbar) tray.prepend(controls);
                 tray.hidden = false;
-                viewer.setAttribute("data-mobile-pdf-search-open", "");
+                viewer.setAttribute(openAttr, "");
                 restingViewport = hostSize();
                 watchKeyboard(true);
                 placeTray();
@@ -235,7 +270,7 @@ window.initMobilePdfSearch = function (viewer) {
                 if (tray.contains(document.activeElement)) document.activeElement.blur();
                 tray.hidden = true;
                 if (movesFromToolbar) origin.after(controls);
-                viewer.removeAttribute("data-mobile-pdf-search-open");
+                viewer.removeAttribute(openAttr);
                 watchKeyboard(false);
                 tray.removeAttribute("data-keyboard-visible");
                 requestClose = null;
@@ -243,4 +278,4 @@ window.initMobilePdfSearch = function (viewer) {
             return open;
         },
     };
-};
+}

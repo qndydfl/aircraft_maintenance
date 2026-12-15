@@ -1,13 +1,20 @@
-<input
-    id="viewer-search-input"
-    type="text"
-    value="{{ query }}"
-    class="form-control viewer-search-input"
-    aria-label="검색어 입력"
-    placeholder="검색어 입력"
-    enterkeyhint="search"
-/>
-<button id="viewer-search-btn" type="button" class="btn btn-primary viewer-tool-btn">Find</button>
-<button id="viewer-search-prev" type="button" class="btn btn-outline-secondary viewer-tool-btn" aria-label="이전 검색 결과">◀</button>
-<span id="viewer-search-count" class="badge bg-primary viewer-match-badge" aria-live="polite">0 / 0</span>
-<button id="viewer-search-next" type="button" class="btn btn-outline-secondary viewer-tool-btn" aria-label="다음 검색 결과">▶</button>
+<div class="viewer-search-entry">
+    <input
+        id="viewer-search-input"
+        type="text"
+        value="{{ query }}"
+        class="form-control viewer-search-input"
+        aria-label="검색어 입력"
+        placeholder="검색어 입력"
+        enterkeyhint="search"
+    />
+    <button id="viewer-search-btn" type="button" class="btn btn-primary viewer-tool-btn" aria-label="검색">
+        <i class="bi bi-search" aria-hidden="true"></i>
+    </button>
+</div>
+<div class="viewer-search-matches" data-viewer-search-matches role="group" aria-label="검색 결과 이동">
+    <button id="viewer-search-prev" type="button" class="btn btn-outline-secondary viewer-tool-btn" aria-label="이전 검색 결과">◀</button>
+    <span id="viewer-search-count" class="badge bg-primary viewer-match-badge" aria-live="polite">0 / 0</span>
+    <button id="viewer-search-next" type="button" class="btn btn-outline-secondary viewer-tool-btn" aria-label="다음 검색 결과">▶</button>
+</div>
+<span class="viewer-search-feedback" data-viewer-search-feedback role="status"></span>

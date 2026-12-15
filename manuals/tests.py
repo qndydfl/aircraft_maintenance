@@ -704,7 +704,7 @@ class ManualLibraryMetadataVisibilityTests(TestCase):
         ):
             with self.subTest(viewer=name):
                 viewer = self.client.get(reverse(name, args=[file.pk]))
-                self.assertContains(viewer, "manual_pdf_viewer.css?v=20261215-mobile-fullscreen")
+                self.assertContains(viewer, "manual_pdf_viewer.css?v=20261215-shared-search-tray")
                 self.assertContains(viewer, "data-mobile-viewer-search-toggle")
                 self.assertContains(viewer, 'id="mobile-page-current"')
 
@@ -1626,15 +1626,17 @@ class ManualFilePDFEndpointTests(TestCase):
         self.assertContains(response, 'data-mobile-viewer-button="viewer" aria-controls="pdf-viewer-panel"')
         self.assertContains(response, 'data-mobile-viewer-menu-toggle')
         self.assertContains(response, 'data-mobile-viewer-menu hidden')
-        self.assertContains(response, "mobile_viewer_nav.css?v=20261215-search-tray")
-        self.assertContains(response, "manual_pdf_viewer.css?v=20261215-mobile-fullscreen")
+        self.assertContains(response, "mobile_viewer_nav.css?v=20261215-chapter-search")
+        self.assertContains(response, "manual_pdf_viewer.css?v=20261215-shared-search-tray")
+        self.assertContains(response, 'class="viewer-search-entry"')
+        self.assertContains(response, "data-viewer-search-matches", count=1)
         self.assertContains(response, 'data-mobile-viewer-search-toggle')
         self.assertContains(response, 'aria-controls="mobile-pdf-search-panel"')
         self.assertContains(response, 'id="viewer-search-input"', count=1)
         self.assertNotContains(response, "data-mobile-viewer-results")
         self.assertContains(response, 'id="mobile-prev-page"', count=1)
         self.assertContains(response, 'id="mobile-next-page"', count=1)
-        self.assertContains(response, "mobile_viewer_nav.js?v=20261215-result-dock")
+        self.assertContains(response, "mobile_viewer_nav.js?v=20261215-search-ready")
         self.assertNotContains(response, "data-mobile-contents-root")
         self.assertContains(
             response, '<span class="viewer-manual-type">MEL</span>', count=2
@@ -2248,8 +2250,11 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertContains(response, 'aria-controls="workspace-contents"')
         self.assertContains(response, 'aria-pressed="false" disabled')
         self.assertContains(response, 'class="mobile-bottom-nav mobile-viewer-nav"')
-        self.assertContains(response, "mobile_viewer_nav.css?v=20261215-search-tray")
+        self.assertContains(response, "mobile_viewer_nav.css?v=20261215-chapter-search")
         self.assertContains(response, 'data-mobile-viewer-search-toggle')
+        self.assertContains(response, 'aria-controls="mobile-workspace-search-panel"')
+        self.assertContains(response, 'id="mobile-workspace-search-panel"')
+        self.assertContains(response, 'class="manual-workspace-search"', count=1)
         menu = response.content.decode().split('data-mobile-viewer-menu hidden>', 1)[1].split("</nav>", 1)[0]
         for name in ("home", "manual_home", "manual_search", "dispatch_search", "calculator"):
             self.assertIn(f'href="{reverse(name)}"', menu)
@@ -2437,8 +2442,8 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertContains(response, '<strong>22-31___116</strong>', html=True)
         self.assertContains(response, '<small title="Fuel">Fuel</small>', html=True)
         self.assertContains(response, 'data-chapter-group-toggle', count=2)
-        self.assertContains(response, "list.css?v=20261214-chapter-colors")
-        self.assertContains(response, "manual_chapter_workspace.js?v=20261215-search-tray")
+        self.assertContains(response, "list.css?v=20261215-chapter-search")
+        self.assertContains(response, "manual_chapter_workspace.js?v=20261215-search-ready")
 
     def test_chapter_list_keeps_non_ipc_hyphen_task_direct(self):
         response = self.client.get(
@@ -2585,7 +2590,7 @@ class ManualPackageViewerMatchCountTests(TestCase):
             {"embedded": 1},
         )
 
-        self.assertContains(response, "manual_pdf_viewer.css?v=20261215-mobile-fullscreen")
+        self.assertContains(response, "manual_pdf_viewer.css?v=20261215-shared-search-tray")
         self.assertContains(response, 'id="viewer-search-input"', count=1)
         self.assertContains(response, 'id="mobile-pdf-search-panel"')
         self.assertContains(response, 'id="mobile-prev-page"', count=1)

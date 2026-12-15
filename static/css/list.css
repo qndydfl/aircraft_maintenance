@@ -730,6 +730,30 @@ body.manual-workspace-resizing {
     white-space: nowrap;
 }
 
+@media (max-width: 48rem) {
+    [data-mobile-workspace-search-ready] .manual-workspace-sidebar .manual-workspace-search {
+        display: none;
+    }
+
+    body.chapter-page .mobile-workspace-search-panel .manual-workspace-search {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    body.chapter-page .mobile-workspace-search-panel .manual-workspace-search-input {
+        height: var(--touch-min);
+        font-size: var(--font-size-input);
+        padding-inline-end: calc(var(--touch-min) + 0.2rem);
+    }
+
+    body.chapter-page .mobile-workspace-search-panel :is(.manual-workspace-search-btn, .manual-workspace-input-clear) {
+        width: var(--touch-min);
+        height: var(--touch-min);
+    }
+}
+
 .manual-workspace-result-summary {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
