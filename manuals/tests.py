@@ -1516,9 +1516,9 @@ class CalculatorClockLayoutTests(TestCase):
         self.assertContains(calculator_response, "calculator-user")
         self.assertContains(calculator_response, "app-navbar-session-logout")
         calculator_html = calculator_response.content.decode()
-        self.assertContains(calculator_response, "typography.css?v=3")
+        self.assertContains(calculator_response, "typography.css?v=4")
         self.assertLess(
-            calculator_html.index("typography.css?v=3"),
+            calculator_html.index("typography.css?v=4"),
             calculator_html.index("base.css?v="),
         )
         self.assertLess(
@@ -2221,7 +2221,7 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertEqual(response.context["initial_viewer_url"], "")
         self.assertIsNone(response.context["initial_chapter"])
         self.assertEqual(len(response.context["matching_chapters"]), 1)
-        self.assertContains(response, "app_responsive.css?v=20261213-chapter-type")
+        self.assertContains(response, "app_responsive.css?v=20261215-tablet-density")
         self.assertContains(response, 'data-mobile-viewer-pane="contents"')
         self.assertContains(response, 'aria-controls="workspace-contents"')
         self.assertContains(response, 'aria-pressed="false" disabled')

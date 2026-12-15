@@ -36,3 +36,17 @@
     --font-size-login-title: clamp(var(--font-size-xl), 1.35rem + 0.6vw, var(--font-size-2xl));
     --font-size-login-label: clamp(var(--font-size-label), 0.78rem + 0.15vw, var(--font-size-sm)); /* 입력 라벨과 문의 안내 */
 }
+
+/* 터치 태블릿: 휴대폰과 마우스 중심 데스크톱의 크기는 유지합니다. */
+@media (min-width: 40rem) and (max-width: 80rem) and (min-height: 32rem) and (pointer: coarse) {
+    :root {
+        --font-size-label: 0.875rem;
+        --font-size-sm: 0.9375rem;
+        --font-size-compact: 1rem;
+        --font-size-base: 1.0625rem;
+        --font-size-body: clamp(var(--font-size-compact), 0.91rem + 0.2vw, var(--font-size-base));
+        --font-size-control: clamp(var(--font-size-label), 0.82rem + 0.16vw, var(--font-size-sm));
+        --font-size-card-title: clamp(var(--font-size-base), 0.99rem + 0.16vw, var(--font-size-md));
+        --font-size-input: var(--font-size-base);
+    }
+}
