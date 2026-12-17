@@ -62,7 +62,11 @@
 }
 
 .portal-form-section .form-label {
-    font-size: clamp(var(--font-size-label), 0.82rem + 0.25vw, var(--font-size-sm));
+    font-size: clamp(
+        var(--font-size-label),
+        0.82rem + 0.25vw,
+        var(--font-size-sm)
+    );
 }
 
 /* Guide Box */
@@ -157,7 +161,7 @@
 
 /* Mobile */
 
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     body.form-page {
         padding-bottom: calc(
             var(--bottom-nav-height) + var(--safe-area-bottom)
@@ -217,19 +221,18 @@
         grid-template-columns: 1fr;
         gap: 0.55rem;
     }
-
 }
 
 /* iPad Mini */
 
-@media (min-width: 48.0625rem) and (max-width: 52.125rem) {
+@media (min-width: 50remrem) and (max-width: 52.125rem) {
     body.form-page {
         padding-bottom: 0 !important;
     }
 
     .portal-form-wrap,
     .common-form-wrap {
-        max-width: 48rem;
+        max-width: 50rem;
     }
 
     .portal-form-section-title,

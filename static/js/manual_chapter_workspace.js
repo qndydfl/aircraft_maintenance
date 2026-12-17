@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "[data-workspace-sidebar-toggle]",
     );
 
-    const mobileQuery = window.matchMedia("(max-width: 48rem)");
+    const mobileQuery = window.matchMedia("(max-width: 50rem)");
     const sidebarWidthStorageKey = "manualChapterSidebarWidthV1";
     const sidebarCollapsedStorageKey = "manualChapterSidebarCollapsedV1";
     const outlineCache = new Map();
@@ -262,12 +262,14 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    const contentsSearchController = window.initMobileWorkspaceSearch?.(workspace);
+    const contentsSearchController =
+        window.initMobileWorkspaceSearch?.(workspace);
     const mobileViewerNav = window.initMobileViewerNav(workspace, {
         onMenuChange: syncViewerMenu,
         contentsSearchController,
     });
-    if (contentsSearchController) workspace.setAttribute("data-mobile-workspace-search-ready", "");
+    if (contentsSearchController)
+        workspace.setAttribute("data-mobile-workspace-search-ready", "");
 
     function syncViewerSearch() {
         let controller = null;
@@ -294,9 +296,13 @@ document.addEventListener("DOMContentLoaded", function () {
         chapterGroupHeaders.forEach(measureChapterGroupHeader);
         if (typeof ResizeObserver === "function") {
             const headerObserver = new ResizeObserver((entries) => {
-                entries.forEach(({ target }) => measureChapterGroupHeader(target));
+                entries.forEach(({ target }) =>
+                    measureChapterGroupHeader(target),
+                );
             });
-            chapterGroupHeaders.forEach((header) => headerObserver.observe(header, { box: "border-box" }));
+            chapterGroupHeaders.forEach((header) =>
+                headerObserver.observe(header, { box: "border-box" }),
+            );
         } else {
             window.addEventListener("resize", () => {
                 chapterGroupHeaders.forEach(measureChapterGroupHeader);
@@ -1049,7 +1055,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (frame) {
         frame.addEventListener("load", function () {
-            syncViewerMenu(workspace.hasAttribute("data-mobile-viewer-menu-open"));
+            syncViewerMenu(
+                workspace.hasAttribute("data-mobile-viewer-menu-open"),
+            );
             syncViewerSearch();
             /*
              * iframe HTML 자체가 로드된 상태.
@@ -1111,7 +1119,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (data.type === "load-error") mergedViewerReady = false;
 
         if (data.type === "viewer-ready") {
-            syncViewerMenu(workspace.hasAttribute("data-mobile-viewer-menu-open"));
+            syncViewerMenu(
+                workspace.hasAttribute("data-mobile-viewer-menu-open"),
+            );
             syncViewerSearch();
             hideFrameLoading();
             return;

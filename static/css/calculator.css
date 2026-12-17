@@ -12,7 +12,11 @@
     gap: 0;
     padding: 0.35rem;
     background:
-        radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.18), transparent 38%),
+        radial-gradient(
+            circle at 15% 0%,
+            rgba(59, 130, 246, 0.18),
+            transparent 38%
+        ),
         linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.96));
     border: 1px solid rgba(148, 163, 184, 0.42);
     border-radius: 1.2rem;
@@ -375,7 +379,7 @@ body.calculator-page .modal.show {
     margin-bottom: 0.625rem;
 }
 
-.date-calculator-card .date-base-row .form-label, 
+.date-calculator-card .date-base-row .form-label,
 .date-calculator-card .date-custom-row .form-label {
     color: #1104cc;
     font-size: var(--font-size-compact) !important;
@@ -591,7 +595,7 @@ body.calculator-page .modal.show {
 
 /* Mobile */
 
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     body.calculator-page {
         padding-bottom: calc(
             var(--bottom-nav-height) + var(--safe-area-bottom)
@@ -745,7 +749,7 @@ body.calculator-page .modal.show {
 
 /* iPad Mini */
 
-@media (min-width: 48.0625rem) and (max-width: 52.125rem) {
+@media (min-width: 50remrem) and (max-width: 52.125rem) {
     body.calculator-page {
         padding-bottom: 0 !important;
     }

@@ -167,8 +167,7 @@
 
 /* Mobile */
 
-@media (max-width: 48rem) {
-
+@media (max-width: 50rem) {
     body.detail-page,
     body.aircraft-manual-detail-page {
         padding-bottom: calc(
@@ -239,7 +238,7 @@
 
 /* iPad Mini */
 
-@media (min-width: 48.0625rem) and (max-width: 52.125rem) {
+@media (min-width: 50remrem) and (max-width: 52.125rem) {
     body.detail-page,
     body.aircraft-manual-detail-page {
         padding-bottom: 0 !important;

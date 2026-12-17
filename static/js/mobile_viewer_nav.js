@@ -1,15 +1,30 @@
-window.initMobileViewerNav = function (workspace, { onContents, onMenuChange, searchController, contentsSearchController } = {}) {
+window.initMobileViewerNav = function (
+    workspace,
+    {
+        onContents,
+        onMenuChange,
+        searchController,
+        contentsSearchController,
+    } = {},
+) {
     const nav = document.querySelector("[data-mobile-viewer-nav]");
-    const mobile = window.matchMedia("(max-width: 48rem)");
-    const buttons = Array.from(nav.querySelectorAll("[data-mobile-viewer-button]"));
+    const mobile = window.matchMedia("(max-width: 50rem)");
+    const buttons = Array.from(
+        nav.querySelectorAll("[data-mobile-viewer-button]"),
+    );
     const panels = workspace.querySelectorAll("[data-mobile-viewer-panel]");
-    const viewerButton = nav.querySelector('[data-mobile-viewer-button="viewer"]');
+    const viewerButton = nav.querySelector(
+        '[data-mobile-viewer-button="viewer"]',
+    );
     const menuToggle = nav.querySelector("[data-mobile-viewer-menu-toggle]");
     const menu = nav.querySelector("[data-mobile-viewer-menu]");
-    const searchToggle = nav.querySelector("[data-mobile-viewer-search-toggle]");
+    const searchToggle = nav.querySelector(
+        "[data-mobile-viewer-search-toggle]",
+    );
 
     function currentSearchController() {
-        return workspace.dataset.mobileViewerPane === "contents" && contentsSearchController
+        return workspace.dataset.mobileViewerPane === "contents" &&
+            contentsSearchController
             ? contentsSearchController
             : searchController;
     }
@@ -18,7 +33,10 @@ window.initMobileViewerNav = function (workspace, { onContents, onMenuChange, se
         if (!searchToggle) return;
         const controller = currentSearchController();
         searchToggle.disabled = !controller;
-        searchToggle.setAttribute("aria-label", controller?.panel.getAttribute("aria-label") || "검색");
+        searchToggle.setAttribute(
+            "aria-label",
+            controller?.panel.getAttribute("aria-label") || "검색",
+        );
         if (controller?.panel.ownerDocument === document) {
             searchToggle.setAttribute("aria-controls", controller.panel.id);
         } else {
@@ -64,9 +82,14 @@ window.initMobileViewerNav = function (workspace, { onContents, onMenuChange, se
         });
 
         panels.forEach(function (panel) {
-            const inactive = mobile.matches && panel.dataset.mobileViewerPanel !== pane;
+            const inactive =
+                mobile.matches && panel.dataset.mobileViewerPanel !== pane;
             if (inactive && panel.contains(document.activeElement)) {
-                buttons.find((button) => button.dataset.mobileViewerButton === pane).focus();
+                buttons
+                    .find(
+                        (button) => button.dataset.mobileViewerButton === pane,
+                    )
+                    .focus();
             }
             panel.inert = inactive;
         });
@@ -100,18 +123,25 @@ window.initMobileViewerNav = function (workspace, { onContents, onMenuChange, se
             setMenu(false);
         }
     });
-    document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && searchToggle?.getAttribute("aria-expanded") === "true") {
-            event.preventDefault();
-            setSearch(false, true);
-            return;
-        }
-        if (event.key === "Escape" && !menu.hidden) {
-            event.preventDefault();
-            setMenu(false);
-            menuToggle.focus();
-        }
-    }, true);
+    document.addEventListener(
+        "keydown",
+        function (event) {
+            if (
+                event.key === "Escape" &&
+                searchToggle?.getAttribute("aria-expanded") === "true"
+            ) {
+                event.preventDefault();
+                setSearch(false, true);
+                return;
+            }
+            if (event.key === "Escape" && !menu.hidden) {
+                event.preventDefault();
+                setMenu(false);
+                menuToggle.focus();
+            }
+        },
+        true,
+    );
 
     function syncViewport() {
         if (!mobile.matches) {
@@ -141,7 +171,7 @@ window.initMobilePdfResults = function (viewer) {
     // Move the existing buttons so their click handlers and match count survive.
     const home = document.createComment("Desktop viewer search results");
     controls.before(home);
-    const mobile = window.matchMedia("(max-width: 48rem)");
+    const mobile = window.matchMedia("(max-width: 50rem)");
     function placeControls() {
         if (mobile.matches) dock.append(controls);
         else home.after(controls);
@@ -153,22 +183,35 @@ window.initMobilePdfResults = function (viewer) {
 window.initMobilePdfSearch = function (viewer) {
     const input = viewer.querySelector("#viewer-search-input");
     return initViewerSearchTray(
-        viewer, input, input?.closest(".viewer-search-panel"),
+        viewer,
+        input,
+        input?.closest(".viewer-search-panel"),
         viewer.querySelector("#mobile-pdf-search-panel"),
-        "data-mobile-pdf-search-ready", "data-mobile-pdf-search-open",
+        "data-mobile-pdf-search-ready",
+        "data-mobile-pdf-search-open",
     );
 };
 
 window.initMobileWorkspaceSearch = function (workspace) {
     const input = workspace.querySelector(".manual-workspace-search-input");
     return initViewerSearchTray(
-        workspace, input, input?.closest("form"),
+        workspace,
+        input,
+        input?.closest("form"),
         workspace.querySelector("#mobile-workspace-search-panel"),
-        null, "data-mobile-workspace-search-open",
+        null,
+        "data-mobile-workspace-search-open",
     );
 };
 
-function initViewerSearchTray(viewer, input, controls, tray, readyAttr, openAttr) {
+function initViewerSearchTray(
+    viewer,
+    input,
+    controls,
+    tray,
+    readyAttr,
+    openAttr,
+) {
     if (!input || !controls || !tray) return null;
 
     const origin = document.createComment("Viewer search controls");
@@ -177,8 +220,11 @@ function initViewerSearchTray(viewer, input, controls, tray, readyAttr, openAttr
         controls.before(origin);
         if (readyAttr) viewer.setAttribute(readyAttr, "");
     }
-    const mobile = window.matchMedia("(max-width: 48rem)");
-    const chapterFrame = window.frameElement?.id === "chapter-viewer-frame" ? window.frameElement : null;
+    const mobile = window.matchMedia("(max-width: 50rem)");
+    const chapterFrame =
+        window.frameElement?.id === "chapter-viewer-frame"
+            ? window.frameElement
+            : null;
     // An iframe's own VisualViewport does not report the outer soft keyboard.
     const hostWindow = chapterFrame ? window.parent : window;
     const viewport = hostWindow.visualViewport;
@@ -195,22 +241,35 @@ function initViewerSearchTray(viewer, input, controls, tray, readyAttr, openAttr
         const size = hostSize();
         // A rotation starts a new baseline. Retain the unoccluded height across
         // resizes so browsers that resize the layout viewport are covered too.
-        if (!restingViewport || restingViewport.width !== size.width || size.height > restingViewport.height) {
+        if (
+            !restingViewport ||
+            restingViewport.width !== size.width ||
+            size.height > restingViewport.height
+        ) {
             restingViewport = size;
         }
         const visibleTop = viewport?.offsetTop ?? 0;
         const visibleHeight = viewport?.height ?? size.height;
         const visibleBottom = Math.min(size.height, visibleTop + visibleHeight);
-        const frameTop = chapterFrame ? chapterFrame.getBoundingClientRect().top + chapterFrame.clientTop : 0;
+        const frameTop = chapterFrame
+            ? chapterFrame.getBoundingClientRect().top + chapterFrame.clientTop
+            : 0;
         const frameBottom = frameTop + document.documentElement.clientHeight;
         const overlap = Math.max(0, Math.ceil(frameBottom - visibleBottom));
-        const keyboardOpen = size.height - visibleHeight >= 48 || restingViewport.height - size.height >= 64;
+        const keyboardOpen =
+            size.height - visibleHeight >= 48 ||
+            restingViewport.height - size.height >= 64;
 
         tray.toggleAttribute("data-keyboard-visible", keyboardOpen);
         tray.style.setProperty("--viewer-search-keyboard", `${overlap}px`);
-        tray.style.setProperty("--viewer-search-visible-height", `${Math.max(0,
-            Math.min(frameBottom, visibleBottom) - Math.max(frameTop, visibleTop),
-        )}px`);
+        tray.style.setProperty(
+            "--viewer-search-visible-height",
+            `${Math.max(
+                0,
+                Math.min(frameBottom, visibleBottom) -
+                    Math.max(frameTop, visibleTop),
+            )}px`,
+        );
     }
 
     function followKeyboard() {
@@ -234,7 +293,10 @@ function initViewerSearchTray(viewer, input, controls, tray, readyAttr, openAttr
         }
     }
 
-    tray.querySelector("[data-mobile-viewer-search-close]").addEventListener("click", () => requestClose?.());
+    tray.querySelector("[data-mobile-viewer-search-close]").addEventListener(
+        "click",
+        () => requestClose?.(),
+    );
     tray.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
         event.preventDefault();
@@ -267,7 +329,8 @@ function initViewerSearchTray(viewer, input, controls, tray, readyAttr, openAttr
                 input.focus({ preventScroll: true });
                 followKeyboard();
             } else {
-                if (tray.contains(document.activeElement)) document.activeElement.blur();
+                if (tray.contains(document.activeElement))
+                    document.activeElement.blur();
                 tray.hidden = true;
                 if (movesFromToolbar) origin.after(controls);
                 viewer.removeAttribute(openAttr);

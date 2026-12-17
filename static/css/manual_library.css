@@ -195,7 +195,7 @@ body.home-page.manual-library-page .app-container {
    Mobile / PWA
 ========================================================= */
 
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     .manual-library-tabs {
         width: 100%;
         gap: 0.2rem;
@@ -331,5 +331,4 @@ body.home-page.manual-library-page .app-container {
         overflow: hidden;
         text-overflow: ellipsis;
     }
-
 }

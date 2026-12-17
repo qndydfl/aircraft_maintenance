@@ -192,7 +192,9 @@ body.portal-home-page .app-sidebar-content > .app-container {
     border-radius: 0.65rem;
     font-size: var(--font-size-base) !important;
     font-weight: 900;
-    transition: background-color 150ms ease, box-shadow 150ms ease;
+    transition:
+        background-color 150ms ease,
+        box-shadow 150ms ease;
 }
 
 .home-section-search .search-query-row > button:hover {
@@ -255,7 +257,10 @@ body.portal-home-page .app-sidebar-content > .app-container {
     font-size: var(--font-size-sm);
     font-weight: 900;
     text-decoration: none;
-    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    transition:
+        color 150ms ease,
+        background-color 150ms ease,
+        border-color 150ms ease;
 }
 
 .home-section-action:hover {
@@ -265,7 +270,7 @@ body.portal-home-page .app-sidebar-content > .app-container {
 }
 
 /* Hide the Aircraft Manuals shortcut on narrow screens and touch-only devices. */
-@media (max-width: 48rem), (hover: none) and (pointer: coarse) {
+@media (max-width: 50rem), (hover: none) and (pointer: coarse) {
     .home-aircraft-section .home-section-action {
         display: none;
     }
@@ -401,12 +406,19 @@ body.portal-home-page .app-sidebar-content > .app-container {
     background: linear-gradient(145deg, #f8fafc 0%, #e9eff7 100%);
     border: 1px solid #cfd9e6;
     border-radius: 999rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0.18rem 0.45rem rgba(15, 23, 42, 0.08);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 0.18rem 0.45rem rgba(15, 23, 42, 0.08);
     font-size: var(--font-size-label);
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     cursor: help;
-    transition: color 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    transition:
+        color 180ms ease,
+        background 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
 }
 
 .home-aircraft-count::before {
@@ -417,7 +429,12 @@ body.portal-home-page .app-sidebar-content > .app-container {
     width: 55%;
     height: 170%;
     content: "";
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.62), transparent);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.62),
+        transparent
+    );
     transform: rotate(18deg);
     transition: left 420ms ease;
 }
@@ -441,7 +458,7 @@ body.portal-home-page .app-sidebar-content > .app-container {
     align-items: center;
     justify-content: center;
     gap: 0.35rem;
-    padding: 0.32rem 0.48rem;
+    padding: 0.32rem 0.5rem;
     color: var(--manual-color, #334155);
     background: var(--manual-bg, #f8fafc);
     border: 1px solid var(--manual-border, #dbe3ef);
@@ -450,7 +467,12 @@ body.portal-home-page .app-sidebar-content > .app-container {
     font-size: var(--font-size-sm);
     font-weight: 900;
     text-decoration: none;
-    transition: color 170ms ease, background-color 170ms ease, border-color 170ms ease, box-shadow 170ms ease, transform 170ms ease;
+    transition:
+        color 170ms ease,
+        background-color 170ms ease,
+        border-color 170ms ease,
+        box-shadow 170ms ease,
+        transform 170ms ease;
 }
 
 .home-manual-pill::before {
@@ -461,7 +483,12 @@ body.portal-home-page .app-sidebar-content > .app-container {
     width: 42%;
     height: 180%;
     content: "";
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.82), transparent);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.82),
+        transparent
+    );
     transform: rotate(18deg);
     transition: left 380ms ease;
 }
@@ -470,7 +497,9 @@ body.portal-home-page .app-sidebar-content > .app-container {
 .home-manual-pill span {
     position: relative;
     z-index: 1;
-    transition: transform 170ms ease, letter-spacing 170ms ease;
+    transition:
+        transform 170ms ease,
+        letter-spacing 170ms ease;
 }
 
 .home-manual-pill span {
@@ -479,14 +508,46 @@ body.portal-home-page .app-sidebar-content > .app-container {
     white-space: nowrap;
 }
 
-.home-manual-amm { --manual-color: #1d4ed8; --manual-bg: #eff6ff; --manual-border: #bfdbfe; }
-.home-manual-fim { --manual-color: #c2410c; --manual-bg: #fff7ed; --manual-border: #fed7aa; }
-.home-manual-ipc { --manual-color: #6d28d9; --manual-bg: #f5f3ff; --manual-border: #ddd6fe; }
-.home-manual-mel { --manual-color: #b91c1c; --manual-bg: #fef2f2; --manual-border: #fecaca; }
-.home-manual-cdl { --manual-color: #0f766e; --manual-bg: #f0fdfa; --manual-border: #99f6e4; }
-.home-manual-wdm { --manual-color: #7e22ce; --manual-bg: #faf5ff; --manual-border: #e9d5ff; }
-.home-manual-ssm { --manual-color: #0369a1; --manual-bg: #f0f9ff; --manual-border: #bae6fd; }
-.home-manual-other { --manual-color: #475569; --manual-bg: #f8fafc; --manual-border: #cbd5e1; }
+.home-manual-amm {
+    --manual-color: #1d4ed8;
+    --manual-bg: #eff6ff;
+    --manual-border: #bfdbfe;
+}
+.home-manual-fim {
+    --manual-color: #c2410c;
+    --manual-bg: #fff7ed;
+    --manual-border: #fed7aa;
+}
+.home-manual-ipc {
+    --manual-color: #6d28d9;
+    --manual-bg: #f5f3ff;
+    --manual-border: #ddd6fe;
+}
+.home-manual-mel {
+    --manual-color: #b91c1c;
+    --manual-bg: #fef2f2;
+    --manual-border: #fecaca;
+}
+.home-manual-cdl {
+    --manual-color: #0f766e;
+    --manual-bg: #f0fdfa;
+    --manual-border: #99f6e4;
+}
+.home-manual-wdm {
+    --manual-color: #7e22ce;
+    --manual-bg: #faf5ff;
+    --manual-border: #e9d5ff;
+}
+.home-manual-ssm {
+    --manual-color: #0369a1;
+    --manual-bg: #f0f9ff;
+    --manual-border: #bae6fd;
+}
+.home-manual-other {
+    --manual-color: #475569;
+    --manual-bg: #f8fafc;
+    --manual-border: #cbd5e1;
+}
 
 .home-aircraft-row-open {
     width: 2rem;
@@ -499,7 +560,10 @@ body.portal-home-page .app-sidebar-content > .app-container {
     border: 1px solid #bfdbfe;
     border-radius: 0.55rem;
     text-decoration: none;
-    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    transition:
+        color 150ms ease,
+        background-color 150ms ease,
+        border-color 150ms ease;
 }
 
 .home-aircraft-row-open:hover {
@@ -541,7 +605,11 @@ body.portal-home-page .app-sidebar-content > .app-container {
     border: 1px solid var(--home-border);
     border-radius: 0.7rem;
     text-decoration: none;
-    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        box-shadow 150ms ease,
+        transform 150ms ease;
 }
 
 .home-tool-card:hover {
@@ -562,8 +630,12 @@ body.portal-home-page .app-sidebar-content > .app-container {
     border-radius: 0.62rem;
 }
 
-.home-tool-card-dispatch > i:first-child { background: #ea580c; }
-.home-tool-card-calculator > i:first-child { background: #7c3aed; }
+.home-tool-card-dispatch > i:first-child {
+    background: #ea580c;
+}
+.home-tool-card-calculator > i:first-child {
+    background: #7c3aed;
+}
 
 .home-tool-card span {
     min-width: 0;
@@ -702,7 +774,7 @@ body.portal-home-page .home-tool-card small {
 }
 
 .home-media-preview-dialog {
-    width: min(94vw, 48rem);
+    width: min(94vw, 50rem);
     max-height: 92dvh;
     padding: 0.65rem;
     border: 0;
@@ -814,7 +886,10 @@ body.portal-home-page .home-tool-card small {
         color: #fff;
         background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 100%);
         border-color: #60a5fa;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 0.38rem 0.8rem rgba(37, 99, 235, 0.28), 0 0 0 0.18rem rgba(147, 197, 253, 0.2);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.32),
+            0 0.38rem 0.8rem rgba(37, 99, 235, 0.28),
+            0 0 0 0.18rem rgba(147, 197, 253, 0.2);
         transform: translateY(-0.12rem) scale(1.06);
     }
 
@@ -827,13 +902,21 @@ body.portal-home-page .home-tool-card small {
         color: var(--manual-color, var(--home-primary-dark));
         background: #fff;
         border-color: var(--manual-color, #60a5fa);
-        box-shadow: 0 0.38rem 0.85rem rgba(37, 99, 235, 0.16), 0 0 0 0.14rem rgba(147, 197, 253, 0.18);
+        box-shadow:
+            0 0.38rem 0.85rem rgba(37, 99, 235, 0.16),
+            0 0 0 0.14rem rgba(147, 197, 253, 0.18);
         transform: translateY(-0.12rem) scale(1.035);
     }
 
-    .home-manual-pill:hover::before { left: 135%; }
-    .home-manual-pill:hover i { transform: scale(1.14) rotate(-5deg); }
-    .home-manual-pill:hover span { letter-spacing: 0.025em; }
+    .home-manual-pill:hover::before {
+        left: 135%;
+    }
+    .home-manual-pill:hover i {
+        transform: scale(1.14) rotate(-5deg);
+    }
+    .home-manual-pill:hover span {
+        letter-spacing: 0.025em;
+    }
 }
 
 /* 넓은 화면에서는 미디어을 오른쪽에 두고 상단바 아래에 고정합니다. */
@@ -852,10 +935,15 @@ body.portal-home-page .home-tool-card small {
     }
 
     .home-media {
-        --home-media-sticky-top: calc(var(--navbar-height) + var(--safe-area-top) + var(--page-edge-gap));
+        --home-media-sticky-top: calc(
+            var(--navbar-height) + var(--safe-area-top) + var(--page-edge-gap)
+        );
         position: sticky;
         top: var(--home-media-sticky-top);
-        max-height: calc(100dvh - var(--home-media-sticky-top) - var(--safe-area-bottom) - var(--page-edge-gap));
+        max-height: calc(
+            100dvh - var(--home-media-sticky-top) - var(--safe-area-bottom) -
+                var(--page-edge-gap)
+        );
     }
 }
 
@@ -867,7 +955,7 @@ body.portal-home-page .home-tool-card small {
 }
 
 /* Mobile */
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     html body.portal-home-page {
         font-size: var(--font-size-compact);
     }

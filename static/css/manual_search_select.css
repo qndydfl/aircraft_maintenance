@@ -22,14 +22,16 @@
     gap: 0.25rem;
 }
 
-:is(.home-section-search, .manual-search-form) :is(.manual-search-primary-aircraft > label, .search-manual-label) {
+:is(.home-section-search, .manual-search-form)
+    :is(.manual-search-primary-aircraft > label, .search-manual-label) {
     color: var(--chrome-muted);
     font-size: var(--font-size-label);
     font-weight: 700;
 }
 
-@media (min-width: 48.0625rem) {
-    .manual-search-form :is(.manual-search-primary-aircraft > label, .search-manual-label) {
+@media (min-width: 50remrem) {
+    .manual-search-form
+        :is(.manual-search-primary-aircraft > label, .search-manual-label) {
         color: #64748b;
         letter-spacing: 0.04em;
         text-transform: uppercase;
@@ -84,7 +86,8 @@
 /* Keep the native dialog in the top layer, outside navbar and search z-indexes. */
 .search-picker-sheet {
     position: fixed;
-    inset: auto max(0.5rem, var(--safe-area-right)) 0 max(0.5rem, var(--safe-area-left));
+    inset: auto max(0.5rem, var(--safe-area-right)) 0
+        max(0.5rem, var(--safe-area-left));
     width: auto;
     max-width: 32rem;
     max-height: 80vh;
@@ -114,8 +117,12 @@ html:has(.search-picker-sheet[open]) {
 }
 
 @keyframes search-picker-enter {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -204,7 +211,9 @@ html:has(.search-picker-sheet[open]) {
     font-weight: 500;
 }
 
-.search-picker-option:not([hidden]):not(:has(~ .search-picker-option:not([hidden]))) {
+.search-picker-option:not([hidden]):not(
+        :has(~ .search-picker-option:not([hidden]))
+    ) {
     border-bottom: 0;
 }
 
@@ -234,7 +243,10 @@ html:has(.search-picker-sheet[open]) {
 }
 
 /* 검색어 입력과 Search 버튼 */
-:is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input) {
+:is(
+    .home-section-search input[type="search"],
+    .manual-search-form .manual-search-primary-field input
+) {
     width: 100%;
     min-width: 0;
     height: 2.8rem;
@@ -246,7 +258,10 @@ html:has(.search-picker-sheet[open]) {
     border-radius: 0.75rem;
     font-size: var(--font-size-base);
     font-weight: 550;
-    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        box-shadow 150ms ease;
 }
 
 .search-query-row {
@@ -278,13 +293,19 @@ html:has(.search-picker-sheet[open]) {
     font-size: var(--font-size-sm) !important;
 }
 
-:is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input)::placeholder {
+:is(
+    .home-section-search input[type="search"],
+    .manual-search-form .manual-search-primary-field input
+)::placeholder {
     color: #64748b;
     font-weight: 500;
     opacity: 1;
 }
 
-:is(.home-section-search input[type="search"], .manual-search-form .manual-search-primary-field input):focus {
+:is(
+    .home-section-search input[type="search"],
+    .manual-search-form .manual-search-primary-field input
+):focus {
     background: #fff;
     border-color: #2563eb;
     box-shadow: 0 0 0 0.22rem rgba(37, 99, 235, 0.2);
@@ -298,7 +319,7 @@ html:has(.search-picker-sheet[open]) {
 }
 
 /* 모바일 — 선택란과 검색어 줄 배치 */
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     .home-search-selects {
         gap: 0.4rem;
     }
@@ -311,13 +332,13 @@ html:has(.search-picker-sheet[open]) {
         grid-column: auto;
     }
 
-
     /* 검색어 라벨은 첫 줄, 입력창과 버튼은 둘째 줄에 둡니다. */
     .search-query-row {
         grid-template-columns: minmax(0, 1fr) auto;
     }
 
-    .search-query-row > :is(.home-section-search-icon, .manual-search-primary-icon) {
+    .search-query-row
+        > :is(.home-section-search-icon, .manual-search-primary-icon) {
         display: none;
     }
 
@@ -343,6 +364,4 @@ html:has(.search-picker-sheet[open]) {
     .search-query-row > button {
         padding-inline: 0.7rem;
     }
-
-
 }

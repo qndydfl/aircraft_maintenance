@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const openButtons = document.querySelectorAll("[data-sidebar-open]");
     const closeButtons = document.querySelectorAll("[data-sidebar-close]");
     const collapseButton = document.querySelector("[data-sidebar-collapse]");
-    const mobileQuery = window.matchMedia("(max-width: 48rem)");
+    const mobileQuery = window.matchMedia("(max-width: 50rem)");
 
     if (!sidebar) {
         return;
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         body.classList.toggle(
             "sidebar-collapsed",
-            window.localStorage.getItem("manualPortalSidebarCollapsed") === "1"
+            window.localStorage.getItem("manualPortalSidebarCollapsed") === "1",
         );
     }
 
@@ -49,20 +49,34 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    sidebar.querySelectorAll(".sidebar-tree-root > summary").forEach(function (summary) {
-        summary.addEventListener("click", function (event) {
-            if (!mobileQuery.matches && body.classList.contains("sidebar-collapsed")) {
-                event.preventDefault();
-                body.classList.remove("sidebar-collapsed");
-                window.localStorage.setItem("manualPortalSidebarCollapsed", "0");
-                summary.parentElement.open = true;
-            }
+    sidebar
+        .querySelectorAll(".sidebar-tree-root > summary")
+        .forEach(function (summary) {
+            summary.addEventListener("click", function (event) {
+                if (
+                    !mobileQuery.matches &&
+                    body.classList.contains("sidebar-collapsed")
+                ) {
+                    event.preventDefault();
+                    body.classList.remove("sidebar-collapsed");
+                    window.localStorage.setItem(
+                        "manualPortalSidebarCollapsed",
+                        "0",
+                    );
+                    summary.parentElement.open = true;
+                }
+            });
         });
-    });
 
     function focusSearchInput() {
-        if (["#manual-search-query", "#dispatch-search-query"].includes(window.location.hash)) {
-            const input = document.getElementById(window.location.hash.slice(1));
+        if (
+            ["#manual-search-query", "#dispatch-search-query"].includes(
+                window.location.hash,
+            )
+        ) {
+            const input = document.getElementById(
+                window.location.hash.slice(1),
+            );
             if (input) {
                 input.focus();
             }
@@ -78,11 +92,11 @@ document.addEventListener("DOMContentLoaded", function () {
             body.classList.toggle("sidebar-collapsed", collapsed);
             window.localStorage.setItem(
                 "manualPortalSidebarCollapsed",
-                collapsed ? "1" : "0"
+                collapsed ? "1" : "0",
             );
             collapseButton.setAttribute(
                 "aria-label",
-                collapsed ? "Expand navigation" : "Collapse navigation"
+                collapsed ? "Expand navigation" : "Collapse navigation",
             );
             collapseButton.title = collapsed
                 ? "Expand navigation"

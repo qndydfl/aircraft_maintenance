@@ -50,18 +50,17 @@ body.calculator-page .app-container {
     isolation: isolate;
     overflow: hidden;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.985),
-            rgba(248, 250, 252, 0.92)
-        );
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.985),
+        rgba(248, 250, 252, 0.92)
+    );
 
     border: 1px solid rgba(148, 163, 184, 0.34);
     border-radius: var(--card-radius);
 
     box-shadow:
-        0 0.875rem 2rem rgba(15, 23, 42, 0.10),
+        0 0.875rem 2rem rgba(15, 23, 42, 0.1),
         0 0.125rem 0.375rem rgba(15, 23, 42, 0.05),
         inset 0 0.0625rem 0 rgba(255, 255, 255, 0.98);
 
@@ -88,12 +87,11 @@ body.calculator-page .app-container {
     z-index: -1;
     pointer-events: none;
 
-    background:
-        radial-gradient(
-            circle at 8% 0%,
-            rgba(255, 255, 255, 0.78),
-            transparent 34%
-        );
+    background: radial-gradient(
+        circle at 8% 0%,
+        rgba(255, 255, 255, 0.78),
+        transparent 34%
+    );
 }
 
 .portal-card:hover,
@@ -136,46 +134,42 @@ body.calculator-page .app-container {
     height: 0.25rem;
     pointer-events: none;
 
-    background:
-        linear-gradient(
-            90deg,
-            var(--app-primary),
-            #6ea8fe 58%,
-            rgba(110, 168, 254, 0.18)
-        );
+    background: linear-gradient(
+        90deg,
+        var(--app-primary),
+        #6ea8fe 58%,
+        rgba(110, 168, 254, 0.18)
+    );
 }
 
 /* Semantic accents */
 
 .portal-detail-card::before {
-    background:
-        linear-gradient(
-            90deg,
-            var(--app-success),
-            #8ee6a6 58%,
-            rgba(142, 230, 166, 0.18)
-        );
+    background: linear-gradient(
+        90deg,
+        var(--app-success),
+        #8ee6a6 58%,
+        rgba(142, 230, 166, 0.18)
+    );
 }
 
 .dispatch-ref-card::before,
 .mel-result-card::before {
-    background:
-        linear-gradient(
-            90deg,
-            var(--app-warning),
-            #ffe680 58%,
-            rgba(255, 230, 128, 0.18)
-        );
+    background: linear-gradient(
+        90deg,
+        var(--app-warning),
+        #ffe680 58%,
+        rgba(255, 230, 128, 0.18)
+    );
 }
 
 .delete-card::before {
-    background:
-        linear-gradient(
-            90deg,
-            var(--app-danger),
-            #ff7a72 58%,
-            rgba(255, 122, 114, 0.18)
-        );
+    background: linear-gradient(
+        90deg,
+        var(--app-danger),
+        #ff7a72 58%,
+        rgba(255, 122, 114, 0.18)
+    );
 }
 
 /* =========================================================
@@ -205,7 +199,7 @@ body.calculator-page .app-container {
 }
 
 .page-subtitle {
-    max-width: 48rem;
+    max-width: 50rem;
     margin: 0.4rem 0 0;
 
     color: var(--app-muted);
@@ -240,12 +234,11 @@ body.calculator-page .app-container {
     padding: clamp(0.875rem, 2vw, 1.125rem);
     margin-bottom: 1rem;
 
-    background:
-        linear-gradient(
-            180deg,
-            rgba(248, 250, 252, 0.90),
-            rgba(241, 245, 249, 0.76)
-        );
+    background: linear-gradient(
+        180deg,
+        rgba(248, 250, 252, 0.9),
+        rgba(241, 245, 249, 0.76)
+    );
 
     border: 1px solid rgba(203, 213, 225, 0.74);
     border-radius: var(--radius-xl);
@@ -261,13 +254,12 @@ body.calculator-page .app-container {
     inset: 0 0 auto 0;
     height: 1px;
 
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.95),
-            transparent
-        );
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.95),
+        transparent
+    );
 }
 
 .section-header {
@@ -318,12 +310,11 @@ body.calculator-page .app-container {
     padding: 0.3125rem 0.625rem;
 
     color: #334155;
-    background:
-        linear-gradient(
-            180deg,
-            rgba(255, 255, 255, 0.96),
-            rgba(241, 245, 249, 0.90)
-        );
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.96),
+        rgba(241, 245, 249, 0.9)
+    );
 
     border: 1px solid rgba(148, 163, 184, 0.34);
     border-radius: 999rem;
@@ -348,12 +339,11 @@ body.calculator-page .app-container {
 .delete-info div {
     position: relative;
 
-    background:
-        linear-gradient(
-            180deg,
-            rgba(248, 250, 252, 0.98),
-            rgba(241, 245, 249, 0.90)
-        );
+    background: linear-gradient(
+        180deg,
+        rgba(248, 250, 252, 0.98),
+        rgba(241, 245, 249, 0.9)
+    );
 
     border: 1px solid rgba(203, 213, 225, 0.78);
     border-radius: var(--radius-sm);
@@ -395,8 +385,7 @@ body.calculator-page .app-container {
    Responsive
 ========================================================= */
 
-@media (max-width: 48rem) {
-
+@media (max-width: 50rem) {
     .page-actions {
         width: 100%;
         margin-left: 0;
@@ -469,19 +458,17 @@ body.calculator-page .app-container {
     --premium-radius-control: 0.5rem;
     --premium-radius-panel: 1rem;
 
-    --premium-shadow-subtle:
-        0 0.0625rem 0.125rem rgba(15, 23, 42, 0.05);
+    --premium-shadow-subtle: 0 0.0625rem 0.125rem rgba(15, 23, 42, 0.05);
 
     --premium-shadow-card:
         0 0.25rem 1.25rem -0.125rem rgba(15, 23, 42, 0.06),
         0 0.125rem 0.5rem -0.0625rem rgba(15, 23, 42, 0.04);
 
     --premium-shadow-hover:
-        0 1.25rem 1.5625rem -0.3125rem rgba(15, 23, 42, 0.10),
+        0 1.25rem 1.5625rem -0.3125rem rgba(15, 23, 42, 0.1),
         0 0.625rem 0.625rem -0.3125rem rgba(15, 23, 42, 0.04);
 
-    --premium-transition:
-        180ms cubic-bezier(0.4, 0, 0.2, 1);
+    --premium-transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* =========================================================
@@ -501,7 +488,9 @@ body.calculator-page .app-container {
     font-family: var(--chrome-font);
 }
 
-@supports ((backdrop-filter: blur(1rem)) or (-webkit-backdrop-filter: blur(1rem))) {
+@supports (
+    (backdrop-filter: blur(1rem)) or (-webkit-backdrop-filter: blur(1rem))
+) {
     .app-navbar {
         background: rgba(15, 23, 42, 0.97);
         backdrop-filter: blur(1rem) saturate(150%);
@@ -730,7 +719,7 @@ body.home-page .airbus-card:hover {
 .bg-info.manual-badge {
     color: #065f46 !important;
     background: #ecfdf5 !important;
-    border-color: rgba(6, 95, 70, 0.10) !important;
+    border-color: rgba(6, 95, 70, 0.1) !important;
 }
 
 .bg-secondary.manual-badge {
@@ -764,7 +753,7 @@ body.home-page .airbus-card:hover {
    Responsive Adjustments
 ========================================================= */
 
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     .manual-badge-wrap {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -827,7 +816,7 @@ body.pdf-viewer-page .app-container {
 }
 
 .page-subtitle {
-    max-width: 48rem;
+    max-width: 50rem;
     color: var(--text-muted);
     font-size: var(--font-size-base);
     line-height: 1.6;
@@ -992,24 +981,22 @@ body.pdf-viewer-page .app-container {
 
 /* Responsive */
 
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     .app-container {
         width: min(calc(100% - 1rem), 90rem);
     }
-
 }
 
 /* Hero and actions */
 
 @media (max-width: 62rem) {
-
     .page-actions {
         width: 100%;
         justify-content: flex-start;
     }
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     :root {
         --page-gutter: 0.75rem;
         --section-gap: 1.25rem;
@@ -1123,5 +1110,4 @@ body.pdf-viewer-page .app-container {
     .app-main {
         padding-top: 4.25rem;
     }
-
 }

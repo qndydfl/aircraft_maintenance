@@ -5,7 +5,7 @@
  */
 
 /* 1. 데스크톱 — 본문, 제목, 버튼, 입력창 */
-@media (min-width: 48.0625rem) {
+@media (min-width: 50remrem) {
     body:not(.pdf-viewer-page) {
         font-size: var(--font-size-body);
     }
@@ -32,7 +32,8 @@
     }
 
     body:not(.pdf-viewer-page) .page-eyebrow,
-    body:not(.pdf-viewer-page, .login-page) .form-label:not(.portal-form-section *),
+    body:not(.pdf-viewer-page, .login-page)
+        .form-label:not(.portal-form-section *),
     body:not(.pdf-viewer-page) .badge,
     body:not(.pdf-viewer-page) .manual-badge,
     body:not(.pdf-viewer-page) .portal-list-badge,
@@ -61,7 +62,9 @@ body:not(.pdf-viewer-page):not(.login-page):not(.chapter-page) .app-main {
 }
 
 body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container,
-body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-container {
+body:not(.pdf-viewer-page):not(.login-page)
+    .app-sidebar-content
+    > .app-container {
     padding-top: 0 !important;
     padding-bottom: 0 !important;
 }
@@ -281,16 +284,22 @@ body:not(.pdf-viewer-page):not(.login-page) .app-sidebar-content > .app-containe
 }
 
 /* 첫·마지막 요소의 여백을 제거해 컨테이너 여백만 남깁니다. */
-body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :first-child {
+body:not(.pdf-viewer-page):not(.login-page)
+    .app-main
+    > .app-container
+    > :first-child {
     margin-top: 0 !important;
 }
 
-body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-child {
+body:not(.pdf-viewer-page):not(.login-page)
+    .app-main
+    > .app-container
+    > :last-child {
     margin-bottom: 0 !important;
 }
 
 /* 4. 모바일 공통 — 화면 틀, 상단바, 폼, 카드 */
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     body.chapter-page {
         padding-top: var(--safe-area-top) !important;
         overflow: auto !important;
@@ -309,10 +318,8 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
 
     body.chapter-page .app-main {
         height: calc(
-            var(--app-viewport-height) -
-                var(--navbar-height) -
-                var(--safe-area-top) -
-                var(--bottom-nav-height) -
+            var(--app-viewport-height) - var(--navbar-height) -
+                var(--safe-area-top) - var(--bottom-nav-height) -
                 var(--safe-area-bottom)
         );
         min-height: 0 !important;
@@ -388,7 +395,8 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     }
 
     /* Desktop-only actions leave an empty box that squeezes the title. */
-    .app-navbar-page-content .page-actions:not(:has(> :not(.d-none):not(.desktop-only-btn))) {
+    .app-navbar-page-content
+        .page-actions:not(:has(> :not(.d-none):not(.desktop-only-btn))) {
         display: none;
     }
 
@@ -507,7 +515,6 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     .table-responsive {
         margin-inline: -0.25rem;
     }
-
 }
 
 /* 5. Other Manuals — 모바일 폴더·파일 카드 */
@@ -515,7 +522,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
     display: none;
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     body.other-manual-detail-page .other-file-ready-desktop {
         display: none !important;
     }
@@ -528,7 +535,9 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
         margin-bottom: 0.3rem;
     }
 
-    body.other-manual-detail-page .other-manual-file-type-row .portal-detail-eyebrow {
+    body.other-manual-detail-page
+        .other-manual-file-type-row
+        .portal-detail-eyebrow {
         margin: 0 !important;
     }
 
@@ -572,8 +581,12 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
         font-size: var(--font-size-lg);
     }
 
-    body.other-manual-detail-page .portal-detail-card .app-card-btn.mobile-show-btn,
-    body.common-manual-detail-page .portal-detail-card .app-card-btn.mobile-show-btn {
+    body.other-manual-detail-page
+        .portal-detail-card
+        .app-card-btn.mobile-show-btn,
+    body.common-manual-detail-page
+        .portal-detail-card
+        .app-card-btn.mobile-show-btn {
         min-height: 2.25rem;
         padding: 0.35rem 0.55rem;
         font-size: var(--font-size-xs);
@@ -581,13 +594,11 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
 }
 
 /* 6. ZIP 챕터 화면 — 모바일 검색창, 목록, 사이드 패널 */
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     body.chapter-page .app-main {
         height: calc(
-            var(--app-viewport-height) -
-                var(--navbar-height) -
-                var(--bottom-nav-height) -
-                var(--safe-area-top) -
+            var(--app-viewport-height) - var(--navbar-height) -
+                var(--bottom-nav-height) - var(--safe-area-top) -
                 var(--safe-area-bottom)
         ) !important;
         min-height: 0 !important;
@@ -686,7 +697,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
 }
 
 /* 7. 일반 페이지 — 모바일 카드 제목과 동작 버튼 크기 보정 */
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     body:not(.pdf-viewer-page):not(.login-page) .app-card-btn,
     body:not(.pdf-viewer-page):not(.login-page) .app-action-btn {
         min-height: 2.5rem;
@@ -736,7 +747,7 @@ body:not(.pdf-viewer-page):not(.login-page) .app-main > .app-container > :last-c
 }
 
 /* 9. 홈 화면에 설치한 앱(PWA) — 하단 메뉴와 안전 여백 */
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     body.pwa-standalone .app-main {
         padding-bottom: var(--page-edge-gap) !important;
     }
@@ -753,8 +764,7 @@ body.dispatch-search-page .dispatch-search-form .form-label {
 }
 
 /* 11. 홈·기종 매뉴얼 상세 — 모바일 상하 여백 최종 보정 */
-@media (max-width: 48rem) {
-
+@media (max-width: 50rem) {
     body.portal-home-page {
         padding-bottom: calc(
             var(--bottom-nav-height) + var(--safe-area-bottom)
@@ -781,11 +791,10 @@ body.dispatch-search-page .dispatch-search-form .form-label {
         padding-top: 0 !important;
         padding-bottom: 0 !important;
     }
-
 }
 
 /* 12. ZIP 챕터 화면 — 상단바 없이 화면을 채우는 최종 모바일 배치 */
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     body.chapter-page {
         height: 100dvh;
         min-height: 100dvh;
@@ -799,14 +808,10 @@ body.dispatch-search-page .dispatch-search-form .form-label {
 
     body.chapter-page .app-main {
         height: calc(
-            100dvh -
-                var(--bottom-nav-height) -
-                var(--safe-area-bottom)
+            100dvh - var(--bottom-nav-height) - var(--safe-area-bottom)
         ) !important;
         min-height: calc(
-            100dvh -
-                var(--bottom-nav-height) -
-                var(--safe-area-bottom)
+            100dvh - var(--bottom-nav-height) - var(--safe-area-bottom)
         ) !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -823,15 +828,11 @@ body.dispatch-search-page .dispatch-search-form .form-label {
     }
 
     body.chapter-page.has-app-sidebar .app-sidebar {
-        inset: 0 auto calc(
-            var(--bottom-nav-height) + var(--safe-area-bottom)
-        ) 0;
+        inset: 0 auto calc(var(--bottom-nav-height) + var(--safe-area-bottom)) 0;
     }
 
     body.chapter-page.has-app-sidebar .app-sidebar-backdrop {
-        inset: 0 0 calc(
-            var(--bottom-nav-height) + var(--safe-area-bottom)
-        );
+        inset: 0 0 calc(var(--bottom-nav-height) + var(--safe-area-bottom));
     }
 }
 
@@ -845,7 +846,8 @@ body.dispatch-search-page .dispatch-search-form .form-label {
         font-size: var(--font-size-body);
     }
 
-    body:not(.pdf-viewer-page, .login-page) .form-label:not(.portal-form-section *) {
+    body:not(.pdf-viewer-page, .login-page)
+        .form-label:not(.portal-form-section *) {
         font-size: var(--font-size-label) !important;
     }
 
@@ -869,11 +871,13 @@ body.dispatch-search-page .dispatch-search-form .form-label {
         font-size: var(--viewer-tablet-text-size);
     }
 
-    body.chapter-page :is(.manual-workspace-revision, .manual-workspace-chapter-count) {
+    body.chapter-page
+        :is(.manual-workspace-revision, .manual-workspace-chapter-count) {
         font-size: var(--font-size-label);
     }
 
-    body.chapter-page :is(.manual-workspace-chapter, .manual-workspace-subchapter),
+    body.chapter-page
+        :is(.manual-workspace-chapter, .manual-workspace-subchapter),
     body.pdf-viewer-page .outline-row {
         min-height: var(--touch-min);
     }
@@ -885,7 +889,8 @@ body.dispatch-search-page .dispatch-search-form .form-label {
         font-size: var(--font-size-input);
     }
 
-    body.chapter-page :is(.manual-workspace-search-btn, .manual-workspace-input-clear) {
+    body.chapter-page
+        :is(.manual-workspace-search-btn, .manual-workspace-input-clear) {
         width: var(--touch-min);
         height: var(--touch-min);
         min-height: var(--touch-min);

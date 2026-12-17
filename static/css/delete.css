@@ -24,12 +24,7 @@
 
     height: 5px;
 
-    background:
-        linear-gradient(
-            90deg,
-            #ff3b30,
-            #ff6961
-        );
+    background: linear-gradient(90deg, #ff3b30, #ff6961);
 }
 
 .delete-card .card-body {
@@ -99,8 +94,7 @@
     font-size: var(--font-size-label);
     line-height: 1.55;
 
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .delete-warning strong {
@@ -114,10 +108,7 @@
 
 .delete-info {
     display: grid;
-    grid-template-columns: repeat(
-        2,
-        minmax(0, 1fr)
-    );
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.625rem;
 
     margin-bottom: 1rem;
@@ -178,7 +169,7 @@
    Mobile
 ========================================================= */
 
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     body.delete-confirm-page {
         padding-bottom: calc(
             var(--bottom-nav-height) + var(--safe-area-bottom)
@@ -243,10 +234,7 @@
 
     .delete-actions {
         display: grid;
-        grid-template-columns: repeat(
-            2,
-            minmax(0, 1fr)
-        );
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.375rem;
 
         padding-top: 0.75rem;
@@ -273,7 +261,7 @@
    iPad Mini
 ========================================================= */
 
-@media (min-width: 48.0625rem) and (max-width: 52.125rem) {
+@media (min-width: 50remrem) and (max-width: 52.125rem) {
     body.delete-confirm-page {
         padding-bottom: 0 !important;
     }

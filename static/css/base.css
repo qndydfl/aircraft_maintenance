@@ -4,20 +4,11 @@
 
 :root {
     --font-sans:
-        "Pretendard Variable",
-        Pretendard,
-        "Noto Sans KR",
-        "Segoe UI",
-        Roboto,
-        Helvetica,
-        Arial,
-        sans-serif;
+        "Pretendard Variable", Pretendard, "Noto Sans KR", "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
 
     --font-mono:
-        "JetBrains Mono",
-        "SFMono-Regular",
-        Consolas,
-        "Liberation Mono",
+        "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono",
         monospace;
 
     --aviation-navy: #0f172a;
@@ -62,7 +53,8 @@
     --app-viewport-height: 100dvh;
 
     /* Shared navigation and dashboard surfaces. */
-    --chrome-font: system-ui, -apple-system, BlinkMacSystemFont, var(--font-sans);
+    --chrome-font:
+        system-ui, -apple-system, BlinkMacSystemFont, var(--font-sans);
     --chrome-page: #f2f2f7;
     --chrome-surface: #fff;
     --chrome-ink: #1c1c1e;
@@ -113,13 +105,7 @@ body {
     margin: 0;
     padding-top: calc(var(--navbar-height) + var(--safe-area-top));
     color: var(--text-body);
-    background:
-        linear-gradient(
-            180deg,
-            #e2e8f0 0%,
-            #cbd5e1 55%,
-            #b8c3d1 100%
-        );
+    background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 55%, #b8c3d1 100%);
     font-family: var(--font-sans);
     font-size: var(--font-size-base);
     line-height: var(--line-normal);
@@ -200,22 +186,23 @@ code,
     --container-workspace: 80rem;
     --container-detail: 76rem;
     --container-viewer: 112.5rem;
-    --container-form: 48rem;
+    --container-form: 50rem;
     --container-login: 31.25rem;
 }
 
 .app-main {
     min-height: calc(
-        var(--app-viewport-height) -
-            var(--navbar-height) -
-            var(--safe-area-top)
+        var(--app-viewport-height) - var(--navbar-height) - var(--safe-area-top)
     );
     padding-top: var(--page-edge-gap);
     padding-bottom: var(--page-edge-gap);
 }
 
 .app-container {
-    width: min(calc(100% - (var(--page-gutter) * 2)), var(--container-workspace));
+    width: min(
+        calc(100% - (var(--page-gutter) * 2)),
+        var(--container-workspace)
+    );
     margin-inline: auto;
 }
 
@@ -291,13 +278,16 @@ code,
     width: 100%;
     height: calc(var(--bottom-nav-height) + var(--safe-area-bottom));
     margin: 0;
-    padding: 0 var(--safe-area-right) var(--safe-area-bottom) var(--safe-area-left);
+    padding: 0 var(--safe-area-right) var(--safe-area-bottom)
+        var(--safe-area-left);
     background: var(--chrome-surface);
     border-top: 1px solid var(--chrome-divider);
     font-family: var(--chrome-font);
 }
 
-@supports ((backdrop-filter: blur(1rem)) or (-webkit-backdrop-filter: blur(1rem))) {
+@supports (
+    (backdrop-filter: blur(1rem)) or (-webkit-backdrop-filter: blur(1rem))
+) {
     .mobile-bottom-nav {
         background: rgba(255, 255, 255, 0.9);
         backdrop-filter: blur(1rem) saturate(150%);
@@ -413,7 +403,7 @@ code,
     line-height: 1.45;
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 50rem) {
     :root {
         --navbar-height: 4rem;
         --bottom-nav-height: 4rem;
@@ -429,10 +419,8 @@ code,
 
     .app-main {
         min-height: calc(
-            var(--app-viewport-height) -
-                var(--navbar-height) -
-                var(--safe-area-top) -
-                var(--bottom-nav-height) -
+            var(--app-viewport-height) - var(--navbar-height) -
+                var(--safe-area-top) - var(--bottom-nav-height) -
                 var(--safe-area-bottom)
         );
         padding-top: var(--page-edge-gap);
@@ -464,7 +452,7 @@ code,
     }
 }
 
-@media (min-width: 48.0625rem) {
+@media (min-width: 50remrem) {
     .mobile-bottom-nav {
         display: none !important;
     }
@@ -478,7 +466,10 @@ body.dispatch-search-page .app-container,
 body.dispatch-detail-page .app-container,
 body.manual-search-page .app-container,
 body.list-page .app-container {
-    width: min(calc(100% - (var(--page-gutter) * 2)), var(--container-workspace));
+    width: min(
+        calc(100% - (var(--page-gutter) * 2)),
+        var(--container-workspace)
+    );
 }
 
 body.detail-page .app-container,
