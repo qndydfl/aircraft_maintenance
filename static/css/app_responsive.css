@@ -5,7 +5,7 @@
  */
 
 /* 1. 데스크톱 — 본문, 제목, 버튼, 입력창 */
-@media (min-width: 50remrem) {
+@media (min-width: 48.0625rem) {
     body:not(.pdf-viewer-page) {
         font-size: var(--font-size-body);
     }
@@ -299,7 +299,7 @@ body:not(.pdf-viewer-page):not(.login-page)
 }
 
 /* 4. 모바일 공통 — 화면 틀, 상단바, 폼, 카드 */
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     body.chapter-page {
         padding-top: var(--safe-area-top) !important;
         overflow: auto !important;
@@ -522,7 +522,7 @@ body:not(.pdf-viewer-page):not(.login-page)
     display: none;
 }
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     body.other-manual-detail-page .other-file-ready-desktop {
         display: none !important;
     }
@@ -594,7 +594,7 @@ body:not(.pdf-viewer-page):not(.login-page)
 }
 
 /* 6. ZIP 챕터 화면 — 모바일 검색창, 목록, 사이드 패널 */
-@media (max-width: 50rem) {
+@media (max-width: 48rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     body.chapter-page .app-main {
         height: calc(
             var(--app-viewport-height) - var(--navbar-height) -
@@ -697,7 +697,7 @@ body:not(.pdf-viewer-page):not(.login-page)
 }
 
 /* 7. 일반 페이지 — 모바일 카드 제목과 동작 버튼 크기 보정 */
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     body:not(.pdf-viewer-page):not(.login-page) .app-card-btn,
     body:not(.pdf-viewer-page):not(.login-page) .app-action-btn {
         min-height: 2.5rem;
@@ -747,7 +747,7 @@ body:not(.pdf-viewer-page):not(.login-page)
 }
 
 /* 9. 홈 화면에 설치한 앱(PWA) — 하단 메뉴와 안전 여백 */
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     body.pwa-standalone .app-main {
         padding-bottom: var(--page-edge-gap) !important;
     }
@@ -764,7 +764,7 @@ body.dispatch-search-page .dispatch-search-form .form-label {
 }
 
 /* 11. 홈·기종 매뉴얼 상세 — 모바일 상하 여백 최종 보정 */
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     body.portal-home-page {
         padding-bottom: calc(
             var(--bottom-nav-height) + var(--safe-area-bottom)
@@ -794,7 +794,7 @@ body.dispatch-search-page .dispatch-search-form .form-label {
 }
 
 /* 12. ZIP 챕터 화면 — 상단바 없이 화면을 채우는 최종 모바일 배치 */
-@media (max-width: 50rem) {
+@media (max-width: 48rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     body.chapter-page {
         height: 100dvh;
         min-height: 100dvh;

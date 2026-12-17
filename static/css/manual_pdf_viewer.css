@@ -62,7 +62,7 @@ body.pdf-viewer-page .app-container {
     scrollbar-width: none;
 }
 
-@media (min-width: 50remrem) {
+@media (min-width: 48.0625rem) and (not ((max-width: 50rem) and (orientation: portrait) and (pointer: coarse))) {
     .viewer-commandbar {
         height: 2.65rem;
         min-height: 2.65rem;
@@ -651,7 +651,7 @@ body.pdf-viewer-embedded .outline-resizer {
     display: none;
 }
 
-@media (min-width: 50remrem) {
+@media (min-width: 48.0625rem) and (not ((max-width: 50rem) and (orientation: portrait) and (pointer: coarse))) {
     .viewer-workspace .outline-resizer {
         position: relative;
         z-index: 6;
@@ -714,7 +714,7 @@ body.pdf-viewer-embedded .outline-resizer {
     display: none;
 }
 
-@media (min-width: 50remrem) {
+@media (min-width: 48.0625rem) and (not ((max-width: 50rem) and (orientation: portrait) and (pointer: coarse))) {
     /* The left panel spans the full height so the toolbar sits beside it. */
     .viewer-page.viewer-workspace {
         position: relative;
@@ -1213,7 +1213,7 @@ body.pdf-viewer-embedded .outline-resizer {
    Desktop
 ========================================================= */
 
-@media (min-width: 50remrem) {
+@media (min-width: 48.0625rem) and (not ((max-width: 50rem) and (orientation: portrait) and (pointer: coarse))) {
     .viewer-commandbar {
         grid-template-columns:
             minmax(max-content, 1fr) minmax(0, max-content)
@@ -1245,7 +1245,7 @@ body.pdf-viewer-embedded .outline-resizer {
    Mobile / Tablet
 ========================================================= */
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     body.pdf-viewer-page .viewer-page {
         height: 100dvh;
 
@@ -1569,7 +1569,7 @@ body.pdf-viewer-embedded .outline-resizer {
     }
 }
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     body.pdf-viewer-embedded .viewer-page {
         /* ZIP workspace reserves the device safe area in its outer navigation. */
         padding-bottom: calc(
@@ -1592,7 +1592,7 @@ body.pdf-viewer-embedded .viewer-title-area {
    Medium Mobile / Small Tablet
 ========================================================= */
 
-@media (min-width: 35.5625rem) and (max-width: 50rem) {
+@media (min-width: 35.5625rem) and (max-width: 48rem), (min-width: 35.5625rem) and (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     .viewer-toolbar-right {
         gap: 0.3rem;
     }
@@ -1654,7 +1654,7 @@ body.pdf-viewer-embedded .viewer-title-area {
 }
 
 /* Keep the current manual or folder identity visible in the viewer command bar. */
-@media (min-width: 50remrem) {
+@media (min-width: 48.0625rem) and (not ((max-width: 50rem) and (orientation: portrait) and (pointer: coarse))) {
     .viewer-commandbar .viewer-title-area {
         display: block;
         min-width: 10rem;
@@ -1702,7 +1702,7 @@ body.pdf-viewer-embedded .viewer-title-area {
 }
 
 /* The viewer owns this row even when the ZIP workspace owns the menu below it. */
-@media (max-width: 50rem) {
+@media (max-width: 48rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     .viewer-tablet-toolbar .mobile-page-nav {
         left: max(0.875rem, var(--safe-area-left));
         right: max(0.875rem, var(--safe-area-right));
@@ -1721,7 +1721,7 @@ body.pdf-viewer-embedded .viewer-title-area {
     display: none;
 }
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     .viewer-page {
         --viewer-result-dock: var(--viewer-bottom-nav-height);
     }

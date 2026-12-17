@@ -1,3 +1,10 @@
+// Keep this in sync with the viewer-only media rules in the viewer stylesheets.
+window.getViewerMobileQuery = function () {
+    return window.matchMedia(
+        "(max-width: 48rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse)",
+    );
+};
+
 window.initMobileViewerNav = function (
     workspace,
     {
@@ -8,7 +15,7 @@ window.initMobileViewerNav = function (
     } = {},
 ) {
     const nav = document.querySelector("[data-mobile-viewer-nav]");
-    const mobile = window.matchMedia("(max-width: 50rem)");
+    const mobile = window.getViewerMobileQuery();
     const buttons = Array.from(
         nav.querySelectorAll("[data-mobile-viewer-button]"),
     );
@@ -171,7 +178,7 @@ window.initMobilePdfResults = function (viewer) {
     // Move the existing buttons so their click handlers and match count survive.
     const home = document.createComment("Desktop viewer search results");
     controls.before(home);
-    const mobile = window.matchMedia("(max-width: 50rem)");
+    const mobile = window.getViewerMobileQuery();
     function placeControls() {
         if (mobile.matches) dock.append(controls);
         else home.after(controls);
@@ -220,7 +227,7 @@ function initViewerSearchTray(
         controls.before(origin);
         if (readyAttr) viewer.setAttribute(readyAttr, "");
     }
-    const mobile = window.matchMedia("(max-width: 50rem)");
+    const mobile = window.getViewerMobileQuery();
     const chapterFrame =
         window.frameElement?.id === "chapter-viewer-frame"
             ? window.frameElement

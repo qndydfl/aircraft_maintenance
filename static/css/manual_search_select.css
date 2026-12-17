@@ -29,7 +29,7 @@
     font-weight: 700;
 }
 
-@media (min-width: 50remrem) {
+@media (min-width: 48.0625rem) {
     .manual-search-form
         :is(.manual-search-primary-aircraft > label, .search-manual-label) {
         color: #64748b;
@@ -319,7 +319,7 @@ html:has(.search-picker-sheet[open]) {
 }
 
 /* 모바일 — 선택란과 검색어 줄 배치 */
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     .home-search-selects {
         gap: 0.4rem;
     }

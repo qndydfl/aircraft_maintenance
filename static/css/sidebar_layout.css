@@ -706,7 +706,7 @@ body.sidebar-collapsed .sidebar-footer {
     padding-inline: 0.45rem;
 }
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     .sidebar-desktop-collapse {
         display: none;
     }
@@ -826,19 +826,18 @@ body.chapter-page.has-app-sidebar .app-sidebar-content > .app-container {
     padding: 0 !important;
 }
 
-@media (max-width: 50rem) {
-    body.pdf-viewer-page.has-app-sidebar .app-sidebar,
-    body.chapter-page.has-app-sidebar .app-sidebar {
-        inset: 0 auto calc(var(--bottom-nav-height) + var(--safe-area-bottom)) 0;
+@media (max-width: 48rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
+    body:is(.pdf-viewer-page, .chapter-page) :is(.app-sidebar, .app-sidebar-backdrop, .sidebar-mobile-toggle) {
+        display: none !important;
     }
 
-    body.chapter-page.has-app-sidebar .app-sidebar-backdrop {
-        inset: 0 0 calc(var(--bottom-nav-height) + var(--safe-area-bottom));
+    body:is(.pdf-viewer-page, .chapter-page) .app-sidebar-content {
+        margin-left: 0;
     }
 }
 
 /* Phones use the bottom navigation instead of the sidebar. */
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     .app-sidebar,
     .app-sidebar-backdrop,
     .sidebar-mobile-toggle,

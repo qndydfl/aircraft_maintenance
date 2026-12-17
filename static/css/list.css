@@ -85,7 +85,7 @@ body.aircraft-manage-page .manage-file-count-badge {
     white-space: nowrap;
 }
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     /* Fill the content area with or without the shared sidebar wrapper. */
     body.aircraft-manage-page
         :is(.app-main, .app-sidebar-content)
@@ -344,7 +344,7 @@ th {
    Mobile
 ========================================================= */
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     body.chapter-page,
     body.list-page {
         padding-bottom: calc(
@@ -412,7 +412,7 @@ th {
    iPad Mini
 ========================================================= */
 
-@media (min-width: 50remrem) and (max-width: 52.125rem) {
+@media (min-width: 48.0625rem) and (max-width: 52.125rem) {
     body.chapter-page,
     body.list-page {
         padding-bottom: 0 !important;
@@ -428,7 +428,7 @@ th {
 }
 
 /* Keep management cards padded and their paired actions side by side on phones. */
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     body.aircraft-manage-page .portal-list-card {
         padding: 0.875rem;
     }
@@ -458,7 +458,8 @@ body.chapter-page {
 
 body.chapter-page .app-main {
     width: 100%;
-    height: calc(var(--app-viewport-height) - var(--safe-area-top));
+    height: calc(100vh - var(--safe-area-top));
+    height: calc(100dvh - var(--safe-area-top));
     min-height: 0;
     padding: 0 !important;
 }
@@ -729,7 +730,7 @@ body.manual-workspace-resizing {
     white-space: nowrap;
 }
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     [data-mobile-workspace-search-ready]
         .manual-workspace-sidebar
         .manual-workspace-search {
@@ -1350,7 +1351,7 @@ button.manual-workspace-subchapter:focus-visible {
     visibility: hidden;
 }
 
-@media (min-width: 50remrem) {
+@media (min-width: 48.0625rem) and (not ((max-width: 50rem) and (orientation: portrait) and (pointer: coarse))) {
     .manual-workspace.is-sidebar-collapsed {
         grid-template-columns: 0 1.75rem minmax(0, 1fr);
     }
@@ -1371,7 +1372,7 @@ button.manual-workspace-subchapter:focus-visible {
     }
 }
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     .manual-workspace {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr);

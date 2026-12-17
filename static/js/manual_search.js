@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
               `[data-search-tree="${form.dataset.searchRoute}"]`,
           )
         : null;
-    const phoneViewport = window.matchMedia("(max-width: 50rem)");
+    const phoneViewport = window.matchMedia("(max-width: 48rem)");
     const aircraftLabels = Array.from(
         aircraft.querySelectorAll("[data-aircraft-name]"),
         (option) => ({

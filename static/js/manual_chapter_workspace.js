@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "[data-workspace-sidebar-toggle]",
     );
 
-    const mobileQuery = window.matchMedia("(max-width: 50rem)");
+    const mobileQuery = window.getViewerMobileQuery();
     const sidebarWidthStorageKey = "manualChapterSidebarWidthV1";
     const sidebarCollapsedStorageKey = "manualChapterSidebarCollapsedV1";
     const outlineCache = new Map();

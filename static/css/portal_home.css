@@ -270,7 +270,7 @@ body.portal-home-page .app-sidebar-content > .app-container {
 }
 
 /* Hide the Aircraft Manuals shortcut on narrow screens and touch-only devices. */
-@media (max-width: 50rem), (hover: none) and (pointer: coarse) {
+@media (max-width: 48rem), (hover: none) and (pointer: coarse) {
     .home-aircraft-section .home-section-action {
         display: none;
     }
@@ -955,7 +955,7 @@ body.portal-home-page .home-tool-card small {
 }
 
 /* Mobile */
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     html body.portal-home-page {
         font-size: var(--font-size-compact);
     }

@@ -595,7 +595,7 @@ body.calculator-page .modal.show {
 
 /* Mobile */
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     body.calculator-page {
         padding-bottom: calc(
             var(--bottom-nav-height) + var(--safe-area-bottom)
@@ -749,7 +749,7 @@ body.calculator-page .modal.show {
 
 /* iPad Mini */
 
-@media (min-width: 50remrem) and (max-width: 52.125rem) {
+@media (min-width: 48.0625rem) and (max-width: 52.125rem) {
     body.calculator-page {
         padding-bottom: 0 !important;
     }

@@ -403,7 +403,7 @@ code,
     line-height: 1.45;
 }
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     :root {
         --navbar-height: 4rem;
         --bottom-nav-height: 4rem;
@@ -452,7 +452,7 @@ code,
     }
 }
 
-@media (min-width: 50remrem) {
+@media (min-width: 48.0625rem) {
     .mobile-bottom-nav {
         display: none !important;
     }

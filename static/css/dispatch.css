@@ -377,7 +377,7 @@ body.dispatch-search-page table th {
 
 /* Mobile */
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     body.dispatch-search-page,
     body.dispatch-detail-page,
     body.dispatch-form-page,
@@ -474,7 +474,7 @@ body.dispatch-search-page table th {
 
 /* Mobile Edge Spacing */
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     body.dispatch-search-page .app-main > .app-container {
         padding-top: var(--page-edge-gap) !important;
         padding-bottom: var(--page-edge-gap) !important;
@@ -491,7 +491,7 @@ body.dispatch-search-page table th {
 
 /* iPad Mini */
 
-@media (min-width: 50remrem) and (max-width: 52.125rem) {
+@media (min-width: 48.0625rem) and (max-width: 52.125rem) {
     body.dispatch-search-page,
     body.dispatch-detail-page,
     body.dispatch-form-page,

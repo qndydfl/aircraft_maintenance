@@ -107,7 +107,7 @@ body.manual-search-page .app-container {
 
 /* Mobile */
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     body.manual-search-page {
         padding-bottom: calc(
             var(--bottom-nav-height) + var(--safe-area-bottom)
@@ -214,7 +214,7 @@ body.manual-search-page .app-container {
 
 /* iPad Mini */
 
-@media (min-width: 50remrem) and (max-width: 52.125rem) {
+@media (min-width: 48.0625rem) and (max-width: 52.125rem) {
     body.manual-search-page {
         padding-bottom: 0 !important;
     }
@@ -598,7 +598,7 @@ body.manual-search-page .manual-result-card .manual-badge {
     font-size: var(--font-size-sm);
 }
 
-@media (max-width: 50rem) {
+@media (max-width: 48rem) {
     .manual-search-workspace {
         grid-template-columns: minmax(0, 1fr);
         gap: 0.65rem;

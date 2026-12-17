@@ -6,6 +6,7 @@ const matchingPages = Array.isArray(config.matchingPages)
 const matchItems = Array.isArray(config.matchItems) ? config.matchItems : [];
 
 const embedded = Boolean(config.embedded);
+const viewerMobileQuery = window.getViewerMobileQuery();
 
 // A ZIP viewer's iframe can be narrower than its tablet even in landscape.
 const viewerDeviceWindow = embedded && window.frameElement?.id === "chapter-viewer-frame"
@@ -327,7 +328,7 @@ function setScaleMode(mode) {
 setScaleMode(scaleMode);
 
 function isMobileViewport() {
-    return window.innerWidth <= 768;
+    return viewerMobileQuery.matches;
 }
 
 function parseViewerSearchQuery(query) {
