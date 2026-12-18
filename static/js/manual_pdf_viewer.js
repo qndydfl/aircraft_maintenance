@@ -185,7 +185,9 @@ const viewerSearchPrevBtn = document.getElementById("viewer-search-prev");
 const viewerSearchNextBtn = document.getElementById("viewer-search-next");
 const viewerSearchCount = document.getElementById("viewer-search-count");
 const viewerSearchControls = document.querySelector("[data-viewer-search-matches]");
-const viewerSearchFeedback = document.querySelector("[data-viewer-search-feedback]");
+const viewerSearchFeedbacks = document.querySelectorAll(
+    "[data-viewer-search-feedback]",
+);
 const viewerBackLink = document.getElementById("viewer-back-link");
 const viewerMatchLinks = document.querySelectorAll("[data-viewer-match-link]");
 const serverMatchCount = document.getElementById("server-match-count");
@@ -2442,8 +2444,11 @@ function showViewerSearchUnavailable() {
 }
 
 function setViewerSearchFeedback(message = "", busy = false) {
-    viewerSearchFeedback.textContent = message;
-    viewerSearchFeedback.toggleAttribute("data-search-busy", busy);
+    viewerSearchFeedbacks.forEach(function (feedback) {
+        feedback.textContent = message;
+        feedback.classList.toggle("is-visible", Boolean(message));
+        feedback.toggleAttribute("data-search-busy", busy);
+    });
 }
 
 async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRange) {
@@ -2453,9 +2458,24 @@ async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRa
     viewerSearchQuery = query;
     parsedSearch = parseViewerSearchQuery(query);
 
+    // A new query starts a completely fresh search session. Clear the old
+    // matches and outline state before the asynchronous scan begins.
+    viewerSearchMatches = [];
+    viewerSearchIndex = -1;
+    clearOutlineSearch();
+    if (viewerSearchResults) {
+        viewerSearchResults.replaceChildren();
+        viewerSearchResults.hidden = true;
+    }
+
     viewerSearchControls.removeAttribute("data-has-matches");
     setViewerSearchFeedback();
-    viewerSearchCount.textContent = "검색 중…";
+    viewerSearchCount.textContent = query ? "검색 중…" : "0 / 0";
+
+    if (!query) {
+        if (pdfDoc) goToPage(currentPage, { silent: true });
+        return;
+    }
 
     if (chapterRange === undefined) {
         const chapter = embedded && viewerPage.hasAttribute("data-mobile-pdf-search-open")
@@ -2494,6 +2514,7 @@ async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRa
 
     if (!matches.length) {
         if (query) setViewerSearchFeedback("일치하는 검색 결과가 없습니다.");
+        if (pdfDoc) goToPage(currentPage, { silent: true });
         return;
     }
 

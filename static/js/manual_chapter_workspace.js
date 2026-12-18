@@ -629,7 +629,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return roots;
     }
 
-    function goToOutlinePage(chapterId, pageNumber) {
+    function goToOutlinePage(chapterId, pageNumber, showViewer = true) {
         const targetLink = Array.from(chapterLinks).find(
             (link) => String(link.dataset.chapterId) === String(chapterId),
         );
@@ -646,7 +646,8 @@ document.addEventListener("DOMContentLoaded", function () {
             activePageNumber = pageNumber;
             setActiveChapter(chapterId);
             updateWorkspaceUrl(chapterId, pageNumber);
-            mobileViewerNav.showViewer();
+            if (showViewer) mobileViewerNav.showViewer();
+            else mobileViewerNav.showContents();
             return;
         }
         activePageNumber = pageNumber;
@@ -663,7 +664,8 @@ document.addEventListener("DOMContentLoaded", function () {
             window.location.origin,
         );
 
-        mobileViewerNav.showViewer();
+        if (showViewer) mobileViewerNav.showViewer();
+        else mobileViewerNav.showContents();
     }
 
     function createOutlineNode(node, chapterId) {
@@ -727,7 +729,7 @@ document.addEventListener("DOMContentLoaded", function () {
             item.appendChild(title);
             item.appendChild(page);
             item.addEventListener("click", function () {
-                goToOutlinePage(chapterId, pageNumber);
+                goToOutlinePage(chapterId, pageNumber, true);
             });
         }
 
@@ -1039,13 +1041,17 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             if (mergedViewerReady) {
-                goToOutlinePage(chapterId, activePageNumber || 1);
+                goToOutlinePage(
+                    chapterId,
+                    activePageNumber || 1,
+                    false,
+                );
             } else {
                 mobileViewerNav.setSearchController(null);
                 frame.src = viewerUrl;
             }
 
-            mobileViewerNav.showViewer();
+            mobileViewerNav.showContents();
         });
     });
 

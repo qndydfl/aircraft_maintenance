@@ -2,10 +2,10 @@
 {% load static %} 
 {% block body_class %}pdf-viewer-page{% if embedded %} pdf-viewer-embedded{% endif %}{% endblock body_class %}
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261217-viewport" />
+<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261218-search-status5" />
 <link
     rel="stylesheet"
-    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261217-viewport"
+    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261218-search-status5"
 />
 {% endblock css %} 
 {% block js %}
@@ -64,10 +64,10 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
 ></script>
 
-<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=20261217-viewport"></script>
+<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=20261218-contents"></script>
 <script
     defer
-    src="{% static 'js/manual_pdf_viewer.js' %}?v=20261217-viewport"
+    src="{% static 'js/manual_pdf_viewer.js' %}?v=20261218-search-status6"
 ></script>
 {% endblock js %} 
 {% block nav %} {% endblock nav %} 
@@ -233,6 +233,7 @@
                     {% endif %}
                 </div>
             </div>
+            <div class="viewer-search-feedback" data-viewer-search-feedback role="status"></div>
         </div>
 
         <div class="viewer-commandbar-right">
@@ -319,7 +320,8 @@
         </div>
     </div>
     <div id="mobile-pdf-search-panel" class="mobile-viewer-search-tray mobile-pdf-search-panel"
-         role="search" aria-label="{% if viewer_type == 'chapter' %}현재 챕터 검색{% else %}현재 PDF 검색{% endif %}" hidden>
+        role="search" aria-label="{% if viewer_type == 'chapter' %}현재 챕터 검색{% else %}현재 PDF 검색{% endif %}" hidden>
+        <div class="viewer-search-feedback" data-viewer-search-feedback role="status"></div>
         {% if from_search_page %}
         <div class="viewer-search-panel">
             <div class="viewer-search-row">

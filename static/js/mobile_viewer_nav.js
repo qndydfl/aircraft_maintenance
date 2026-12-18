@@ -163,6 +163,9 @@ window.initMobileViewerNav = function (
 
     return {
         setSearchController,
+        showContents() {
+            setPane("contents");
+        },
         showViewer() {
             viewerButton.disabled = false;
             setPane("viewer");

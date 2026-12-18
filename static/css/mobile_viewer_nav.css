@@ -113,6 +113,7 @@
         max-width: 38rem;
         margin-inline: auto;
         display: flex;
+        flex-wrap: wrap;
         align-items: flex-start;
         gap: 0.35rem;
         padding: 0.4rem;

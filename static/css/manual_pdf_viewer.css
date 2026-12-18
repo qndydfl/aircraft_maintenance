@@ -343,8 +343,90 @@ body.pdf-viewer-embedded .outline-resizer {
     gap: inherit;
 }
 
+.viewer-search-entry {
+    flex-wrap: wrap;
+    row-gap: 0.45rem;
+}
+
 .viewer-search-feedback {
     display: none;
+    flex: 0 0 100%;
+    width: 100%;
+    min-height: 2.35rem;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    color: #92400e;
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    border-radius: 0.65rem;
+    font-size: 0.88rem;
+    font-weight: 750;
+    line-height: 1.35;
+    white-space: normal;
+}
+
+.viewer-search-feedback.is-visible {
+    display: flex;
+}
+
+.viewer-search-feedback[data-search-busy] {
+    color: #1e3a8a;
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+
+/* Keep search feedback outside the input controls. Desktop places it below
+   the command-bar center; mobile places it above the search tray. */
+.viewer-commandbar-center > .viewer-search-feedback {
+    display: none;
+}
+
+.mobile-pdf-search-panel > .viewer-search-feedback {
+    display: none;
+    flex: 0 0 auto;
+    width: min(100%, 28rem);
+    margin-block: 0.1rem 0.35rem;
+}
+
+@media (min-width: 48.0625rem) and (not ((max-width: 50rem) and (orientation: portrait) and (pointer: coarse))) {
+    .viewer-commandbar:has(.viewer-search-feedback.is-visible) {
+        height: auto;
+        min-height: 4.9rem;
+        align-items: flex-start;
+        overflow: visible;
+    }
+
+    .viewer-commandbar-center:has(> .viewer-search-feedback.is-visible) {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: center;
+        gap: 0.25rem 0.65rem;
+        overflow: visible;
+    }
+
+    .viewer-commandbar-center:has(> .viewer-search-feedback.is-visible)
+        > .viewer-toolbar-center {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .viewer-commandbar-center:has(> .viewer-search-feedback.is-visible)
+        > .viewer-toolbar-right {
+        grid-column: 2;
+        grid-row: 1;
+        width: 100%;
+        overflow: visible;
+    }
+
+    .viewer-commandbar-center:has(> .viewer-search-feedback.is-visible)
+        > .viewer-search-feedback {
+        display: flex;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: min(100%, 32rem);
+        justify-self: center;
+    }
 }
 
 .viewer-progress-message {
@@ -1796,10 +1878,33 @@ body.pdf-viewer-embedded .viewer-title-area {
     }
 
     .mobile-pdf-search-panel .viewer-search-panel {
+        order: 2;
+        display: flex !important;
         flex: 1 1 0;
         min-width: 0;
         min-height: 0;
         justify-content: flex-start;
+    }
+
+    .mobile-pdf-search-panel {
+        flex: 1 1 0;
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    .mobile-pdf-search-panel > .viewer-search-feedback {
+        order: 1;
+        display: none;
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    .mobile-pdf-search-panel > .viewer-search-feedback.is-visible {
+        display: flex;
+    }
+
+    .mobile-pdf-search-panel > .mobile-viewer-search-close {
+        order: 3;
     }
 
     .mobile-pdf-search-panel .viewer-search-row {
