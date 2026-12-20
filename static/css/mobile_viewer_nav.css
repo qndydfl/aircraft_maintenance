@@ -2,7 +2,8 @@
     display: none;
 }
 
-@media (max-width: 48rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
+@media (max-width: 49rem),
+    (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     :root {
         --viewer-control-gap: 0.375rem;
         --viewer-page-controls-height: calc(var(--touch-min) + 2px);

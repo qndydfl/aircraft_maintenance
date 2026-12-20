@@ -167,7 +167,7 @@
 
 /* Mobile */
 
-@media (max-width: 48rem) {
+@media (max-width: 49rem) {
     body.detail-page,
     body.aircraft-manual-detail-page {
         padding-bottom: calc(

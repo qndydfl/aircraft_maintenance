@@ -1,7 +1,7 @@
 // Keep this in sync with the viewer-only media rules in the viewer stylesheets.
 window.getViewerMobileQuery = function () {
     return window.matchMedia(
-        "(max-width: 48rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse)",
+        "(max-width: 49rem), (max-width: 50rem) and (orientation: portrait) and (pointer: coarse)",
     );
 };
 

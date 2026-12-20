@@ -1,6 +1,7 @@
 {% extends 'base.html' %} 
 {% load static %} 
 {% block body_class %}home-page manual-library-page{% endblock %} 
+
 {% block title %}Manual Library | Manual Portal{% endblock %} 
 
 {% block css %}
@@ -25,7 +26,7 @@
         if (!otherTab) return;
 
         // Expand the sidebar's OTHER manual lists when the Other Manuals tab is shown (desktop only).
-        var mobileQuery = window.matchMedia("(max-width: 48rem)");
+        var mobileQuery = window.matchMedia("(max-width: 49rem)");
 
         function openSidebarOtherManuals() {
             if (mobileQuery.matches) return;
@@ -428,7 +429,8 @@
                     </div>
                 </div>
             </div>
-            {% endwith %} {% empty %}
+            {% endwith %} 
+            {% empty %}
             <div class="col-12">
                 <div class="alert alert-warning app-alert">
                     등록된 기종이 없습니다.

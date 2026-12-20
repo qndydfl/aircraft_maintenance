@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const openButtons = document.querySelectorAll("[data-sidebar-open]");
     const closeButtons = document.querySelectorAll("[data-sidebar-close]");
     const collapseButton = document.querySelector("[data-sidebar-collapse]");
-    const mobileQuery = window.matchMedia("(max-width: 48rem)");
+    const mobileQuery = window.matchMedia("(max-width: 49rem)");
 
     if (!sidebar) {
         return;

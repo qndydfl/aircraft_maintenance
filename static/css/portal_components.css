@@ -385,7 +385,7 @@ body.calculator-page .app-container {
    Responsive
 ========================================================= */
 
-@media (max-width: 48rem) {
+@media (max-width: 49rem) {
     .page-actions {
         width: 100%;
         margin-left: 0;
@@ -753,7 +753,7 @@ body.home-page .airbus-card:hover {
    Responsive Adjustments
 ========================================================= */
 
-@media (max-width: 48rem) {
+@media (max-width: 49rem) {
     .manual-badge-wrap {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -981,7 +981,7 @@ body.pdf-viewer-page .app-container {
 
 /* Responsive */
 
-@media (max-width: 48rem) {
+@media (max-width: 49rem) {
     .app-container {
         width: min(calc(100% - 1rem), 90rem);
     }
@@ -996,7 +996,7 @@ body.pdf-viewer-page .app-container {
     }
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 49rem) {
     :root {
         --page-gutter: 0.75rem;
         --section-gap: 1.25rem;

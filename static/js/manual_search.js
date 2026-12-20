@@ -49,10 +49,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const mode = form.querySelector('input[type="hidden"][name="search_type"]');
     const tree = form.dataset.searchRoute
         ? document.querySelector(
-              `[data-search-tree="${form.dataset.searchRoute}"]`,
-          )
+            `[data-search-tree="${form.dataset.searchRoute}"]`,
+        )
         : null;
-    const phoneViewport = window.matchMedia("(max-width: 48rem)");
+    const phoneViewport = window.matchMedia("(max-width: 49rem)");
     const aircraftLabels = Array.from(
         aircraft.querySelectorAll("[data-aircraft-name]"),
         (option) => ({

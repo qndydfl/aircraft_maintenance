@@ -319,7 +319,7 @@ html:has(.search-picker-sheet[open]) {
 }
 
 /* 모바일 — 선택란과 검색어 줄 배치 */
-@media (max-width: 48rem) {
+@media (max-width: 49rem) {
     .home-search-selects {
         gap: 0.4rem;
     }
