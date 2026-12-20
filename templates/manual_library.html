@@ -187,6 +187,16 @@
                             >
                                 MyBoeingFleet
                             </a>
+                            {% if aircraft.name|upper == "B787" %}
+                            <a
+                                href="https://tbr.koreanair.com:8040/toolboxremote.html"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-info w-100 app-card-btn"
+                            >
+                                Manual Toolbox Remote
+                            </a>
+                            {% endif %}
                         </div>
                     </div>
                 </div>

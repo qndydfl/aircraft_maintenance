@@ -164,6 +164,14 @@
                         {% empty %}
                         <span class="home-empty-inline">등록된 매뉴얼이 없습니다.</span>
                         {% endfor %}
+                        {% if aircraft.name|upper == "B787" %}
+                        <a href="https://tbr.koreanair.com:8040/toolboxremote.html"
+                            target="_blank" rel="noopener noreferrer"
+                            class="home-manual-pill home-manual-other"
+                            title="Open Manual Toolbox Remote">
+                            <i class="bi bi-box-arrow-up-right"></i><span>Manual Toolbox Remote</span>
+                        </a>
+                        {% endif %}
                     </div>
                     <a href="{{ aircraft.url }}" class="home-aircraft-row-open" aria-label="Open {{ aircraft.name }} manuals">
                         <i class="bi bi-chevron-right"></i>
