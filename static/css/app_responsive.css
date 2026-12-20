@@ -5,7 +5,7 @@
  */
 
 /* 1. 데스크톱 — 본문, 제목, 버튼, 입력창 */
-@media (min-width: 50.0625rem) {
+@media (min-width: 50rem) {
     body:not(.pdf-viewer-page) {
         font-size: var(--font-size-body);
     }

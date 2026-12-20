@@ -1317,8 +1317,7 @@ body.pdf-viewer-embedded .outline-resizer {
         margin-left: auto;
     }
 
-    body.pdf-viewer-page .mobile-bottom-nav,
-    body.pdf-viewer-page .mobile-page-nav {
+    body.pdf-viewer-page .mobile-bottom-nav {
         display: none !important;
     }
 }
@@ -1952,5 +1951,12 @@ body.pdf-viewer-embedded .viewer-title-area {
         min-height: var(--touch-min);
         min-width: var(--touch-min);
         font-size: var(--viewer-dock-text-size);
+    }
+}
+
+/* Hide the mobile page controls only after the 50rem mobile/tablet range. */
+@media (min-width: 50.0625rem) {
+    body.pdf-viewer-page .mobile-page-nav {
+        display: none !important;
     }
 }
