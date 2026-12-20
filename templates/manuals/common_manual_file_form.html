@@ -39,7 +39,8 @@
                     <div class="row g-3">
                         <div class="col-12 col-md-6">
                             <label class="form-label">Category</label>
-                            {{ form.category }} {% if form.category.errors %}
+                            {{ form.category }} 
+                            {% if form.category.errors %}
                             <div class="text-danger small mt-1">
                                 {{ form.category.errors }}
                             </div>
@@ -48,7 +49,8 @@
 
                         <div class="col-12 col-md-6">
                             <label class="form-label">Title</label>
-                            {{ form.title }} {% if form.title.errors %}
+                            {{ form.title }} 
+                            {% if form.title.errors %}
                             <div class="text-danger small mt-1">
                                 {{ form.title.errors }}
                             </div>
@@ -88,7 +90,8 @@
                     <h5 class="common-form-section-title">Description</h5>
 
                     <label class="form-label">Description</label>
-                    {{ form.description }} {% if form.description.errors %}
+                    {{ form.description }} 
+                    {% if form.description.errors %}
                     <div class="text-danger small mt-1">
                         {{ form.description.errors }}
                     </div>
@@ -103,7 +106,8 @@
                     <div class="row g-3">
                         <div class="col-12 col-md-6">
                             <label class="form-label">Revision No</label>
-                            {{ form.revision_no }} {% if form.revision_no.errors %}
+                            {{ form.revision_no }} 
+                            {% if form.revision_no.errors %}
                             <div class="text-danger small mt-1">
                                 {{ form.revision_no.errors }}
                             </div>
@@ -112,7 +116,8 @@
 
                         <div class="col-12 col-md-6">
                             <label class="form-label">Revision Date</label>
-                            {{ form.revision_date_text }} {% if form.revision_date_text.errors %}
+                            {{ form.revision_date_text }} 
+                            {% if form.revision_date_text.errors %}
                             <div class="text-danger small mt-1">
                                 {{ form.revision_date_text.errors }}
                             </div>

@@ -23,7 +23,8 @@
     <div class="card portal-card shadow-sm portal-form-card">
         <div class="card-body">
             <form method="post" enctype="multipart/form-data" class="portal-form">
-                {% csrf_token %} {% if form.non_field_errors %}
+                {% csrf_token %} 
+                {% if form.non_field_errors %}
                 <div class="alert alert-danger app-alert mb-3">
                     {{ form.non_field_errors }}
                 </div>
@@ -37,7 +38,8 @@
                     <div class="mb-3">
                         <label class="form-label"> Category Name </label>
 
-                        {{ form.name }} {% if form.name.errors %}
+                        {{ form.name }} 
+                        {% if form.name.errors %}
                         <div class="text-danger small mt-1">
                             {{ form.name.errors }}
                         </div>
@@ -47,7 +49,8 @@
                     <div class="mb-3">
                         <label class="form-label"> Description </label>
 
-                        {{ form.description }} {% if form.description.errors %}
+                        {{ form.description }} 
+                        {% if form.description.errors %}
                         <div class="text-danger small mt-1">
                             {{ form.description.errors }}
                         </div>
@@ -71,8 +74,10 @@
 
                 <div class="portal-form-actions">
                     <button type="submit" class="btn btn-success app-card-btn">
-                        {% if form.instance.pk %} Update Category {% else %}
-                        Save Category {% endif %}
+                        {% if form.instance.pk %} Update Category 
+                        {% else %}
+                        Save Category 
+                        {% endif %}
                     </button>
 
                     <a
