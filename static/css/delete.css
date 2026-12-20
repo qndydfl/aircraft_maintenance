@@ -169,7 +169,7 @@
    Mobile
 ========================================================= */
 
-@media (max-width: 49rem) {
+@media (max-width: 50rem) {
     body.delete-confirm-page {
         padding-bottom: calc(
             var(--bottom-nav-height) + var(--safe-area-bottom)

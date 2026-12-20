@@ -403,7 +403,7 @@ code,
     line-height: 1.45;
 }
 
-@media (max-width: 49rem) {
+@media (max-width: 50rem) {
     :root {
         --navbar-height: 4rem;
         --bottom-nav-height: 4rem;

@@ -706,7 +706,7 @@ body.sidebar-collapsed .sidebar-footer {
     padding-inline: 0.45rem;
 }
 
-@media (max-width: 49rem) {
+@media (max-width: 50rem) {
     .sidebar-desktop-collapse {
         display: none;
     }
@@ -826,7 +826,7 @@ body.chapter-page.has-app-sidebar .app-sidebar-content > .app-container {
     padding: 0 !important;
 }
 
-@media (max-width: 49rem),
+@media (max-width: 50rem),
     (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     body:is(.pdf-viewer-page, .chapter-page)
         :is(.app-sidebar, .app-sidebar-backdrop, .sidebar-mobile-toggle) {
@@ -839,7 +839,7 @@ body.chapter-page.has-app-sidebar .app-sidebar-content > .app-container {
 }
 
 /* Phones use the bottom navigation instead of the sidebar. */
-@media (max-width: 49rem) {
+@media (max-width: 50rem) {
     .app-sidebar,
     .app-sidebar-backdrop,
     .sidebar-mobile-toggle,

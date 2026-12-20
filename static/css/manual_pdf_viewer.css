@@ -1327,7 +1327,7 @@ body.pdf-viewer-embedded .outline-resizer {
    Mobile / Tablet
 ========================================================= */
 
-@media (max-width: 49rem),
+@media (max-width: 50rem),
     (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     body.pdf-viewer-page .viewer-page {
         height: 100dvh;
@@ -1652,7 +1652,7 @@ body.pdf-viewer-embedded .outline-resizer {
     }
 }
 
-@media (max-width: 49rem),
+@media (max-width: 50rem),
     (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     body.pdf-viewer-embedded .viewer-page {
         /* ZIP workspace reserves the device safe area in its outer navigation. */
@@ -1676,7 +1676,7 @@ body.pdf-viewer-embedded .viewer-title-area {
    Medium Mobile / Small Tablet
 ========================================================= */
 
-@media (min-width: 35.5625rem) and (max-width: 49rem),
+@media (min-width: 35.5625rem) and (max-width: 50rem),
     (min-width: 35.5625rem) and (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     .viewer-toolbar-right {
         gap: 0.3rem;
@@ -1787,7 +1787,7 @@ body.pdf-viewer-embedded .viewer-title-area {
 }
 
 /* The viewer owns this row even when the ZIP workspace owns the menu below it. */
-@media (max-width: 49rem),
+@media (max-width: 50rem),
     (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     .viewer-tablet-toolbar .mobile-page-nav {
         left: max(0.875rem, var(--safe-area-left));
@@ -1807,7 +1807,7 @@ body.pdf-viewer-embedded .viewer-title-area {
     display: none;
 }
 
-@media (max-width: 49rem),
+@media (max-width: 50rem),
     (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     .viewer-page {
         --viewer-result-dock: var(--viewer-bottom-nav-height);

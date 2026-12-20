@@ -377,7 +377,7 @@ body.dispatch-search-page table th {
 
 /* Mobile */
 
-@media (max-width: 49rem) {
+@media (max-width: 50rem) {
     body.dispatch-search-page,
     body.dispatch-detail-page,
     body.dispatch-form-page,
@@ -474,7 +474,7 @@ body.dispatch-search-page table th {
 
 /* Mobile Edge Spacing */
 
-@media (max-width: 49rem) {
+@media (max-width: 50rem) {
     body.dispatch-search-page .app-main > .app-container {
         padding-top: var(--page-edge-gap) !important;
         padding-bottom: var(--page-edge-gap) !important;

@@ -85,7 +85,7 @@ body.aircraft-manage-page .manage-file-count-badge {
     white-space: nowrap;
 }
 
-@media (max-width: 49rem) {
+@media (max-width: 50rem) {
     /* Fill the content area with or without the shared sidebar wrapper. */
     body.aircraft-manage-page
         :is(.app-main, .app-sidebar-content)
@@ -344,7 +344,7 @@ th {
    Mobile
 ========================================================= */
 
-@media (max-width: 49rem) {
+@media (max-width: 50rem) {
     body.chapter-page,
     body.list-page {
         padding-bottom: calc(
@@ -428,7 +428,7 @@ th {
 }
 
 /* Keep management cards padded and their paired actions side by side on phones. */
-@media (max-width: 49rem) {
+@media (max-width: 50rem) {
     body.aircraft-manage-page .portal-list-card {
         padding: 0.875rem;
     }
@@ -730,7 +730,7 @@ body.manual-workspace-resizing {
     white-space: nowrap;
 }
 
-@media (max-width: 49rem),
+@media (max-width: 50rem),
     (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     [data-mobile-workspace-search-ready]
         .manual-workspace-sidebar
@@ -1373,7 +1373,7 @@ button.manual-workspace-subchapter:focus-visible {
     }
 }
 
-@media (max-width: 49rem),
+@media (max-width: 50rem),
     (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     .manual-workspace {
         grid-template-columns: minmax(0, 1fr);

@@ -595,7 +595,7 @@ body.calculator-page .modal.show {
 
 /* Mobile */
 
-@media (max-width: 49rem) {
+@media (max-width: 50rem) {
     body.calculator-page {
         padding-bottom: calc(
             var(--bottom-nav-height) + var(--safe-area-bottom)

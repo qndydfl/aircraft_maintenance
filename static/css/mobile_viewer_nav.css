@@ -2,7 +2,7 @@
     display: none;
 }
 
-@media (max-width: 49rem),
+@media (max-width: 50rem),
     (max-width: 50rem) and (orientation: portrait) and (pointer: coarse) {
     :root {
         --viewer-control-gap: 0.375rem;
