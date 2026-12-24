@@ -1170,12 +1170,12 @@ button.manual-workspace-subchapter:focus-visible {
 .manual-workspace-subchapter-title {
     min-width: 0;
     flex: 1 1 auto;
-    overflow: hidden;
+    overflow: visible;
+    overflow-wrap: anywhere;
     font-size: var(--font-size-label);
     font-weight: 800;
     line-height: 1.3;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .manual-workspace-subchapter-page {

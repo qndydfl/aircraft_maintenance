@@ -292,7 +292,7 @@ body.pdf-viewer-embedded .outline-resizer {
 }
 
 .viewer-page-input {
-    width: clamp(3rem, 4.5vw, 3.8rem);
+    width: clamp(3.5rem, 4.5vw, 5rem);
     height: 1.65rem;
     min-height: 1.65rem;
 
@@ -1455,7 +1455,7 @@ body.pdf-viewer-embedded .outline-resizer {
         flex: 0 0 auto;
 
         min-height: 1.9rem;
-        max-width: none;
+        max-width: 6rem;
 
         padding: 0.3rem 0.45rem;
 
