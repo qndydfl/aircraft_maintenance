@@ -2,10 +2,10 @@
 {% load static %} 
 {% block body_class %}pdf-viewer-page{% if embedded %} pdf-viewer-embedded{% endif %}{% endblock body_class %}
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261218-search-status5" />
+<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261218-page-tools-toggle2" />
 <link
     rel="stylesheet"
-    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261218-page-input"
+    href="{% static 'css/manual_pdf_viewer.css' %}?v=20261218-mobile-toolbar-hidden2"
 />
 {% endblock css %} 
 {% block js %}
@@ -64,10 +64,10 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
 ></script>
 
-<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=20261218-contents"></script>
+<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=20261218-page-tools-toggle4"></script>
 <script
     defer
-    src="{% static 'js/manual_pdf_viewer.js' %}?v=20261218-search-status6"
+    src="{% static 'js/manual_pdf_viewer.js' %}?v=20261218-no-match-badge2"
 ></script>
 {% endblock js %} 
 {% block nav %} {% endblock nav %} 
@@ -128,12 +128,15 @@
         </div>
 
         <div class="viewer-commandbar-center">
-            <div class="viewer-toolbar-center">
+            <div class="viewer-commandbar-page-tools-group">
                 <button
-                    id="prev-page"
-                    class="btn btn-outline-secondary viewer-tool-btn d-none d-md-inline-flex"
+                    id="toggle-page-tools"
+                    class="btn btn-outline-secondary viewer-tool-btn"
+                    type="button"
+                    aria-controls="viewer-toolbar-center"
+                    aria-expanded="false"
                 >
-                    Prev
+                    Page Tools
                 </button>
 
                 <div class="viewer-page-control d-none d-md-inline-flex">
@@ -148,6 +151,15 @@
                         / <span id="page-count">-</span>
                     </span>
                 </div>
+            </div>
+
+            <div id="viewer-toolbar-center" class="viewer-toolbar-center">
+                <button
+                    id="prev-page"
+                    class="btn btn-outline-secondary viewer-tool-btn d-none d-md-inline-flex"
+                >
+                    Prev
+                </button>
 
                 <button
                     id="next-page"
@@ -194,46 +206,57 @@
                 {% if from_search_page and query %}data-viewer-result-controls{% endif %}
             >
                 <div class="viewer-search-row">
-                    {% if not from_search_page %}
+                    <span
+                        class="viewer-commandbar-feedback"
+                        data-viewer-no-match-feedback
+                        role="status"
+                        aria-live="polite"
+                    ></span>
+                    {% if not from_search_page or embedded %}
                         {% include "manuals/includes/pdf_viewer_search_controls.html" %}
                     {% endif %}
                     {% if query %}
-                    <span class="badge bg-warning text-dark viewer-query-badge" title="{{ query }}">
-                        {{ query }}
-                    </span>
-                    {% if match_count %} 
-                    {% if match_count > 1 %}
-                    <a
-                        href="{% if prev_match_url %}{{ prev_match_url }}{% else %}{{ request.get_full_path }}{% endif %}"
-                        class="btn btn-outline-secondary viewer-tool-btn"
-                        data-viewer-match-link="1"
-                        data-viewer-match-direction="prev"
-                        >Prev Match</a
-                    >
-                    {% endif %}
-                    <span
-                        id="server-match-count"
-                        class="badge bg-primary viewer-match-badge"
-                        >{{ current_match_index }} / {{ match_count }}</span
-                    >
-                    {% if match_count > 1 %}
-                    <a
-                        href="{% if next_match_url %}{{ next_match_url }}{% else %}{{ request.get_full_path }}{% endif %}"
-                        class="btn btn-outline-secondary viewer-tool-btn"
-                        data-viewer-match-link="1"
-                        data-viewer-match-direction="next"
-                        >Next Match</a
-                    >
-                    {% endif %} 
-                    {% else %}
-                    <span class="badge bg-secondary viewer-match-badge"
-                        >No match</span
-                    >
-                    {% endif %} 
+                    <div class="viewer-server-match-controls">
+                        {% if not embedded %}
+                        <span class="badge bg-warning text-dark viewer-query-badge" title="{{ query }}">
+                            {{ query }}
+                        </span>
+                        {% endif %}
+                        {% if match_count or embedded %}
+                        {% if match_count > 1 or embedded %}
+                        <a
+                            href="{% if prev_match_url %}{{ prev_match_url }}{% else %}{{ request.get_full_path }}{% endif %}"
+                            class="btn btn-outline-secondary viewer-tool-btn"
+                            data-viewer-match-link="1"
+                            data-viewer-match-direction="prev"
+                            {% if embedded and match_count <= 1 %}hidden{% endif %}
+                            >Prev Match</a
+                        >
+                        {% endif %}
+                        <span
+                            id="server-match-count"
+                            class="badge bg-primary viewer-match-badge"
+                            >{% if match_count %}{{ current_match_index }} / {{ match_count }}{% else %}0 / 0{% endif %}</span
+                        >
+                        {% if match_count > 1 or embedded %}
+                        <a
+                            href="{% if next_match_url %}{{ next_match_url }}{% else %}{{ request.get_full_path }}{% endif %}"
+                            class="btn btn-outline-secondary viewer-tool-btn"
+                            data-viewer-match-link="1"
+                            data-viewer-match-direction="next"
+                            {% if embedded and match_count <= 1 %}hidden{% endif %}
+                            >Next Match</a
+                        >
+                        {% endif %}
+                        {% else %}
+                        <span class="badge bg-secondary viewer-match-badge"
+                            >No match</span
+                        >
+                        {% endif %}
+                    </div>
                     {% endif %}
                 </div>
             </div>
-            <div class="viewer-search-feedback" data-viewer-search-feedback role="status"></div>
         </div>
 
         <div class="viewer-commandbar-right">
@@ -305,14 +328,16 @@
         </div>
 
         <div id="pdf-viewer-panel" class="pdf-viewer-scroll"{% if not embedded %} data-mobile-viewer-panel="viewer"{% endif %}>
+            <div id="viewer-loading" class="viewer-loading" role="status">
+                <div
+                    class="spinner-border text-primary"
+                    aria-hidden="true"
+                ></div>
+                <div class="viewer-loading-title">PDF를 불러오는 중…</div>
+            </div>
+            <div class="viewer-search-feedback viewer-screen-feedback"
+                data-viewer-search-feedback role="status"></div>
             <div id="single-page-viewer" class="pdf-viewer-wrap">
-                <div id="viewer-loading" class="viewer-loading" role="status">
-                    <div
-                        class="spinner-border text-primary"
-                        aria-hidden="true"
-                    ></div>
-                    <div class="viewer-loading-title">PDF를 불러오는 중…</div>
-                </div>
                 <canvas id="pdf-canvas"></canvas>
                 <div id="text-layer"></div>
             </div>
@@ -321,8 +346,7 @@
     </div>
     <div id="mobile-pdf-search-panel" class="mobile-viewer-search-tray mobile-pdf-search-panel"
         role="search" aria-label="{% if viewer_type == 'chapter' %}현재 챕터 검색{% else %}현재 PDF 검색{% endif %}" hidden>
-        <div class="viewer-search-feedback" data-viewer-search-feedback role="status"></div>
-        {% if from_search_page %}
+        {% if from_search_page and not embedded %}
         <div class="viewer-search-panel">
             <div class="viewer-search-row">
                 {% include "manuals/includes/pdf_viewer_search_controls.html" %}
@@ -333,9 +357,6 @@
             <i class="bi bi-x-lg" aria-hidden="true"></i>
         </button>
     </div>
-    {% if from_search_page and query %}
-    <div class="mobile-viewer-results" data-mobile-viewer-results role="region" aria-label="PDF 검색 결과"></div>
-    {% endif %}
     <div class="mobile-page-nav d-md-none" role="group" aria-label="PDF 페이지 이동">
         <button type="button" id="mobile-prev-page" class="mobile-page-btn">
             <i class="bi bi-chevron-left" aria-hidden="true"></i> Prev

@@ -2230,7 +2230,7 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertContains(viewer_response, 'id="viewer-search-input"', count=1)
         self.assertContains(viewer_response, 'id="mobile-pdf-search-panel"')
         self.assertContains(viewer_response, 'id="server-match-count"')
-        self.assertContains(viewer_response, "data-mobile-viewer-results")
+        self.assertContains(viewer_response, "data-viewer-result-controls")
         self.assertContains(
             viewer_response,
             "manual_pdf_viewer.css?v=",
@@ -2580,6 +2580,24 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertNotContains(response, "data-mobile-viewer-search-toggle")
         self.assertContains(response, 'id="mobile-pdf-search-panel"')
         self.assertContains(response, 'id="viewer-search-input"', count=1)
+        self.assertContains(
+            response,
+            'data-viewer-match-direction="prev"',
+            count=1,
+        )
+        self.assertContains(
+            response,
+            'data-viewer-match-direction="next"',
+            count=1,
+        )
+        self.assertContains(
+            response,
+            'data-viewer-match-direction="prev"\n                            hidden',
+        )
+        self.assertContains(
+            response,
+            'data-viewer-match-direction="next"\n                            hidden',
+        )
         self.assertContains(response, "mobile_viewer_nav.css?v=")
         self.assertContains(response, 'id="mobile-prev-page"', count=1)
         self.assertContains(response, 'id="mobile-next-page"', count=1)

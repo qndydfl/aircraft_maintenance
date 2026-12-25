@@ -1,5 +1,36 @@
 const config = window.PDF_VIEWER_CONFIG || {};
 
+// Bind this control before PDF/search initialization. A chapter opened from
+// search can take a different initialization path, but Page Tools must always
+// remain available independently of that path.
+document.addEventListener("click", function (event) {
+    const button = event.target.closest("#toggle-page-tools");
+    if (!button) return;
+
+    const page = document.querySelector(".viewer-page");
+    if (!page) return;
+
+    event.preventDefault();
+    const isOpen = page.toggleAttribute("data-page-tools-open");
+    const toolbar = document.getElementById("viewer-toolbar-center");
+    const pageControl = document.querySelector(
+        ".viewer-commandbar-page-tools-group .viewer-page-control",
+    );
+    if (toolbar) {
+        toolbar.style.setProperty("display", isOpen ? "flex" : "none", "important");
+    }
+    if (pageControl) {
+        pageControl.style.setProperty(
+            "display",
+            isOpen ? "inline-flex" : "none",
+            "important",
+        );
+    }
+    button.setAttribute("aria-expanded", String(isOpen));
+    button.setAttribute("aria-pressed", String(isOpen));
+    button.textContent = isOpen ? "Hide Tools" : "Page Tools";
+});
+
 const matchingPages = Array.isArray(config.matchingPages)
     ? config.matchingPages
     : [];
@@ -172,6 +203,7 @@ const focusViewerBtn = document.getElementById("focus-viewer");
 const focusExitBtn = document.getElementById("focus-exit");
 const outlinePanel = document.getElementById("outline-panel");
 const toggleOutlineBtn = document.getElementById("toggle-outline");
+const pageToolsToggleBtn = document.getElementById("toggle-page-tools");
 const viewerPage = document.querySelector(".viewer-page");
 let mobileViewerNav;
 const manualPdfLayout = document.getElementById("manual-pdf-layout");
@@ -188,9 +220,22 @@ const viewerSearchControls = document.querySelector("[data-viewer-search-matches
 const viewerSearchFeedbacks = document.querySelectorAll(
     "[data-viewer-search-feedback]",
 );
+const viewerNoMatchFeedback = document.querySelector(
+    "[data-viewer-no-match-feedback]",
+);
 const viewerBackLink = document.getElementById("viewer-back-link");
 const viewerMatchLinks = document.querySelectorAll("[data-viewer-match-link]");
 const serverMatchCount = document.getElementById("server-match-count");
+
+const viewerServerMatchControls = document.querySelector(
+    ".viewer-server-match-controls",
+);
+const viewerServerPrevLink = viewerServerMatchControls?.querySelector(
+    "[data-viewer-match-direction='prev']",
+);
+const viewerServerNextLink = viewerServerMatchControls?.querySelector(
+    "[data-viewer-match-direction='next']",
+);
 
 const outlineStorageKey = "manualPdfOutlineHiddenV3";
 const OUTLINE_WIDTH_KEY = "manualPdfOutlineWidthV1";
@@ -213,6 +258,7 @@ let viewerSearchRequest = 0;
 let pendingViewerSearch = null;
 let viewerPdfLoadFailed = false;
 const viewerSearchResults = document.getElementById("viewer-search-results");
+
 let serverMatchIndex = Number.isFinite(initialServerMatchIndex)
     ? initialServerMatchIndex
     : 0;
@@ -525,6 +571,21 @@ viewerMatchLinks.forEach(function (link) {
 
         if (globalLoading) {
             globalLoading.classList.add("d-none");
+        }
+
+        /* A new search inside an embedded chapter owns its own match list.
+           Do not fall back to the chapter-list results that opened the viewer. */
+        if (
+            embedded &&
+            viewerPage?.hasAttribute("data-client-search-active") &&
+            viewerSearchMatches.length
+        ) {
+            goToSearchMatch(
+                direction === "prev"
+                    ? viewerSearchIndex - 1
+                    : viewerSearchIndex + 1,
+            );
+            return;
         }
 
         /* =================================================
@@ -2438,16 +2499,63 @@ function updateViewerSearchCount() {
         viewerSearchIndex + 1 + " / " + viewerSearchMatches.length;
 }
 
+function updateEmbeddedServerMatchControls() {
+    if (!embedded || !viewerServerMatchControls || !serverMatchCount) return;
+
+    const hasMatches = viewerSearchMatches.length > 0;
+    serverMatchCount.textContent = hasMatches
+        ? viewerSearchIndex + 1 + " / " + viewerSearchMatches.length
+        : "0 / 0";
+
+    const updateLink = (link, index) => {
+        if (!link) return;
+        const pageNumber = viewerSearchMatches[index];
+        link.hidden = !Number.isFinite(pageNumber);
+        if (!Number.isFinite(pageNumber)) return;
+
+        const url = new URL(window.location.href);
+        url.searchParams.set("page", String(pageNumber));
+        url.searchParams.set("q", viewerSearchQuery);
+        url.searchParams.set("scope", "chapter");
+        url.searchParams.set("embedded", "1");
+        url.searchParams.set("from_search_page", "1");
+        link.href = url.toString();
+    };
+
+    const hasMultipleMatches = viewerSearchMatches.length > 1;
+    updateLink(
+        viewerServerPrevLink,
+        hasMultipleMatches
+            ? (viewerSearchIndex - 1 + viewerSearchMatches.length) %
+                  viewerSearchMatches.length
+            : -1,
+    );
+    updateLink(
+        viewerServerNextLink,
+        hasMultipleMatches
+            ? (viewerSearchIndex + 1) % viewerSearchMatches.length
+            : -1,
+    );
+}
+
 function showViewerSearchUnavailable() {
     viewerSearchCount.textContent = "—";
     setViewerSearchFeedback("PDF를 불러오지 못해 검색할 수 없습니다.");
 }
 
 function setViewerSearchFeedback(message = "", busy = false) {
+    const isNoMatch = message === "일치하는 검색 결과가 없습니다." && !busy;
+
+    if (viewerNoMatchFeedback) {
+        viewerNoMatchFeedback.textContent = isNoMatch ? message : "";
+        viewerNoMatchFeedback.classList.toggle("is-visible", isNoMatch);
+    }
+
     viewerSearchFeedbacks.forEach(function (feedback) {
-        feedback.textContent = message;
-        feedback.classList.toggle("is-visible", Boolean(message));
-        feedback.toggleAttribute("data-search-busy", busy);
+        const screenMessage = isNoMatch ? "" : message;
+        feedback.textContent = screenMessage;
+        feedback.classList.toggle("is-visible", Boolean(screenMessage));
+        feedback.toggleAttribute("data-search-busy", Boolean(screenMessage && busy));
     });
 }
 
@@ -2457,6 +2565,16 @@ async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRa
 
     viewerSearchQuery = query;
     parsedSearch = parseViewerSearchQuery(query);
+
+    if (embedded && viewerPage) {
+        viewerPage.toggleAttribute("data-client-search-active", Boolean(query));
+    }
+
+    if (embedded && serverMatchCount) {
+        serverMatchCount.textContent = query ? "검색 중…" : "0 / 0";
+        if (viewerServerPrevLink) viewerServerPrevLink.hidden = true;
+        if (viewerServerNextLink) viewerServerNextLink.hidden = true;
+    }
 
     // A new query starts a completely fresh search session. Clear the old
     // matches and outline state before the asynchronous scan begins.
@@ -2510,10 +2628,12 @@ async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRa
     viewerSearchIndex = 0;
     renderViewerSearchResults();
     updateViewerSearchCount();
+    updateEmbeddedServerMatchControls();
     viewerSearchControls.toggleAttribute("data-has-matches", matches.length > 0);
 
     if (!matches.length) {
         if (query) setViewerSearchFeedback("일치하는 검색 결과가 없습니다.");
+        updateEmbeddedServerMatchControls();
         if (pdfDoc) goToPage(currentPage, { silent: true });
         return;
     }
@@ -2536,6 +2656,7 @@ function goToSearchMatch(index) {
 
     viewerSearchIndex = index;
     updateViewerSearchCount();
+    updateEmbeddedServerMatchControls();
     goToPage(viewerSearchMatches[viewerSearchIndex]);
 }
 

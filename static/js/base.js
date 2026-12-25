@@ -303,12 +303,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (titleEl) {
             titleEl.textContent =
-                title || "Processing...";
+                title || "페이지를 불러오는 중…";
         }
 
         if (messageEl) {
             messageEl.textContent =
-                message || "Please wait.";
+                message || "잠시만 기다려 주세요.";
         }
 
         loading.classList.remove("d-none");
@@ -347,11 +347,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     const title =
                         form.dataset.loadingTitle ||
-                        "Processing...";
+                        "페이지를 불러오는 중…";
 
                     const message =
                         form.dataset.loadingMessage ||
-                        "Please wait.";
+                        "잠시만 기다려 주세요.";
 
                     showLoading(title, message);
 
@@ -382,11 +382,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 function () {
                     const title =
                         link.dataset.loadingTitle ||
-                        "Loading...";
+                        "페이지를 불러오는 중…";
 
                     const message =
                         link.dataset.loadingMessage ||
-                        "Please wait.";
+                        "잠시만 기다려 주세요.";
 
                     showLoading(title, message);
                 }
@@ -440,18 +440,19 @@ document.addEventListener("DOMContentLoaded", function () {
                         targetUrl.origin ===
                         window.location.origin;
 
-                    if (
-                        !isViewerLink ||
-                        !isInternalLink
-                    ) {
+                    if (!isInternalLink) {
                         return;
                     }
 
                     showLoading(
                         link.dataset.loadingTitle ||
-                            "Opening Viewer",
+                            (isViewerLink
+                                ? "PDF 뷰어를 여는 중…"
+                                : "페이지를 불러오는 중…"),
                         link.dataset.loadingMessage ||
-                            "Loading PDF viewer..."
+                            (isViewerLink
+                                ? "PDF를 준비하고 있습니다."
+                                : "잠시만 기다려 주세요.")
                     );
                 }
             );

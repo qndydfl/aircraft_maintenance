@@ -166,6 +166,9 @@ window.initMobileViewerNav = function (
         showContents() {
             setPane("contents");
         },
+        enableViewer() {
+            if (viewerButton) viewerButton.disabled = false;
+        },
         showViewer() {
             viewerButton.disabled = false;
             setPane("viewer");
@@ -174,20 +177,9 @@ window.initMobileViewerNav = function (
 };
 
 window.initMobilePdfResults = function (viewer) {
-    const controls = viewer.querySelector("[data-viewer-result-controls]");
-    const dock = viewer.querySelector("[data-mobile-viewer-results]");
-    if (!controls || !dock) return;
-
-    // Move the existing buttons so their click handlers and match count survive.
-    const home = document.createComment("Desktop viewer search results");
-    controls.before(home);
-    const mobile = window.getViewerMobileQuery();
-    function placeControls() {
-        if (mobile.matches) dock.append(controls);
-        else home.after(controls);
-    }
-    mobile.addEventListener("change", placeControls);
-    placeControls();
+    // Keep search results in viewer-commandbar-center so the query and match
+    // controls stay on one toolbar row across desktop and embedded viewers.
+    return viewer.querySelector("[data-viewer-result-controls]") || null;
 };
 
 window.initMobilePdfSearch = function (viewer) {

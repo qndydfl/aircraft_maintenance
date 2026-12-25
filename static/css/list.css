@@ -1435,4 +1435,14 @@ button.manual-workspace-subchapter:focus-visible {
     .manual-workspace-search-input::placeholder {
         font-size: var(--font-size-sm);
     }
+
+}
+
+/* Keep the fixed mobile navigation clear on phones and iPad Mini widths. */
+@media (max-width: 50rem) {
+    body.chapter-page {
+        padding-bottom: calc(
+            var(--bottom-nav-height) + var(--safe-area-bottom)
+        ) !important;
+    }
 }

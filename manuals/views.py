@@ -1231,6 +1231,7 @@ class ManualChapterListView(
                     viewer_params = {
                         "page": item["first_page"],
                         "q": q,
+                        "scope": "chapter",
                         "from_search_page": "1",
                         "embedded": "1",
                         "back": self.request.get_full_path(),

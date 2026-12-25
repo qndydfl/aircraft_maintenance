@@ -6,7 +6,7 @@
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
 />
-<link rel="stylesheet" href="{% static 'css/list.css' %}?v=20261218-subchapter-wrap" />
+<link rel="stylesheet" href="{% static 'css/list.css' %}?v=20261218-mobile-safe-area1" />
 <link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261218-contents" />
 {% endblock css %} 
 
@@ -14,7 +14,7 @@
 <script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=20261218-contents"></script>
 <script
     defer
-    src="{% static 'js/manual_chapter_workspace.js' %}?v=20261218-subviewer"
+    src="{% static 'js/manual_chapter_workspace.js' %}?v=20261218-group-viewer3"
 ></script>
 {% endblock js %}
 
@@ -67,8 +67,8 @@
         <form
             method="get"
             class="manual-workspace-search"
-            data-loading-title="Searching Chapters"
-            data-loading-message="Scanning indexed PDF pages..."
+            data-loading-title="검색 중…"
+            data-loading-message="검색 결과를 불러오는 중입니다."
         >
             <div class="manual-workspace-search-row">
                 <div class="manual-workspace-search-input-wrap">

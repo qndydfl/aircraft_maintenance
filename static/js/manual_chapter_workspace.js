@@ -339,10 +339,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
     chapterGroupToggles.forEach(function (toggle) {
         toggle.addEventListener("click", function () {
-            setChapterGroupExpanded(
-                toggle,
-                toggle.getAttribute("aria-expanded") !== "true",
-            );
+            const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+
+            if (isExpanded) {
+                setChapterGroupExpanded(toggle, false);
+                return;
+            }
+
+            setChapterGroupExpanded(toggle, true);
+
+            // Opening a chapter group should also activate its first chapter
+            // so mobile users do not need a second tap on a subchapter first.
+            const firstChapterLink = toggle
+                .closest("[data-chapter-group]")
+                ?.querySelector("[data-chapter-viewer-link]");
+            firstChapterLink?.click();
         });
     });
 
@@ -992,6 +1003,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
+            // Keep the mobile layout on Contents even when the selected
+            // chapter is already loaded and the handler exits early below.
+            mobileViewerNav.enableViewer();
+            mobileViewerNav.showContents();
+
             const chapterId = link.dataset.chapterId || getChapterId(viewerUrl);
             const outline = getOutlineContainer(link, chapterId);
 
@@ -1051,6 +1067,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 frame.src = viewerUrl;
             }
 
+            // Keep the contents navigator visible after a chapter selection.
+            // The user can switch to Viewer when they are ready to read the PDF.
+            mobileViewerNav.enableViewer();
             mobileViewerNav.showContents();
         });
     });

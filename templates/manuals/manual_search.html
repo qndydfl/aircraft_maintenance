@@ -35,8 +35,8 @@ manual-search-page
     <form method="get"
         class="manual-search-form"
         data-search-route="manual_search"
-        data-loading-title="Searching Manuals"
-        data-loading-message="Scanning indexed manual pages...">
+        data-loading-title="검색 중…"
+        data-loading-message="검색 결과를 불러오는 중입니다.">
 
         {% for value in selected_manual_type_values %}
         <input type="hidden" name="manual_type" value="{{ value }}">

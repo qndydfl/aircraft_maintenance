@@ -54,8 +54,8 @@ dispatch-search-page manual-search-page
     <form method="get"
         class="manual-search-form dispatch-search-form"
         data-search-route="dispatch_search"
-        data-loading-title="Searching Dispatch"
-        data-loading-message="Finding MEL / FIM / AMM references...">
+        data-loading-title="검색 중…"
+        data-loading-message="검색 결과를 불러오는 중입니다.">
         {% if selected_dispatch_manual_types %}
         {% for value in selected_dispatch_manual_types %}
         <input type="hidden" name="manual_type" value="{{ value }}">
