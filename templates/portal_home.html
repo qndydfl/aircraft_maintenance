@@ -5,7 +5,7 @@
 {% block body_class %}portal-home-page{% endblock body_class %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261217-viewport" />
+<link rel="stylesheet" href="{% static 'css/portal_home.css' %}?v=20261218-dashboard-title1" />
 <link rel="stylesheet" href="{% static 'css/manual_search_select.css' %}?v=20261217-viewport" />
 {% endblock css %}
 
@@ -19,6 +19,22 @@
     <div class="app-navbar-title">
         <h2 class="page-title fw-extrabold mb-0">Dashboard Overview</h2>
     </div>
+    {% if site_revision_no or site_revision_date %}
+    <span class="app-navbar-shared-revision app-navbar-segment" title="Portal revision {{ site_revision_no }} {{ site_revision_date }}">
+        {% if site_revision_no %}
+        <strong>{{ site_revision_no }}</strong>
+        {% endif %}
+        {% if site_revision_date %}
+        <span>{{ site_revision_date }}</span>
+        {% endif %}
+    </span>
+    {% endif %}
+    {% if site_created_date %}
+    <span class="app-navbar-created" title="Portal created {{ site_created_date }}">
+        <small>Created</small>
+        <strong>{{ site_created_date }}</strong>
+    </span>
+    {% endif %}
     {% include 'includes/navbar_ending.html' %}
 </div>
 {% endblock navbar_content %}

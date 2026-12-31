@@ -96,8 +96,6 @@ body:not(.pdf-viewer-page):not(.login-page)
     display: flex;
     align-items: center;
     gap: 0.375rem;
-    padding-left: 0.75rem;
-    border-left: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .app-navbar-shared-revision {
@@ -109,7 +107,6 @@ body:not(.pdf-viewer-page):not(.login-page)
     gap: 0.35rem;
     padding: 0.3rem 0.55rem;
     color: #dbeafe;
-    border-left: 1px solid rgba(241, 236, 236, 0.16);
     font-size: var(--font-size-navbar-text);
     line-height: 1;
     white-space: nowrap;
@@ -152,6 +149,28 @@ body:not(.pdf-viewer-page):not(.login-page)
     font-weight: 850;
 }
 
+/* One consistent separator before each navbar segment. */
+.app-navbar-segment {
+    position: relative;
+    order: 1;
+}
+
+/* Clear divider between Dashboard Overview and the revision metadata. */
+.app-navbar-page-content > .app-navbar-shared-revision {
+    padding-left: 0.75rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.app-navbar-auth-group {
+    order: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-left: 0.25rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+}
+
 .app-navbar-session-user,
 .app-navbar-session-logout {
     min-height: var(--navbar-control-height);
@@ -165,6 +184,31 @@ body:not(.pdf-viewer-page):not(.login-page)
     font-weight: 750;
     line-height: 1;
     white-space: nowrap;
+}
+
+.app-navbar-templates-link {
+    min-height: var(--navbar-control-height);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.55rem;
+    color: #bae6fd;
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(125, 211, 252, 0.3);
+    border-radius: var(--navbar-control-radius);
+    font-size: var(--font-size-navbar-text);
+    font-weight: 750;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.app-navbar-templates-link:hover,
+.app-navbar-templates-link:focus-visible {
+    color: #082f49;
+    background: #bae6fd;
+    border-color: #bae6fd;
 }
 
 .app-navbar-session-user {
@@ -349,7 +393,16 @@ body:not(.pdf-viewer-page):not(.login-page)
 
     .app-navbar-ending {
         gap: 0.25rem;
+    }
+
+    .app-navbar-auth-group {
+        gap: 0.25rem;
+        margin-left: 0;
         padding-left: 0.5rem;
+    }
+
+    .app-navbar-templates-link {
+        display: none;
     }
 
     .app-navbar-shared-revision {
@@ -364,8 +417,18 @@ body:not(.pdf-viewer-page):not(.login-page)
     .app-navbar-session-user {
         max-width: 5.5rem;
         min-height: var(--navbar-control-height);
-        padding-inline: 0.4rem;
+        padding: 0.3rem 0.4rem 0.3rem 0.6rem;
         font-size: var(--font-size-navbar-text);
+    }
+
+    .app-navbar-templates-link {
+        width: var(--navbar-control-height);
+        min-width: var(--navbar-control-height);
+        padding: 0;
+    }
+
+    .app-navbar-templates-link > span {
+        display: none;
     }
 
     .app-navbar-session-logout {

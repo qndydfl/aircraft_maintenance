@@ -1,32 +1,48 @@
-{% if site_revision_no or site_revision_date %}
-<span class="app-navbar-shared-revision{% if request.GET.new_tab == '1' %} d-none{% endif %}" title="Portal revision {{ site_revision_no }} {{ site_revision_date }}">
-    {% if site_revision_no %}
-    <strong>{{ site_revision_no }}</strong>
-    {% endif %}
-    {% if site_revision_date %}
-    <span>{{ site_revision_date }}</span>
-    {% endif %}
-</span>
-{% endif %}
-{% if site_created_date %}
-<span class="app-navbar-created{% if request.GET.new_tab == '1' %} d-none{% endif %}" title="Portal created {{ site_created_date }}">
-    <small>Created</small>
-    <strong>{{ site_created_date }}</strong>
-</span>
-{% endif %}
-
 <div class="app-navbar-ending{% if request.GET.new_tab == '1' %} d-none{% endif %}" aria-label="Page navigation">
-    {% if user.is_authenticated %}
-    <span class="app-navbar-session-user" title="Signed in as {{ user.username }}">
-        <i class="bi bi-person-circle" aria-hidden="true"></i>
-        <span>{{ user.username }}</span>
+    {% if request.resolver_match.url_name != 'home' and site_revision_no or request.resolver_match.url_name != 'home' and site_revision_date %}
+    <span class="app-navbar-shared-revision app-navbar-segment"
+    title="Portal revision {{ site_revision_no }} {{ site_revision_date }}">
+        {% if site_revision_no %}
+        <strong>{{ site_revision_no }}</strong>
+        {% endif %}
+        {% if site_revision_date %}
+        <span>{{ site_revision_date }}</span>
+        {% endif %}
     </span>
-    <form method="post" action="{% url 'logout' %}" class="app-navbar-session-form">
-        {% csrf_token %}
-        <button type="submit" class="app-navbar-session-logout" title="Logout" aria-label="Logout">
-            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-            <span>Logout</span>
-        </button>
-    </form>
+    {% endif %}
+    {% if request.resolver_match.url_name != 'home' and site_created_date %}
+    <span class="app-navbar-created"
+    title="Portal created {{ site_created_date }}">
+        <small>Created</small>
+        <strong>{{ site_created_date }}</strong>
+    </span>
+    {% endif %}
+
+    {% if request.resolver_match.url_name == 'home' %}
+    <a
+        href="https://qndydfl.pythonanywhere.com/bookmarks/cb-templates/library/"
+        class="app-navbar-templates-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="CB Templates Library"
+    >
+        <i class="bi bi-bookmarks" aria-hidden="true"></i>
+        <span>CB Templates</span>
+    </a>
+    {% endif %}
+    {% if user.is_authenticated %}
+    <div class="app-navbar-auth-group">
+        <span class="app-navbar-session-user" title="Signed in as {{ user.username }}">
+            <i class="bi bi-person-circle" aria-hidden="true"></i>
+            <span>{{ user.username }}</span>
+        </span>
+        <form method="post" action="{% url 'logout' %}" class="app-navbar-session-form">
+            {% csrf_token %}
+            <button type="submit" class="app-navbar-session-logout" title="Logout" aria-label="Logout">
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                <span>Logout</span>
+            </button>
+        </form>
+    </div>
     {% endif %}
 </div>

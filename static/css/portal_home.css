@@ -52,6 +52,16 @@ body.portal-home-page .app-sidebar-content > .app-container {
     min-width: 0;
 }
 
+.home-dashboard-banner-copy::after {
+    content: "";
+    display: block;
+    width: 3.25rem;
+    height: 0.2rem;
+    margin-top: 0.55rem;
+    border-radius: 999rem;
+    background: var(--home-primary);
+}
+
 .home-dashboard-banner-eyebrow {
     display: block;
     margin-bottom: 0.35rem;
@@ -66,9 +76,9 @@ body.portal-home-page .app-sidebar-content > .app-container {
     margin: 0;
     color: var(--home-heading);
     font-size: clamp(1.5rem, 2.6vw, 2.15rem);
-    font-weight: 780;
     line-height: 1.15;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
+    font-weight: 800;
 }
 
 .home-hero-clocks {
