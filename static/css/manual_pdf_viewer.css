@@ -257,6 +257,23 @@ body.pdf-viewer-embedded .outline-resizer {
         inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
+/* Keep the search icon aligned with the compact search input. */
+#viewer-search-btn {
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    min-height: 2rem;
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+}
+
+#viewer-search-btn i {
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
 #focus-viewer {
     display: none;
 }
@@ -2011,6 +2028,11 @@ body.pdf-viewer-embedded .viewer-title-area {
         min-height: var(--touch-min);
         min-width: var(--touch-min);
         font-size: var(--viewer-dock-text-size);
+    }
+
+    .mobile-pdf-search-panel #viewer-search-btn {
+        width: var(--touch-min);
+        height: var(--touch-min);
     }
 }
 

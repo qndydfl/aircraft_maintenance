@@ -2568,12 +2568,17 @@ async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRa
 
     if (embedded && viewerPage) {
         viewerPage.toggleAttribute("data-client-search-active", Boolean(query));
+        viewerPage.classList.toggle("viewer-has-query", Boolean(query));
     }
 
     if (embedded && serverMatchCount) {
         serverMatchCount.textContent = query ? "검색 중…" : "0 / 0";
         if (viewerServerPrevLink) viewerServerPrevLink.hidden = true;
         if (viewerServerNextLink) viewerServerNextLink.hidden = true;
+    }
+
+    if (viewerServerMatchControls) {
+        viewerServerMatchControls.hidden = !query;
     }
 
     // A new query starts a completely fresh search session. Clear the old
