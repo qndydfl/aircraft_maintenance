@@ -19,6 +19,12 @@
     {% endif %}
 
     {% if request.resolver_match.url_name == 'home' %}
+    {% if manning_portal_session_url %}
+    <a href="{{ manning_portal_session_url }}" class="app-navbar-templates-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Manning 세션 조회</span>
+    </a>
+    {% endif %}
     <a
         href="https://qndydfl.pythonanywhere.com/bookmarks/cb-templates/library/"
         class="app-navbar-templates-link"

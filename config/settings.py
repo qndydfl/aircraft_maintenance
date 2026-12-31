@@ -159,6 +159,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "config.context_processors.site_dates",
                 "config.context_processors.app_sidebar",
+                "accounts.portal_link.manning_session_link",
             ],
         },
     },
@@ -228,6 +229,10 @@ MEDIA_ROOT = BASE_DIR / "media"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "login"
+
+# Dedicated shared key for Manning read-only links. Disabled when unset.
+MANNING_PORTAL_LINK_KEY = os.getenv("MANNING_PORTAL_LINK_KEY", "")
+MANNING_PORTAL_HOME_SESSION_ID = os.getenv("MANNING_PORTAL_HOME_SESSION_ID", "")
 
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
