@@ -147,6 +147,17 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "config.urls"
 
+CB_SSO_ENABLED = os.getenv("CB_SSO_ENABLED", "").lower() == "true"
+if CB_SSO_ENABLED:
+    INSTALLED_APPS.append("oauth2_provider")
+    OAUTH2_PROVIDER = {
+        "OIDC_ENABLED": True,
+        "OIDC_RSA_PRIVATE_KEY": os.environ["CB_OIDC_PRIVATE_KEY"].replace("\\n", "\n"),
+        "OIDC_ISS_ENDPOINT": "https://manualportal.store/o",
+        "SCOPES": {"openid": "CB Templates sign-in"},
+        "PKCE_REQUIRED": True,
+    }
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",

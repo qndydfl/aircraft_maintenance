@@ -3,6 +3,7 @@ html body.portal-home-page {
     --home-border: #dfe6ef;
     --home-muted: #64748b;
     --home-heading: #17233a;
+    --home-section-heading: #035068;
     --home-primary: #2563eb;
     --home-primary-dark: #1d4ed8;
     --home-card-radius: 1rem;
@@ -250,7 +251,8 @@ body.portal-home-page .app-sidebar-content > .app-container {
 
 .home-section-heading p {
     margin: 0.18rem 0 0;
-    color: var(--home-muted);
+    color: var(--home-section-heading);
+    font-weight: 600;
     font-size: var(--font-size-sm);
 }
 
