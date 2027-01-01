@@ -555,6 +555,33 @@ body.pdf-viewer-embedded .outline-resizer {
     opacity: 1;
 }
 
+.viewer-query-field {
+    position: relative;
+    display: flex;
+    min-width: 0;
+}
+
+.viewer-query-field .viewer-search-input {
+    padding-inline-end: 2.1rem;
+}
+
+#viewer-clear-query {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 2rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    color: #475569;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.viewer-search-input:placeholder-shown + #viewer-clear-query {
+    display: none;
+}
+
 .viewer-search-input:focus {
     border-color: #1d4ed8;
     background: #fff;
@@ -2002,6 +2029,10 @@ body.pdf-viewer-embedded .viewer-title-area {
         min-height: 0;
         justify-content: flex-start;
         flex-wrap: wrap;
+    }
+
+    .mobile-pdf-search-panel .viewer-query-field {
+        flex: 1 1 0;
     }
 
     .mobile-pdf-search-panel .viewer-search-input {

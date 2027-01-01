@@ -2672,6 +2672,11 @@ if (viewerSearchBtn) {
 }
 
 if (viewerSearchInput) {
+    document.getElementById("viewer-clear-query").addEventListener("click", function () {
+        viewerSearchInput.value = "";
+        runViewerSearch("");
+        viewerSearchInput.focus({ preventScroll: true });
+    });
     viewerSearchInput.addEventListener("keydown", function (event) {
         if (event.key === "Enter" && !event.isComposing) {
             runViewerSearch();
