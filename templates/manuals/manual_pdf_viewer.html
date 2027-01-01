@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=20261218-page-tools-toggle2" />
 <link
     rel="stylesheet"
-    href="{% static 'css/manual_pdf_viewer.css' %}?v=clear-query2"
+    href="{% static 'css/manual_pdf_viewer.css' %}?v=search-match-controls3"
 />
 {% endblock css %} 
 {% block js %}
@@ -67,7 +67,7 @@
 <script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=20261218-page-tools-toggle4"></script>
 <script
     defer
-    src="{% static 'js/manual_pdf_viewer.js' %}?v=clear-query2"
+    src="{% static 'js/manual_pdf_viewer.js' %}?v=search-match-controls3"
 ></script>
 {% endblock js %} 
 {% block nav %} {% endblock nav %} 
@@ -81,6 +81,7 @@
 {% block inner_content %}
 <div
     class="viewer-page{% if viewer_type != 'chapter' and not embedded %} viewer-workspace{% endif %}{% if from_search_page %} viewer-from-search-page{% endif %}{% if query %} viewer-has-query{% endif %}"
+    {% if not query %}data-page-navigation{% endif %}
     {% if not embedded %}data-mobile-viewer-pane="viewer"{% endif %}
 >
     <div class="viewer-commandbar">
@@ -155,20 +156,6 @@
 
             <div id="viewer-toolbar-center" class="viewer-toolbar-center">
                 <button
-                    id="prev-page"
-                    class="btn btn-outline-secondary viewer-tool-btn d-none d-md-inline-flex"
-                >
-                    Prev
-                </button>
-
-                <button
-                    id="next-page"
-                    class="btn btn-outline-secondary viewer-tool-btn d-none d-md-inline-flex"
-                >
-                    Next
-                </button>
-
-                <button
                     id="zoom-out"
                     class="btn btn-outline-secondary viewer-tool-btn d-none d-md-inline-flex"
                 >
@@ -212,9 +199,7 @@
                         role="status"
                         aria-live="polite"
                     ></span>
-                    {% if not from_search_page or embedded %}
-                        {% include "manuals/includes/pdf_viewer_search_controls.html" %}
-                    {% endif %}
+                    {% include "manuals/includes/pdf_viewer_search_controls.html" %}
                     {% if query %}
                     <div class="viewer-server-match-controls">
                         {% if not embedded %}
@@ -349,7 +334,7 @@
         {% if from_search_page and not embedded %}
         <div class="viewer-search-panel">
             <div class="viewer-search-row">
-                {% include "manuals/includes/pdf_viewer_search_controls.html" %}
+                {% include "manuals/includes/pdf_viewer_search_controls.html" with search_control_id_prefix="mobile-" %}
             </div>
         </div>
         {% endif %}

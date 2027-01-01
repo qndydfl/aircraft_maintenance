@@ -22,7 +22,9 @@ document.addEventListener("click", function (event) {
     if (pageControl) {
         pageControl.style.setProperty(
             "display",
-            isOpen ? "inline-flex" : "none",
+            isOpen && !page.hasAttribute("data-page-navigation")
+                ? "inline-flex"
+                : "none",
             "important",
         );
     }
@@ -203,7 +205,6 @@ const focusViewerBtn = document.getElementById("focus-viewer");
 const focusExitBtn = document.getElementById("focus-exit");
 const outlinePanel = document.getElementById("outline-panel");
 const toggleOutlineBtn = document.getElementById("toggle-outline");
-const pageToolsToggleBtn = document.getElementById("toggle-page-tools");
 const viewerPage = document.querySelector(".viewer-page");
 let mobileViewerNav;
 const manualPdfLayout = document.getElementById("manual-pdf-layout");
@@ -211,12 +212,25 @@ const outlineResizer = document.getElementById("outline-resizer");
 const singlePageViewer = document.getElementById("single-page-viewer");
 const multiPageViewer = document.getElementById("multi-page-viewer");
 const viewerLoading = document.getElementById("viewer-loading");
-const viewerSearchInput = document.getElementById("viewer-search-input");
-const viewerSearchBtn = document.getElementById("viewer-search-btn");
-const viewerSearchPrevBtn = document.getElementById("viewer-search-prev");
-const viewerSearchNextBtn = document.getElementById("viewer-search-next");
-const viewerSearchCount = document.getElementById("viewer-search-count");
-const viewerSearchControls = document.querySelector("[data-viewer-search-matches]");
+const viewerSearchInputs = document.querySelectorAll("[data-viewer-search-input]");
+const viewerSearchButtons = document.querySelectorAll(
+    "[data-viewer-search-submit]",
+);
+const viewerClearQueryButtons = document.querySelectorAll(
+    "[data-viewer-clear-query]",
+);
+const viewerSearchPrevButtons = document.querySelectorAll(
+    "[data-viewer-search-prev]",
+);
+const viewerSearchNextButtons = document.querySelectorAll(
+    "[data-viewer-search-next]",
+);
+const viewerSearchCounts = document.querySelectorAll(
+    "[data-viewer-search-count]",
+);
+const viewerSearchControls = document.querySelectorAll(
+    "[data-viewer-search-matches]",
+);
 const viewerSearchFeedbacks = document.querySelectorAll(
     "[data-viewer-search-feedback]",
 );
@@ -253,11 +267,41 @@ let viewerSearchMatches = searchQuery
             return a - b;
         })
     : [];
-let viewerSearchIndex = -1;
+let viewerSearchIndex = viewerSearchMatches.length
+    ? Math.max(0, viewerSearchMatches.indexOf(initialPage))
+    : -1;
 let viewerSearchRequest = 0;
 let pendingViewerSearch = null;
 let viewerPdfLoadFailed = false;
 const viewerSearchResults = document.getElementById("viewer-search-results");
+
+function getViewerSearchInputValue() {
+    const activeInput = Array.from(viewerSearchInputs).find(function (input) {
+        return input === document.activeElement;
+    });
+
+    return (activeInput || viewerSearchInputs[0])?.value || "";
+}
+
+function setViewerSearchInputValue(value) {
+    viewerSearchInputs.forEach(function (input) {
+        input.value = value;
+    });
+}
+
+function setViewerSearchCount(value) {
+    viewerSearchCounts.forEach(function (count) {
+        count.textContent = value;
+    });
+}
+
+function formatViewerMatchPosition(index, total, pageNumber) {
+    if (!Number.isFinite(index) || !Number.isFinite(total) || total < 1) {
+        return "0 / 0";
+    }
+
+    return index + " / " + total;
+}
 
 let serverMatchIndex = Number.isFinite(initialServerMatchIndex)
     ? initialServerMatchIndex
@@ -607,8 +651,11 @@ viewerMatchLinks.forEach(function (link) {
             if (mergedChapters.length && nextItem) {
                 serverMatchIndex = nextServerIndex + 1;
                 if (serverMatchCount)
-                    serverMatchCount.textContent =
-                        serverMatchIndex + " / " + serverMatchTotal;
+                    serverMatchCount.textContent = formatViewerMatchPosition(
+                        serverMatchIndex,
+                        serverMatchTotal,
+                        nextItem.pageNumber,
+                    );
                 goToPage(nextItem.pageNumber, { silent: true });
                 return;
             }
@@ -741,7 +788,11 @@ function updateServerMatchCountByDirection(direction) {
         serverMatchIndex = 1;
     }
 
-    serverMatchCount.textContent = serverMatchIndex + " / " + serverMatchTotal;
+    serverMatchCount.textContent = formatViewerMatchPosition(
+        serverMatchIndex,
+        serverMatchTotal,
+        matchingPages[serverMatchIndex - 1],
+    );
 }
 
 function goToRelativeMatch(direction) {
@@ -1209,7 +1260,11 @@ function renderPage(pageNumber) {
                         serverMatchIndex = matchIndex + 1;
                         if (serverMatchCount)
                             serverMatchCount.textContent =
-                                serverMatchIndex + " / " + serverMatchTotal;
+                                formatViewerMatchPosition(
+                                    serverMatchIndex,
+                                    serverMatchTotal,
+                                    pageNumber,
+                                );
                     }
                 }
 
@@ -1257,6 +1312,8 @@ function renderPage(pageNumber) {
         });
 
     pageNumberInput.value = pageNumber;
+    updateViewerSearchCount();
+    updateViewerSearchControlMode();
 
     const mobilePageCurrent = document.getElementById("mobile-page-current");
 
@@ -1285,6 +1342,11 @@ function goToPage(pageNumber, options) {
     }
 
     currentPage = pageNumber;
+    if (pageNumberInput) {
+        pageNumberInput.value = pageNumber;
+    }
+    updateViewerSearchCount();
+    updateViewerSearchControlMode();
     skipRenderLoadingOnce = Boolean(options.silent);
     if (isMobileViewport()) mobileViewerNav?.showViewer();
     syncOutlineToPage(currentPage);
@@ -1774,14 +1836,6 @@ function loadOutline() {
         });
 }
 
-document.getElementById("prev-page").addEventListener("click", function () {
-    goToPage(currentPage - 1);
-});
-
-document.getElementById("next-page").addEventListener("click", function () {
-    goToPage(currentPage + 1);
-});
-
 pageNumberInput.addEventListener("change", function () {
     goToPage(parseInt(this.value, 10));
 });
@@ -2048,6 +2102,8 @@ function loadPdfDocument(sourceUrl, triedFallback) {
             if (currentPage > pdfDoc.numPages) {
                 currentPage = 1;
             }
+            updateViewerSearchCount();
+            updateViewerSearchControlMode();
 
             if (viewMode === "matches" && matchingPages.length > 0) {
                 renderAllMatches();
@@ -2481,8 +2537,8 @@ function renderViewerSearchResults() {
     clearBtn.className = "viewer-search-clear";
     clearBtn.textContent = "Clear";
     clearBtn.addEventListener("click", function () {
-        viewerSearchInput.value = "";
-        runViewerSearch();
+        setViewerSearchInputValue("");
+        runViewerSearch("");
     });
 
     viewerSearchResults.append(summary, clearBtn);
@@ -2490,21 +2546,89 @@ function renderViewerSearchResults() {
 }
 
 function updateViewerSearchCount() {
-    if (!viewerSearchMatches.length) {
-        viewerSearchCount.textContent = "0 / 0";
+    if (!viewerSearchQuery) {
+        setViewerSearchCount(
+            currentPage + " / " + (pdfDoc ? pdfDoc.numPages : "-"),
+        );
         return;
     }
 
-    viewerSearchCount.textContent =
-        viewerSearchIndex + 1 + " / " + viewerSearchMatches.length;
+    if (!viewerSearchMatches.length) {
+        setViewerSearchCount("0 / 0");
+        return;
+    }
+
+    setViewerSearchCount(formatViewerMatchPosition(
+        viewerSearchIndex + 1,
+        viewerSearchMatches.length,
+    ));
 }
+
+function updateViewerSearchControlMode(busy = false) {
+    const hasQuery = Boolean(viewerSearchQuery);
+
+    if (viewerPage) {
+        viewerPage.toggleAttribute("data-page-navigation", !hasQuery);
+    }
+    const pageControl = document.querySelector(
+        ".viewer-commandbar-page-tools-group .viewer-page-control",
+    );
+    if (viewerPage && pageControl) {
+        const showPageControl =
+            hasQuery && viewerPage.hasAttribute("data-page-tools-open");
+        pageControl.style.setProperty(
+            "display",
+            showPageControl ? "inline-flex" : "none",
+            "important",
+        );
+    }
+
+    viewerSearchControls.forEach(function (controls) {
+        controls.hidden = false;
+        controls.toggleAttribute("data-page-navigation", !hasQuery);
+        controls.toggleAttribute("data-search-busy", busy);
+        controls.toggleAttribute(
+            "data-has-matches",
+            hasQuery && viewerSearchMatches.length > 0,
+        );
+    });
+
+    viewerSearchPrevButtons.forEach(function (button) {
+        button.textContent = hasQuery ? "Prev Match" : "Prev";
+        button.setAttribute(
+            "aria-label",
+            hasQuery ? "이전 검색 결과" : "이전 페이지",
+        );
+        button.disabled = hasQuery
+            ? !viewerSearchMatches.length
+            : !pdfDoc || currentPage <= 1;
+    });
+
+    viewerSearchNextButtons.forEach(function (button) {
+        button.textContent = hasQuery ? "Next Match" : "Next";
+        button.setAttribute(
+            "aria-label",
+            hasQuery ? "다음 검색 결과" : "다음 페이지",
+        );
+        button.disabled = hasQuery
+            ? !viewerSearchMatches.length
+            : !pdfDoc || currentPage >= pdfDoc.numPages;
+    });
+}
+
+updateViewerSearchCount();
+updateViewerSearchControlMode();
 
 function updateEmbeddedServerMatchControls() {
     if (!embedded || !viewerServerMatchControls || !serverMatchCount) return;
 
     const hasMatches = viewerSearchMatches.length > 0;
     serverMatchCount.textContent = hasMatches
-        ? viewerSearchIndex + 1 + " / " + viewerSearchMatches.length
+        ? formatViewerMatchPosition(
+              viewerSearchIndex + 1,
+              viewerSearchMatches.length,
+              viewerSearchMatches[viewerSearchIndex],
+          )
         : "0 / 0";
 
     const updateLink = (link, index) => {
@@ -2539,7 +2663,7 @@ function updateEmbeddedServerMatchControls() {
 }
 
 function showViewerSearchUnavailable() {
-    viewerSearchCount.textContent = "—";
+    setViewerSearchCount("—");
     setViewerSearchFeedback("PDF를 불러오지 못해 검색할 수 없습니다.");
 }
 
@@ -2559,14 +2683,15 @@ function setViewerSearchFeedback(message = "", busy = false) {
     });
 }
 
-async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRange) {
+async function runViewerSearch(query = getViewerSearchInputValue().trim(), chapterRange) {
     const request = ++viewerSearchRequest;
     pendingViewerSearch = null;
 
+    setViewerSearchInputValue(query);
     viewerSearchQuery = query;
     parsedSearch = parseViewerSearchQuery(query);
 
-    if (embedded && viewerPage) {
+    if (viewerPage) {
         viewerPage.toggleAttribute("data-client-search-active", Boolean(query));
         viewerPage.classList.toggle("viewer-has-query", Boolean(query));
     }
@@ -2591,9 +2716,12 @@ async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRa
         viewerSearchResults.hidden = true;
     }
 
-    viewerSearchControls.removeAttribute("data-has-matches");
     setViewerSearchFeedback();
-    viewerSearchCount.textContent = query ? "검색 중…" : "0 / 0";
+    updateViewerSearchCount();
+    updateViewerSearchControlMode(Boolean(query));
+    if (query) {
+        setViewerSearchCount("검색 중…");
+    }
 
     if (!query) {
         if (pdfDoc) goToPage(currentPage, { silent: true });
@@ -2623,7 +2751,8 @@ async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRa
         if (request !== viewerSearchRequest) return;
         console.warn("PDF search failed", error);
         viewerSearchMatches = [];
-        viewerSearchCount.textContent = "—";
+        setViewerSearchCount("—");
+        updateViewerSearchControlMode();
         setViewerSearchFeedback("검색을 완료하지 못했습니다.");
         return;
     }
@@ -2634,7 +2763,7 @@ async function runViewerSearch(query = viewerSearchInput.value.trim(), chapterRa
     renderViewerSearchResults();
     updateViewerSearchCount();
     updateEmbeddedServerMatchControls();
-    viewerSearchControls.toggleAttribute("data-has-matches", matches.length > 0);
+    updateViewerSearchControlMode();
 
     if (!matches.length) {
         if (query) setViewerSearchFeedback("일치하는 검색 결과가 없습니다.");
@@ -2665,36 +2794,50 @@ function goToSearchMatch(index) {
     goToPage(viewerSearchMatches[viewerSearchIndex]);
 }
 
-if (viewerSearchBtn) {
-    viewerSearchBtn.addEventListener("click", function () {
+viewerSearchButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
         runViewerSearch();
     });
-}
+});
 
-if (viewerSearchInput) {
-    document.getElementById("viewer-clear-query").addEventListener("click", function () {
-        viewerSearchInput.value = "";
+viewerClearQueryButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        const input = button
+            .closest(".viewer-query-field")
+            ?.querySelector("[data-viewer-search-input]");
+        setViewerSearchInputValue("");
         runViewerSearch("");
-        viewerSearchInput.focus({ preventScroll: true });
+        input?.focus({ preventScroll: true });
     });
-    viewerSearchInput.addEventListener("keydown", function (event) {
+});
+
+viewerSearchInputs.forEach(function (input) {
+    input.addEventListener("keydown", function (event) {
         if (event.key === "Enter" && !event.isComposing) {
-            runViewerSearch();
+            runViewerSearch(input.value.trim());
         }
     });
-}
+});
 
-if (viewerSearchPrevBtn) {
-    viewerSearchPrevBtn.addEventListener("click", function () {
-        goToSearchMatch(viewerSearchIndex - 1);
+viewerSearchPrevButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        if (viewerSearchQuery) {
+            goToSearchMatch(viewerSearchIndex - 1);
+        } else {
+            goToPage(currentPage - 1);
+        }
     });
-}
+});
 
-if (viewerSearchNextBtn) {
-    viewerSearchNextBtn.addEventListener("click", function () {
-        goToSearchMatch(viewerSearchIndex + 1);
+viewerSearchNextButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        if (viewerSearchQuery) {
+            goToSearchMatch(viewerSearchIndex + 1);
+        } else {
+            goToPage(currentPage + 1);
+        }
     });
-}
+});
 
 let wheelLock = false;
 

@@ -2230,11 +2230,31 @@ class ManualPackageViewerMatchCountTests(TestCase):
         self.assertContains(viewer_response, 'id="viewer-search-input"', count=1)
         self.assertContains(viewer_response, 'id="mobile-pdf-search-panel"')
         self.assertContains(viewer_response, 'id="server-match-count"')
+        self.assertContains(viewer_response, ">Prev Match</button>")
+        self.assertContains(viewer_response, "1 / 1")
+        self.assertContains(viewer_response, ">Next Match</button>")
         self.assertContains(viewer_response, "data-viewer-result-controls")
         self.assertContains(
             viewer_response,
             "manual_pdf_viewer.css?v=",
         )
+
+    def test_package_viewer_shows_page_navigation_without_search_query(self):
+        response = self.client.get(
+            reverse(
+                "manual_chapter_pdf_viewer",
+                kwargs={"pk": self.content_chapter.pk},
+            )
+        )
+
+        self.assertContains(response, 'id="viewer-search-prev"')
+        self.assertContains(response, ">Prev</button>")
+        self.assertContains(response, "1 / -")
+        self.assertContains(response, ">Next</button>")
+        self.assertContains(response, "data-page-navigation")
+        self.assertNotContains(response, 'id="prev-page"')
+        self.assertNotContains(response, 'id="next-page"')
+        self.assertNotContains(response, "Prev Match")
 
     def test_chapter_list_starts_without_selected_viewer(self):
         response = self.client.get(

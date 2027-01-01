@@ -258,7 +258,7 @@ body.pdf-viewer-embedded .outline-resizer {
 }
 
 /* Keep the search icon aligned with the compact search input. */
-#viewer-search-btn {
+[data-viewer-search-submit] {
     width: 2rem;
     min-width: 2rem;
     height: 2rem;
@@ -268,7 +268,7 @@ body.pdf-viewer-embedded .outline-resizer {
     place-items: center;
 }
 
-#viewer-search-btn i {
+[data-viewer-search-submit] i {
     display: block;
     font-size: 0.9rem;
     line-height: 1;
@@ -360,6 +360,34 @@ body.pdf-viewer-embedded .outline-resizer {
     align-items: center;
     gap: 0.4rem;
     min-width: 0;
+}
+
+.viewer-server-match-controls[hidden] {
+    display: none;
+}
+
+/* Search-result viewers use server matches until a new local search starts. */
+.viewer-page.viewer-from-search-page:not([data-client-search-active]):not(
+        [data-page-navigation]
+    )
+    .viewer-search-matches {
+    display: none;
+}
+
+.viewer-page.viewer-from-search-page[data-client-search-active]
+    .viewer-server-match-controls {
+    display: none;
+}
+
+.viewer-search-matches[data-has-matches] {
+    display: flex;
+}
+
+body.pdf-viewer-page
+    .viewer-page[data-page-navigation]
+    .viewer-commandbar-page-tools-group
+    .viewer-page-control {
+    display: none !important;
 }
 
 .viewer-search-entry,
@@ -565,7 +593,7 @@ body.pdf-viewer-embedded .outline-resizer {
     padding-inline-end: 2.1rem;
 }
 
-#viewer-clear-query {
+[data-viewer-clear-query] {
     position: absolute;
     inset: 0 0 0 auto;
     width: 2rem;
@@ -578,7 +606,7 @@ body.pdf-viewer-embedded .outline-resizer {
     line-height: 1;
 }
 
-.viewer-search-input:placeholder-shown + #viewer-clear-query {
+.viewer-search-input:placeholder-shown + [data-viewer-clear-query] {
     display: none;
 }
 
@@ -620,7 +648,7 @@ body.pdf-viewer-embedded .outline-resizer {
 }
 
 .viewer-match-badge {
-    min-width: 4.25rem;
+    min-width: 7rem;
     justify-content: center;
 
     color: #0f172a !important;
@@ -1576,7 +1604,7 @@ body.pdf-viewer-embedded .outline-resizer {
         flex: 0 0 auto;
 
         min-height: 1.9rem;
-        max-width: 6rem;
+        max-width: none;
 
         padding: 0.3rem 0.45rem;
 
@@ -2051,8 +2079,15 @@ body.pdf-viewer-embedded .viewer-title-area {
         justify-content: center;
     }
 
-    .mobile-pdf-search-panel .viewer-search-matches:not([data-has-matches]) {
+    .mobile-pdf-search-panel
+        .viewer-search-matches:not([data-has-matches]):not(
+            [data-page-navigation]
+        ):not([data-search-busy]) {
         display: none;
+    }
+
+    .mobile-pdf-search-panel .viewer-search-matches[data-search-busy] {
+        display: flex;
     }
 
     .mobile-pdf-search-panel .viewer-tool-btn {
@@ -2061,7 +2096,7 @@ body.pdf-viewer-embedded .viewer-title-area {
         font-size: var(--viewer-dock-text-size);
     }
 
-    .mobile-pdf-search-panel #viewer-search-btn {
+    .mobile-pdf-search-panel [data-viewer-search-submit] {
         width: var(--touch-min);
         height: var(--touch-min);
     }
@@ -2108,7 +2143,8 @@ body.pdf-viewer-embedded .viewer-page.viewer-has-query
     grid-row: 1;
 }
 
-body.pdf-viewer-embedded .viewer-page.viewer-has-query
+body.pdf-viewer-embedded
+    .viewer-page.viewer-has-query:not([data-client-search-active])
     .viewer-toolbar-right
     .viewer-search-matches {
     display: none !important;
@@ -2281,7 +2317,8 @@ body.pdf-viewer-embedded .viewer-page[data-page-tools-open]
     display: flex !important;
 }
 
-body.pdf-viewer-embedded .viewer-page[data-page-tools-open]
+body.pdf-viewer-embedded
+    .viewer-page[data-page-tools-open]:not([data-page-navigation])
     .viewer-commandbar-page-tools-group .viewer-page-control {
     display: inline-flex !important;
 }

@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
         clearInput.addEventListener("click", () => {
             searchInput.value = "";
             syncClearInput();
-            searchInput.focus();
+            searchInput.form?.requestSubmit();
         });
         syncClearInput();
     }
