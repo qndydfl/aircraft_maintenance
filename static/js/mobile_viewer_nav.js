@@ -263,6 +263,19 @@ function initViewerSearchTray(
             restingViewport.height - size.height >= 64;
 
         tray.toggleAttribute("data-keyboard-visible", keyboardOpen);
+        const pageNav = viewer.querySelector(".mobile-page-nav");
+        if (!keyboardOpen && pageNav) {
+            const pageNavRect = pageNav.getBoundingClientRect();
+            const bottomOffset = Math.max(
+                0,
+                Math.round(window.innerHeight - pageNavRect.bottom),
+            );
+            tray.style.setProperty(
+                "bottom",
+                `${bottomOffset}px`,
+                "important",
+            );
+        }
         tray.style.setProperty("--viewer-search-keyboard", `${overlap}px`);
         tray.style.setProperty(
             "--viewer-search-visible-height",
@@ -336,6 +349,7 @@ function initViewerSearchTray(
                 tray.hidden = true;
                 if (movesFromToolbar) origin.after(controls);
                 viewer.removeAttribute(openAttr);
+                tray.style.removeProperty("bottom");
                 watchKeyboard(false);
                 tray.removeAttribute("data-keyboard-visible");
                 requestClose = null;

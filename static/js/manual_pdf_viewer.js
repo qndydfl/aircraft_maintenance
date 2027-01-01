@@ -274,6 +274,8 @@ let viewerSearchRequest = 0;
 let pendingViewerSearch = null;
 let viewerPdfLoadFailed = false;
 const viewerSearchResults = document.getElementById("viewer-search-results");
+const viewerPagePrevButton = document.getElementById("viewer-page-prev");
+const viewerPageNextButton = document.getElementById("viewer-page-next");
 
 function getViewerSearchInputValue() {
     const activeInput = Array.from(viewerSearchInputs).find(function (input) {
@@ -2574,17 +2576,15 @@ function updateViewerSearchControlMode(busy = false) {
         ".viewer-commandbar-page-tools-group .viewer-page-control",
     );
     if (viewerPage && pageControl) {
-        const showPageControl =
-            hasQuery && viewerPage.hasAttribute("data-page-tools-open");
         pageControl.style.setProperty(
             "display",
-            showPageControl ? "inline-flex" : "none",
+            "inline-flex",
             "important",
         );
     }
 
     viewerSearchControls.forEach(function (controls) {
-        controls.hidden = false;
+        controls.hidden = !hasQuery;
         controls.toggleAttribute("data-page-navigation", !hasQuery);
         controls.toggleAttribute("data-search-busy", busy);
         controls.toggleAttribute(
@@ -2594,25 +2594,15 @@ function updateViewerSearchControlMode(busy = false) {
     });
 
     viewerSearchPrevButtons.forEach(function (button) {
-        button.textContent = hasQuery ? "Prev Match" : "Prev";
-        button.setAttribute(
-            "aria-label",
-            hasQuery ? "이전 검색 결과" : "이전 페이지",
-        );
-        button.disabled = hasQuery
-            ? !viewerSearchMatches.length
-            : !pdfDoc || currentPage <= 1;
+        button.textContent = "Prev Match";
+        button.setAttribute("aria-label", "이전 검색 결과");
+        button.disabled = !viewerSearchMatches.length;
     });
 
     viewerSearchNextButtons.forEach(function (button) {
-        button.textContent = hasQuery ? "Next Match" : "Next";
-        button.setAttribute(
-            "aria-label",
-            hasQuery ? "다음 검색 결과" : "다음 페이지",
-        );
-        button.disabled = hasQuery
-            ? !viewerSearchMatches.length
-            : !pdfDoc || currentPage >= pdfDoc.numPages;
+        button.textContent = "Next Match";
+        button.setAttribute("aria-label", "다음 검색 결과");
+        button.disabled = !viewerSearchMatches.length;
     });
 }
 
@@ -2837,6 +2827,14 @@ viewerSearchNextButtons.forEach(function (button) {
             goToPage(currentPage + 1);
         }
     });
+});
+
+viewerPagePrevButton?.addEventListener("click", function () {
+    goToPage(currentPage - 1);
+});
+
+viewerPageNextButton?.addEventListener("click", function () {
+    goToPage(currentPage + 1);
 });
 
 let wheelLock = false;
