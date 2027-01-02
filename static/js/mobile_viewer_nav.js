@@ -264,18 +264,26 @@ function initViewerSearchTray(
 
         tray.toggleAttribute("data-keyboard-visible", keyboardOpen);
         const pageNav = viewer.querySelector(".mobile-page-nav");
-        if (!keyboardOpen && pageNav) {
+        let bottomOffset = 0;
+
+        if (keyboardOpen) {
+            // Keep the search field immediately above the soft keyboard.
+            bottomOffset = Math.max(0, overlap) + 6;
+        } else if (pageNav) {
+            // When the keyboard is closed, overlay the normal page controls.
             const pageNavRect = pageNav.getBoundingClientRect();
-            const bottomOffset = Math.max(
+            bottomOffset = Math.max(
                 0,
                 Math.round(window.innerHeight - pageNavRect.bottom),
             );
-            tray.style.setProperty(
-                "bottom",
-                `${bottomOffset}px`,
-                "important",
-            );
         }
+
+        tray.style.setProperty("top", "auto", "important");
+        tray.style.setProperty(
+            "bottom",
+            `${bottomOffset}px`,
+            "important",
+        );
         tray.style.setProperty("--viewer-search-keyboard", `${overlap}px`);
         tray.style.setProperty(
             "--viewer-search-visible-height",
@@ -349,6 +357,7 @@ function initViewerSearchTray(
                 tray.hidden = true;
                 if (movesFromToolbar) origin.after(controls);
                 viewer.removeAttribute(openAttr);
+                tray.style.removeProperty("top");
                 tray.style.removeProperty("bottom");
                 watchKeyboard(false);
                 tray.removeAttribute("data-keyboard-visible");

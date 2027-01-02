@@ -131,6 +131,7 @@
 
     body.pdf-viewer-page
         .mobile-pdf-search-panel:not([hidden]) {
+        top: auto !important;
         bottom: var(--viewer-bottom-nav-height) !important;
     }
 
@@ -140,6 +141,7 @@
 
     body.pdf-viewer-embedded
         .mobile-pdf-search-panel:not([hidden]) {
+        top: auto !important;
         bottom: 0 !important;
     }
 

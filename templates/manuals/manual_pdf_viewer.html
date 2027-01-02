@@ -2,10 +2,10 @@
 {% load static %} 
 {% block body_class %}pdf-viewer-page{% if embedded %} pdf-viewer-embedded{% endif %}{% endblock body_class %}
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=mobile-page-search-overlay4" />
+<link rel="stylesheet" href="{% static 'css/mobile_viewer_nav.css' %}?v=mobile-search-keyboard1" />
 <link
     rel="stylesheet"
-    href="{% static 'css/manual_pdf_viewer.css' %}?v=mobile-page-search-overlay4"
+    href="{% static 'css/manual_pdf_viewer.css' %}?v=mobile-search-keyboard1"
 />
 {% endblock css %} 
 {% block js %}
@@ -64,10 +64,10 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
 ></script>
 
-<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=mobile-page-search-overlay4"></script>
+<script defer src="{% static 'js/mobile_viewer_nav.js' %}?v=mobile-search-keyboard1"></script>
 <script
     defer
-    src="{% static 'js/manual_pdf_viewer.js' %}?v=mobile-page-search-overlay4"
+    src="{% static 'js/manual_pdf_viewer.js' %}?v=mobile-search-keyboard1"
 ></script>
 {% endblock js %} 
 {% block nav %} {% endblock nav %} 
